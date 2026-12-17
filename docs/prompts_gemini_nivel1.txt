@@ -1,0 +1,107 @@
+PROMPTS PARA GEMINI - "CONTRA LOS COLORADOS" - NIVEL 1: LA RECONQUISTA (1806)
+
+CÓMO USARLOS: un chat nuevo de Gemini por prompt. En cada chat adjuntá 1 o 2 hojas de referencia de estilo (las de Peroncito, Evita o el canillita sirven). Después de que te salga bien el primer personaje, adjuntalo como referencia en los siguientes para mantener la cara y los colores.
+
+Las hojas de personajes piden FONDO TRANSPARENTE (PNG con canal alfa). Si Gemini devuelve fondo blanco liso o cuadriculado, pasámelo igual: lo recorto yo. Si devuelve menos cuadros o 2 filas, pasámelo igual: lo acomodo.
+
+Aviso: los jefes y enemigos son arquetipos inventados, no personas reales. Mantener ese criterio.
+
+######################################################################
+#### PARTE 1: FONDOS. 10 IMÁGENES PARA UN SOLO NIVEL (24.000 px en total)
+######################################################################
+
+FORMATO: son 10 imágenes SEPARADAS, cada una de 2400 x 1350 píxeles (16:9). Las 10 juntas suman 24.000 px de ancho. Si Gemini no te da ese tamaño, pedí 16:9 con la mayor resolución posible y subila a 2400 x 1350 con Topaz.
+
+CÓMO ENCAJAN: cada imagen empieza y termina con el MISMO POSTE (un palenque de madera con una soga y un farol de aceite chico), ubicado siempre en la misma posición: centrado a 120 px del borde izquierdo y a 120 px del borde derecho, con el mismo dibujo, el mismo tamaño y los mismos colores. Yo corto por el palenque y las imágenes se unen sin que se note el empalme.
+
+TRUCO PARA QUE SALGAN CONSECUTIVAS: generá la imagen 1; para la 2, adjuntá la 1 y agregá al prompt: "Continuá hacia la derecha esta escena. El primer 8% del borde izquierdo debe ser idéntico al último 8% del borde derecho de la imagen adjunta (mismo palenque, mismo suelo, mismo cielo)". Repetí con cada una.
+
+PLANTILLA (cambiar [ESCENA] por cada una de las 10 de abajo):
+Usá las imágenes adjuntas como referencia de estilo. Generá un fondo de videojuego 2D de acción lateral de 2400 x 1350 píxeles (16:9), estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas, luz de invierno rioplatense (junio y agosto de 1806, cielo gris azulado con claros). SIN personajes en primer plano. Escena: [ESCENA]. Composición: horizonte a ~80% de la altura, franja inferior (piso de tierra o adoquín) lisa, clara y despejada para caminar, sin objetos en primer plano. En el borde izquierdo y en el borde derecho, un palenque de madera con soga y farol de aceite chico, idéntico en ambos bordes, a 120 px de cada borde. Sin texto legible, sin letreros, sin firma, sin personas reales.
+
+ESCENAS (las 10, en orden):
+F1. [ESCENA] = Costa de Quilmes, 25 de junio de 1806: barrancas, bañado con juncos, lanchas varadas en la orilla y, a lo lejos en el río, las velas de una flota de barcos de guerra.
+F2. [ESCENA] = Camino de tierra hacia el Pago de Luján: carretas de bueyes con toldo de cuero cargadas con cajones de madera (la Real Hacienda en retirada), postas, ombúes y pasto alto.
+F3. [ESCENA] = Afueras de Buenos Aires: chacras, tunales, cercos de palo a pique y un molino, humo de fogones, cielo gris.
+F4. [ESCENA] = Calle de barrio colonial de Buenos Aires: casas bajas encaladas con tejas y rejas en las ventanas, aljibe, calle de tierra con huellas de carreta, balcones de madera.
+F5. [ESCENA] = Calle empedrada con zaguanes y balcones de hierro: puertas entreabiertas, faroles apagados, vecinos que espían por las rendijas (sin que se vea ninguna persona).
+F6. [ESCENA] = Puerto de Buenos Aires: muelle de madera, un navío de tres palos amarrado, cajones y barriles apilados esperando para embarcar, grúas de mano.
+F7. [ESCENA] = Plaza de la Victoria con la Recova y el Cabildo al fondo, con una bandera inglesa (Union Jack) flameando en el mástil, adoquines mojados.
+F8. [ESCENA] = Convento de Santo Domingo con su torre y su atrio, calle estrecha con barricadas de cajones y carros dados vuelta.
+F9. [ESCENA] = Calle de la Reconquista: barricadas, techos con azoteas, escalera de mano apoyada en una pared, tejas rotas. Atmósfera tensa pero simpática, sin sangre.
+F10. [ESCENA] = Frente del Fuerte de Buenos Aires con la bandera inglesa arriada en el suelo y la bandera española (cruz de Borgoña) izada, portón abierto, cielo que se despeja.
+
+
+######################################################################
+#### PARTE 2: PERSONAJES JUGABLES (2 hojas de 16 cuadros)
+######################################################################
+
+PLANTILLA JUGABLE (cambiar [PERSONAJE] por J1 o J2):
+Usá las imágenes adjuntas como referencia de estilo y de proporciones. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande. [PERSONAJE] En TODOS los cuadros lleva un MOSQUETE DE CHISPA de 1806 con bayoneta, bien visible, sostenido con las dos manos. Estilo de humor simpático, sin sangre ni violencia gráfica.
+
+Cuadros, de izquierda a derecha:
+1 a 6: ciclo de caminata con el mosquete apoyado en la cadera, apuntando hacia adelante.
+7: parado en reposo, con el mosquete bajo.
+8: salto: subiendo, con el mosquete hacia adelante.
+9: salto: cayendo, con el mosquete hacia adelante.
+10 a 12: disparando hacia adelante (tres cuadros, con pequeño retroceso y una nube chica de humo de pólvora en la boca del caño).
+13: agachado, con el mosquete hacia adelante.
+14: agachado disparando hacia adelante, con humo de pólvora.
+15: disparando derecho hacia ARRIBA: el mosquete casi vertical, brazos estirados, con humo de pólvora.
+16: disparando en diagonal hacia arriba y adelante (45 grados), con humo de pólvora.
+
+FORMATO ESTRICTO: una sola fila horizontal de 16 cuadros iguales de 256 x 256 píxeles (imagen total 4096 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto, sin efectos de movimiento). Todos miran hacia la DERECHA, de perfil o 3/4, con los pies apoyados en la misma altura en todos los cuadros (salvo los de salto) y centrados. Que no se corte ninguna parte del cuerpo ni del arma. Mismo traje, mismos colores y misma cara en los 16 cuadros.
+
+J1. [PERSONAJE] = LINIERS (personaje de dibujo animado, no un retrato): oficial de marina de 1806, hombre de unos 50 años, corpulento y de aspecto afable, pelo corto entrecano, patillas, casaca azul oscuro de oficial naval con botones dorados y vueltas blancas, chaleco claro, pantalón blanco, botas negras, bicornio negro con escarapela roja, banda en la cintura. Expresión decidida y amable.
+
+J2. [PERSONAJE] = GÜEMES (personaje de dibujo animado, no un retrato): joven jinete salteño de 22 años, delgado y ágil, pelo oscuro con patillas, chaquetilla corta azul de oficial de milicias con vueltas rojas, pañuelo al cuello, chiripá o pantalón de montar claro, botas de caña alta, sombrero de ala corta o gorro de campaña, sable corto al cinto. Expresión valiente y simpática.
+
+
+######################################################################
+#### PARTE 3: ENEMIGOS COMUNES (hoja de 3)
+######################################################################
+
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de 3 enemigos caricaturescos de época (no son personas reales), estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande:
+1) SOLDADO DE CASACA COLORADA: infantería británica de 1806, casaca roja con solapas blancas, pantalón blanco, polainas negras, morrión negro, mosquete con bayoneta. Cara seria pero caricaturesca.
+2) GAITERO ESCOCÉS (regimiento highlander): falda escocesa a cuadros, medias a cuadros, gorro de plumas negras, casaca roja corta, gaita bajo el brazo. Simpático y un poco ridículo.
+3) ARTILLERO: casaca azul oscuro de artillería, bicornio, un atacador de cañón (bastón largo con cepillo) como arma. Cara de mal humor.
+
+Cuadros, de izquierda a derecha:
+1 a 4: el enemigo 1, ciclo de caminata con el mosquete adelante.
+5: el enemigo 1 recibe un golpe y se echa hacia atrás.
+6: el enemigo 1 derrotado, sentado y aturdido, sin sangre.
+7 a 10: el enemigo 2, ciclo de caminata (gaita al hombro).
+11: el enemigo 2 recibe un golpe.
+12: el enemigo 2 derrotado, sentado y aturdido.
+13 a 16: el enemigo 3, ciclo de caminata con el atacador al hombro.
+17: el enemigo 3 recibe un golpe.
+18: el enemigo 3 derrotado, sentado y aturdido.
+
+FORMATO ESTRICTO: una sola fila horizontal de 18 cuadros iguales de 256 x 256 píxeles (imagen total 4608 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies apoyados en la misma línea imaginaria. Sin sangre ni violencia gráfica.
+
+
+######################################################################
+#### PARTE 4: JEFE DEL NIVEL 1
+######################################################################
+
+EL GENERAL DEL TESORO (arquetipo inventado, no es una persona real):
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de un ENEMIGO caricaturesco de época: oficial británico GRANDE y pomposo de 1806, casaca roja con charreteras doradas enormes, bicornio con plumas, bigote enrulado, banda dorada, espada de gala, y detrás suyo un cofre enorme con tapa abierta lleno de monedas de plata y oro del que no se despega (el "tesoro" robado). Debe verse un poco ridículo y antipático, nunca violento ni sangriento.
+
+Cuadros, de izquierda a derecha: 1 a 4: ciclo de caminata altanera arrastrando el cofre; 5: levanta la espada hacia atrás; 6: ataca hacia adelante con la espada; 7: recibe un golpe (se echa hacia atrás); 8: derrotado, sentado sobre el cofre y aturdido.
+
+FORMATO ESTRICTO: una sola fila horizontal de 8 cuadros iguales de 256 x 256 píxeles (imagen total 2048 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies apoyados en la misma línea imaginaria.
+
+
+######################################################################
+#### PARTE 5: PERSONAJES QUE TE FRENAN (hoja de 3)
+######################################################################
+
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande. Son 3 personajes del Buenos Aires de 1806, cada uno PARADO EN EL LUGAR en un bucle de 4 cuadros (respira, parpadea, leve movimiento de brazos o cabeza). Son personajes ilustrativos, no personas reales:
+
+1) CURA HUMILDE DE BARRIO: sotana negra gastada, sombrero de teja, rosario, cara bonachona, un libro bajo el brazo.
+2) VECINA CRIOLLA DEL PUEBLO: mujer morena, rebozo oscuro sobre la cabeza, pollera larga, canasta de mimbre en el brazo, mirada firme.
+3) MILICIANO CRIOLLO: hombre de campo, sombrero de ala ancha, chiripá, poncho corto, un fusil viejo al hombro, expresión decidida y amable.
+
+FORMATO ESTRICTO: una sola fila horizontal de 12 cuadros iguales de 256 x 256 píxeles (imagen total 3072 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin línea de piso, sin texto). Orden: cuadros 1 a 4 el personaje 1, 5 a 8 el 2, 9 a 12 el 3. Todos miran hacia la DERECHA, de perfil o 3/4, del mismo tamaño y con los pies apoyados en la misma altura. Que no se corte ninguna parte del cuerpo. Sin marcos, sin números, sin firma.
+
+ORDEN SUGERIDO: J1 (Liniers) y J2 (Güemes), después F1 a F10, enemigos, jefe y personajes que te frenan.
