@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Contra los Colorados</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7a1f1f">
+<style>
+html,body{margin:0;height:100%;background:#14100e;color:#fff;font-family:system-ui,sans-serif;overflow:hidden}
+#wrap{position:relative;width:100vw;height:100vh;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;aspect-ratio:16/9;width:min(100vw,calc(100vh*16/9));max-height:100vh}
+canvas{width:100%;height:100%;display:block;background:#000}
+#ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,6,4,.72);padding:3%;box-sizing:border-box}
+#ov.on{display:flex}
+.card{max-width:640px;background:#f4e8cf;color:#2b1a10;border:4px solid #7a1f1f;border-radius:10px;padding:18px 22px;box-shadow:0 8px 30px #000;font-size:clamp(13px,2.2vw,18px);line-height:1.4;max-height:92%;overflow:auto}
+.card h2{margin:4px 0 8px;font-size:1.35em;color:#7a1f1f}.card p{margin:.5em 0}
+.tag{font-size:.75em;letter-spacing:.08em;text-transform:uppercase;color:#8a6a3a;font-weight:700}
+.src{font-size:.8em;color:#6b4a2a;border-top:1px dashed #b89c6a;margin-top:8px;padding-top:6px}
+button{font:inherit;font-weight:700;background:#7a1f1f;color:#fff;border:0;border-radius:8px;padding:.5em 1.1em;margin-top:8px;cursor:pointer}
+button.op{display:block;width:100%;text-align:left;background:#fff;color:#2b1a10;border:2px solid #b89c6a;margin:6px 0}
+button.op.good{background:#bfe3b0;border-color:#3d8b2f}button.op.bad{background:#f0b9b0;border-color:#b03a2e}
+#loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;background:#14100e}
+#sel{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(20,10,8,.88);text-align:center;padding:4%}
+#sel h1{margin:0;font-size:clamp(22px,5vw,42px);color:#f1c40f;text-shadow:2px 2px #000}#sel h3{margin:0 0 8px;font-weight:400;font-size:clamp(12px,2.2vw,18px);max-width:600px}
+#sel .row{display:flex;gap:14px}#sel button{font-size:clamp(14px,2.6vw,22px)}
+#sel small{opacity:.8;font-size:clamp(11px,1.8vw,14px)}
+#touch{display:none}
+.touch #touch{display:block}
+#touch div{position:absolute;bottom:3%;display:flex;gap:8px}
+#touch .L{left:2%}#touch .R{right:2%}
+#touch button{width:clamp(48px,9vw,76px);height:clamp(48px,9vw,76px);border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5);font-size:22px;padding:0;margin:0;color:#fff;touch-action:none}
+#touch button.d{background:rgba(255,255,255,.5)}
+</style></head><body>
+<div id="wrap"><div id="stage">
+<canvas id="c"></canvas>
+<div id="ov"></div>
+<div id="touch"><div class="L"><button data-pad="l">◀</button><button data-pad="d">▼</button><button data-pad="u">▲</button><button data-pad="r">▶</button></div><div class="R"><button data-pad="a">⤒</button><button data-pad="b">●</button></div></div>
+<div id="sel"><h1>Contra los Colorados</h1><h3>La batalla contra el dominio inglés: de las invasiones a Ayacucho</h3>
+<div class="row"><button data-who="liniers">Jugar con Liniers</button><button data-who="guemes">Jugar con Güemes</button></div>
+<small>Flechas: moverse (▲ apuntar arriba, ▼ agacharse) · Z o Espacio: saltar · X: disparar</small><small>Nivel 1 de 26 · en construcción</small></div>
+<div id="loading">Cargando…</div>
+</div></div>
+<script src="src/nivel1.js"></script><script src="src/juego.js"></script>
+</body></html>
