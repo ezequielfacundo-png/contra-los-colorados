@@ -373,6 +373,14 @@ function musica(){
   try{ if(!MUS){MUS=new Audio('assets/audio/marcha_san_lorenzo.mp3');MUS.loop=true;MUS.volume=.45;}
     MUS.muted=muted; var pr=MUS.play(); if(pr&&pr.catch)pr.catch(function(){}); }catch(e){}
 }
+var lvb=document.getElementById('lv');
+if(lvb)lvb.onclick=function(){
+  if(ov.className==='on')return;var was=paused;paused=true;var h='<div class="card"><div class="tag">Elegí un nivel</div><h2>Niveles</h2>',i,L;
+  for(i=1;i<=9;i++){L=window['NIVEL'+i];if(L)h+='<button class="lvb" data-n="'+i+'">'+i+'. '+L.nombre+(L.n===N.n?' (actual)':'')+'</button><br>';}
+  h+='<br><button id="lvx">Volver</button></div>';ov.innerHTML=h;ov.className='on';
+  [].forEach.call(ov.querySelectorAll('.lvb'),function(b){b.onclick=function(){var u=new URLSearchParams(location.search);u.set('nivel',b.dataset.n);u.delete('who');location.search=u.toString();};});
+  document.getElementById('lvx').onclick=function(){ov.className='';ov.innerHTML='';paused=was;};
+};
 var mb=document.getElementById('mute');
 if(mb)mb.onclick=function(){muted=!muted;mb.textContent=muted?'🔇':'🔊';if(MUS)MUS.muted=muted;};
 function start(skip){
