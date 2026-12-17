@@ -2,7 +2,7 @@
 'use strict';
 var W=960,H=540,GY=480,P=798,SRC_X=164,SRC_W=1596;
 var Q=new URLSearchParams(location.search), CORRIDO=Q.has('corrido'), DEBUG=Q.has('debug'), INF=!Q.has('vidas');
-var N=(Q.get('nivel')==='3'&&window.NIVEL3)?window.NIVEL3:(Q.get('nivel')==='2'&&window.NIVEL2)?window.NIVEL2:window.NIVEL1;
+var N=window['NIVEL'+Q.get('nivel')]||window.NIVEL1;
 SRC_X=N.srcX||SRC_X;SRC_W=N.srcW||SRC_W;
 var cv=document.getElementById('c'),cx=cv.getContext('2d',{alpha:false});
 function sizeView(){
@@ -11,7 +11,7 @@ function sizeView(){
 }
 sizeView();addEventListener('resize',function(){setTimeout(sizeView,60);});addEventListener('orientationchange',function(){setTimeout(sizeView,250);});
 var AT={liniers:{n:16,cw:196,ch:352,foot:340},guemes:{n:16,cw:188,ch:352,foot:340.5},caballo:{n:8,cw:396,ch:352,foot:340},marinero:{n:9,cw:313,ch:352,foot:327.5},enemigos:{n:18,cw:183,ch:352,foot:328},jefe:{n:8,cw:352,ch:352,foot:326.5},npcs:{n:12,cw:235,ch:352,foot:335}};
-var ATK={liniers_ataque:{s1:[0,1,2,3],s2:[4,5,5,3],shot:[7,9,9,8],rl:[10,11,12,13,14,15,16,16]},guemes_ataque:{s1:[0,1,2,3],s2:[4,5,6,7],shot:[8,10,10,9],rl:[12,13,14,15,16,17,18,18]}};
+var ATK={liniers_ataque:{s1:[0,1,2,3],s2:[4,5,5,3],shot:[7,9,9,8],rl:[10,11,12,13,14,15,16,16]},guemes_ataque:{s1:[0,1,2,3],s2:[4,5,6,7],shot:[8,10,10,9],rl:[12,13,14,15,16,17,18,18]},belgrano_ataque:{s1:[0,1,2,3],s2:[4,5,6,7],shot:[8,9,10,11],rl:[12,13,14,15,16,17,18,19]}};
 var IM={},BG=[];
 function load(src){return new Promise(function(ok,ko){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){ko(src)};i.src=src;});}
 // ---------- audio mínimo (sin archivos) ----------
@@ -180,7 +180,7 @@ function endLevel(){
 }
 function fin(ok,n){
   paused=true;S.done=true;
-  var sig=(N.n===1&&window.NIVEL2)||(N.n===2&&window.NIVEL3);
+  var sig=!!window['NIVEL'+(N.n+1)];
   ov.innerHTML='<div class="card"><div class="tag">Nivel '+N.n+' completo</div><h2>'+N.nombre+'</h2><p>Puntaje: <b>'+S.score+'</b>'+(n?' · Respuestas correctas: <b>'+ok+' de '+n+'</b>':'')+'</p>'+(sig?'':'<p>El próximo nivel está en construcción.</p>')+(sig?'<button id="nx">Siguiente nivel ▶</button> ':'')+'<button id="ok">Jugar de nuevo</button></div>';
   ov.className='on';document.getElementById('ok').onclick=function(){ov.className='';reset();start(true);};
   var nx=document.getElementById('nx');if(nx)nx.onclick=function(){var u=new URLSearchParams(location.search);u.set('nivel',String(N.n+1));u.set('who',who);location.search=u.toString();};
@@ -285,7 +285,7 @@ function drawNPCs(){
 }
 function drawHUD(){
   cx.textAlign='left';cx.font='bold 16px sans-serif';cx.fillStyle='rgba(0,0,0,.45)';cx.fillRect(8,8,250,50);
-  cx.fillStyle='#fff';cx.fillText((who==='liniers'?'Liniers':'Güemes')+'   Puntaje '+S.score,16,28);
+  cx.fillStyle='#fff';cx.fillText(({liniers:'Liniers',guemes:'Güemes',belgrano:'Belgrano'}[who]||who)+'   Puntaje '+S.score,16,28);
   for(var i=0;i<5;i++){cx.fillStyle=i<S.hp?'#e74c3c':'#555';cx.fillRect(16+i*20,36,16,12);}
   cx.fillStyle='#fff';cx.fillText(INF?'♥ ∞':'♥ x'+S.lives,122,47);
   cx.fillStyle='rgba(0,0,0,.45)';cx.fillRect(W-208,8,200,22);cx.fillStyle='#e8c84a';cx.fillRect(W-204,14,192*Math.min(1,S.p.x/LEN),10);
@@ -423,7 +423,7 @@ var jefeF=N.jefeAtlas||'jefe',npcsF=N.npcsAtlas||'npcs';
 Promise.all([].concat(
   N.fondos.map(function(f,i){return load(lb+'fondos/'+f+'.jpg').then(function(im){BG[i]=im;});}),
   fetch(base+'atlas/atlas.json').then(function(r){return r.json()}).then(function(m){['guemes','caballo'].forEach(function(k){if(m[k])AT[k]=m[k];});['liniers_ataque','guemes_ataque'].forEach(function(k){if(m[k]){AT[k]=m[k];load(base+'atlas/'+k+'.webp').then(function(im){IM[k]=im;}).catch(function(){});}});}).catch(function(){}),
-  fetch(lb+'atlas/atlas.json').then(function(r){return r.json()}).then(function(m){if(m[jefeF])AT.jefe=m[jefeF];if(m[npcsF])AT.npcs=m[npcsF];if(m[eF])AT.enemigos=m[eF];}).catch(function(){}),
+  fetch(lb+'atlas/atlas.json').then(function(r){return r.json()}).then(function(m){if(m[jefeF])AT.jefe=m[jefeF];if(m[npcsF])AT.npcs=m[npcsF];if(m[eF])AT.enemigos=m[eF];if(N.extraPlayer)return Promise.all(['belgrano','belgrano_ataque'].map(function(k){AT[k]=m[k];return load(lb+'atlas/'+k+'.webp').then(function(im){IM[k]=im;});}));}).catch(function(){}),
   N.episodio?[load(base+'fondos/F11_Barco_ingles_varado.jpg').then(function(im){IM.f11=im;})]:[],
   ['liniers','guemes','caballo','marinero'].map(function(n){return load(base+'atlas/'+n+'.webp').then(function(im){IM[n]=im;});}),
   [load(eD+'atlas/'+eF+'.webp').then(function(im){IM.enemigos=im;})],
