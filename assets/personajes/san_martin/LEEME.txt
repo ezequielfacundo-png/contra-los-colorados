@@ -1,0 +1,5 @@
+San Martín (para los niveles de la campaña de los Andes y el Perú). Atlas ya cortados, sin usar todavía.
+base.webp   16 cuadros: 0-5 caminata, 6 reposo, 7-8 salto, 9-11 disparo, 12 agachado, 13 agachado disparando, 14 apunta arriba, 15 diagonal
+ataque.webp 19 cuadros: 0-3 sablazo 1, 4-7 sablazo 2 (6 y 7 cierran), 8-11 mosquetazo (apunta, humo, fogonazo, retroceso), 12-18 recarga
+caballo.webp 8 cuadros: 0-3 galope, 4 encabritado, 5 salto, 6 ataque con sable, 7 al paso
+atlas.json  tamaños de celda, pie (foot) y escala relativa (k)
