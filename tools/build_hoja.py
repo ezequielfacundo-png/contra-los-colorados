@@ -7,12 +7,25 @@ import sys, json, os
 import numpy as np, cv2
 from PIL import Image
 
+GRID = False
+
 def main(name, path, outdir, N, ref_h):
     im = cv2.imread(path, cv2.IMREAD_UNCHANGED)
     a = (im[:, :, 3] > 20).astype(np.uint8)
     n, lab, st, _ = cv2.connectedComponentsWithStats(a, connectivity=8)
-    comps = sorted([i for i in range(1, n) if st[i, 4] > 4000], key=lambda i: st[i, 0])
-    masks = [(lab == i) for i in comps]
+    if GRID:
+        # cortar en N celdas por los valles de ocupación más cercanos a la grilla uniforme (para hojas con rayas de movimiento sueltas)
+        W = a.shape[1]; col = a.sum(0); step = W / N; cuts = [0]
+        for k in range(1, N):
+            c = int(k * step); lo, hi = max(cuts[-1] + 60, c - 45), min(W - 60, c + 45)
+            cuts.append(lo + int(np.argmin(col[lo:hi])))
+        cuts.append(W)
+        masks = []
+        for k in range(N):
+            m = np.zeros(a.shape, bool); m[:, cuts[k]:cuts[k + 1]] = a[:, cuts[k]:cuts[k + 1]] > 0; masks.append(m)
+    else:
+        comps = sorted([i for i in range(1, n) if st[i, 4] > 4000], key=lambda i: st[i, 0])
+        masks = [(lab == i) for i in comps]
     # si sobran (espada suelta, humo), unir el par contiguo más cercano
     while len(masks) > N:
         xr = [np.where(m.any(0))[0] for m in masks]
@@ -56,4 +69,5 @@ def main(name, path, outdir, N, ref_h):
     json.dump(meta, open(mp, 'w'), indent=1); print(meta[name])
 
 if __name__ == '__main__':
+    GRID = len(sys.argv) > 6 and sys.argv[6] == 'grid'
     main(sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), float(sys.argv[5]))
