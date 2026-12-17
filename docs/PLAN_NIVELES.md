@@ -58,3 +58,6 @@ Personajes jugables por etapa: Liniers y Güemes (1806-1807), Belgrano, Artigas,
 - Imágenes y audio en archivos aparte y carga por etapa, para que el juego no pese decenas de MB en el celular.
 - Música de época o de dominio público (por ejemplo la Marcha de San Lorenzo y el Himno).
 - Se construye por tandas, empezando por los niveles 1 a 5.
+
+## Concepto de los escenarios
+Cada fondo es una pintura en acuarela de un hecho histórico (con gente de época haciendo cosas en el plano medio y lejano). Los tiros, las piñas y los sablazos son el gancho para recorrer esa historia. Un hecho puede verse de fondo aunque el nivel no sea del personaje que lo protagoniza (ej.: Belgrano y la bandera aparecen de fondo aunque el nivel no sea suyo).
