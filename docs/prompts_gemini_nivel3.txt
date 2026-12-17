@@ -1,0 +1,69 @@
+PROMPTS PARA GEMINI - "CONTRA LOS COLORADOS" - NIVEL 3: EL MOTÍN DE ÁLZAGA (1 DE ENERO DE 1809)
+
+Aviso: los jefes y enemigos son arquetipos inventados, no personas reales. Mantener ese criterio.
+CÓMO USARLOS: igual que en los niveles 1 y 2. Un chat de Gemini por prompt, con 1 o 2 hojas de referencia de estilo adjuntas. Liniers y Güemes se reutilizan. Este nivel necesita FONDOS (8), ENEMIGOS NUEVOS (los voluntarios del motín), UN JEFE y 3 NPCs.
+
+CONTEXTO PARA EL ARTE: amanecer del 1 de enero de 1809, verano porteño, cielo claro y luz cálida (distinto de los grises del nivel 2). La plaza de la Victoria, el Cabildo con su balcón y arcadas, la Recova y calles de adobe y adoquín. Clima de tensión: cañones, barricadas de carros y banderas de batallones.
+
+######################################################################
+#### PARTE 1: FONDOS. 8 IMÁGENES (mismo formato y truco del palenque)
+######################################################################
+
+FORMATO: 8 imágenes SEPARADAS de 2720 x 1530 px (16:9). Cada imagen empieza y termina con el MISMO palenque de madera con soga y farol de aceite chico, a unos 170 px de cada borde, idéntico en ambos bordes. Para que salgan consecutivas: generá la 1; para la 2 adjuntá la 1 y agregá "Continuá hacia la derecha esta escena. El primer 8% del borde izquierdo debe ser idéntico al último 8% del borde derecho de la imagen adjunta". Repetir con cada una.
+
+PLANTILLA (cambiar [ESCENA]):
+Usá las imágenes adjuntas como referencia de estilo. Generá un fondo de videojuego 2D de acción lateral de 2720 x 1530 píxeles (16:9), estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores cálidos de verano rioplatense, luz de amanecer. SIN personajes en primer plano. Escena: [ESCENA]. Composición: horizonte a ~80% de la altura, franja inferior (adoquín o tierra) lisa y despejada para caminar. Palenque idéntico en ambos bordes. Sin texto legible, sin firma, sin personas reales.
+
+ESCENAS (en orden):
+F1. Calle de adobe de Buenos Aires al amanecer del 1 de enero de 1809: casas bajas encaladas, postigos cerrados, un farol apagado, gatos en los techos, un cartel de fonda sin texto.
+F2. Frente de un cuartel de milicias porteñas: portón de madera con dos garitas, banderas de batallón azules y celestes, estacas con mosquetes en pabellón, barriles.
+F3. Calle con barricada de carretas y pipas dadas vuelta, sacos de arena y cajones; humo de fogón de campamento.
+F4. La Recova de la Plaza Mayor: larga arcada de dos pisos con puestos cerrados, toldos, canastos, pocos faroles encendidos.
+F5. La Plaza de la Victoria casi vacía: adoquines, carretas paradas, un aljibe, y al fondo el frente del Fuerte con su pabellón.
+F6. Frente del Cabildo con su balcón corrido, la torre y las arcadas; tropas de comerciantes con banderas de colores (sin personas, solo estandartes apoyados).
+F7. Galería de arcadas del Cabildo con cañones de bronce emplazados, balas apiladas y mechas humeantes.
+F8. Interior de la Sala Capitular del Cabildo: gran mesa con tapete verde, sillones de cuero, papeles y tinteros, ventanales con luz de mañana, un escudo real colgado en la pared.
+
+######################################################################
+#### PARTE 2: ENEMIGOS COMUNES (hoja de 3)
+######################################################################
+
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de 3 enemigos caricaturescos de época (no son personas reales), estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande:
+1) VOLUNTARIO DEL MOTÍN: miliciano de batallón de comerciantes, casaca azul oscuro con vueltas amarillas, sombrero de ala con escarapela roja, mosquete largo con bayoneta. Cara de enojado.
+2) COMERCIANTE MONOPOLISTA: hombre rechoncho de levita larga, chaleco de brocato, peluquín empolvado y una bolsa de monedas en una mano; ataca con una vara de medir. Cara de avaro, simpático y ridículo.
+3) ARTILLERO DEL MOTÍN: casaca verde oscuro, gorro de fajina, un atacador de cañón como arma. Cara de mal humor.
+
+Cuadros, de izquierda a derecha:
+1 a 4: el enemigo 1, ciclo de caminata con el mosquete adelante.
+5: el enemigo 1 recibe un golpe y se echa hacia atrás.
+6: el enemigo 1 derrotado, sentado y aturdido, sin sangre.
+7 a 10: el enemigo 2, ciclo de caminata (vara al hombro).
+11: el enemigo 2 recibe un golpe.
+12: el enemigo 2 derrotado, sentado y aturdido, con la bolsa de monedas en la falda.
+13 a 16: el enemigo 3, ciclo de caminata con el atacador al hombro.
+17: el enemigo 3 recibe un golpe.
+18: el enemigo 3 derrotado, sentado y aturdido.
+
+FORMATO ESTRICTO: una sola fila horizontal de 18 cuadros iguales de 256 x 256 píxeles (imagen total 4608 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies apoyados en la misma línea imaginaria. Sin sangre ni violencia gráfica.
+
+######################################################################
+#### PARTE 3: JEFE DEL NIVEL 3
+######################################################################
+
+EL GRAN CABILDANTE (arquetipo inventado, no es una persona real):
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de un ENEMIGO caricaturesco de época: comerciante-político GRANDE y solemne de 1809, capa negra, golilla blanca, peluquín empolvado, bastón con puño de plata y, colgado al cuello, un llavero enorme con las llaves del "monopolio" (un cofre de especias lo sigue sobre ruedas). Debe verse pomposo y antipático, nunca violento ni sangriento. Ataca golpeando con el bastón.
+
+Cuadros, de izquierda a derecha: 1 a 4: ciclo de caminata altanera con el bastón; 5: levanta el bastón hacia atrás; 6: golpea hacia adelante con el bastón; 7: recibe un golpe (se echa hacia atrás); 8: derrotado, sentado sobre el cofre, con la peluca torcida y aturdido.
+
+FORMATO ESTRICTO: una sola fila horizontal de 8 cuadros iguales de 256 x 256 px (2048 x 256), FONDO TRANSPARENTE (PNG con alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies en la misma línea. Sin sangre.
+
+######################################################################
+#### PARTE 4: PERSONAJES QUE TE FRENAN (hoja de 3, bucle de 4 cuadros cada uno)
+######################################################################
+
+Usá las imágenes adjuntas como referencia de estilo. Hoja de sprites 2D, mismo estilo cartoon. Tres personajes del Buenos Aires de 1809, cada uno PARADO EN EL LUGAR en un bucle de 4 cuadros (respira, parpadea, gesticula):
+1) PATRICIO DE GUARDIA: soldado del regimiento de Patricios con casaca azul y vueltas rojas, sombrero de ala, mosquete al hombro, cara decidida.
+2) PULPERA: mujer criolla con pañuelo en la cabeza y delantal, con una jarra en una mano, mirando preocupada hacia la plaza.
+3) PREGONERO: hombre con tricornio y campanilla que lee un bando enrollado, mirada seria.
+
+FORMATO ESTRICTO: una sola fila de 12 cuadros iguales de 256 x 256 px (3072 x 256), fondo transparente, todos miran hacia la DERECHA, sin texto ni sombras.
