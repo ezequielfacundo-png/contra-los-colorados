@@ -2,7 +2,8 @@
 'use strict';
 var W=960,H=540,GY=480,P=798,SRC_X=164,SRC_W=1596;
 var Q=new URLSearchParams(location.search), CORRIDO=Q.has('corrido'), DEBUG=Q.has('debug'), INF=!Q.has('vidas');
-var N=window.NIVEL1;
+var N=(Q.get('nivel')==='2'&&window.NIVEL2)?window.NIVEL2:window.NIVEL1;
+SRC_X=N.srcX||SRC_X;SRC_W=N.srcW||SRC_W;
 var cv=document.getElementById('c'),cx=cv.getContext('2d',{alpha:false});
 function sizeView(){
   var vv=window.visualViewport,w=vv?vv.width:innerWidth,h=vv?vv.height:innerHeight,a=w/h;
@@ -108,7 +109,7 @@ function update(){
   // cámara
   var maxCam=(S.boss&&!S.bossDead)?N.jefe.x-W+340:LEN-W;
   if(!S.boss&&p.x>N.jefe.x-W+500&&!S.bossStarted){S.bossStarted=true;S.boss={x:N.jefe.x+300,y:GY,hp:N.jefe.hp,dead:0,hurt:0,cd:90,mode:0,t:0,entered:false};
-    card({tag:'Jefe',t:N.jefe.nombre,b:'Custodia el botín de Buenos Aires. Esquivá el sablazo (saltá o agachate) y no pares de disparar.'});}
+    card({tag:'Jefe',t:N.jefe.nombre,b:N.jefe.aviso||'Esquivá el sablazo (saltá o agachate) y no pares de disparar.'});}
   var tc=Math.max(S.cam,Math.min(p.x-330,maxCam));S.cam=Math.min(tc,LEN-W);
   if(p.x<S.cam+24)p.x=S.cam+24;if(p.x>S.cam+W-24)p.x=S.cam+W-24;
   // carteles
@@ -172,15 +173,17 @@ function update(){
 function endLevel(){
   setTimeout(function(){
     card(N.final,function(){
-      var ir=function(ok,n){startEp(ok,n);};
+      var ir=function(ok,n){if(N.episodio)startEp(ok,n);else fin(ok,n);};
       if(CORRIDO){ir(0,0);}else quiz(N.preguntas,function(ok){ir(ok,N.preguntas.length);});
     });
   },700);
 }
 function fin(ok,n){
   paused=true;S.done=true;
-  ov.innerHTML='<div class="card"><div class="tag">Nivel 1 completo</div><h2>La Reconquista</h2><p>Puntaje: <b>'+S.score+'</b>'+(n?' · Respuestas correctas: <b>'+ok+' de '+n+'</b>':'')+'</p><p>El nivel 2 (La Defensa, 1807) está en construcción.</p><button id="ok">Jugar de nuevo</button></div>';
+  var sig=window.NIVEL2&&N.n===1;
+  ov.innerHTML='<div class="card"><div class="tag">Nivel '+N.n+' completo</div><h2>'+N.nombre+'</h2><p>Puntaje: <b>'+S.score+'</b>'+(n?' · Respuestas correctas: <b>'+ok+' de '+n+'</b>':'')+'</p>'+(sig?'':'<p>El próximo nivel está en construcción.</p>')+(sig?'<button id="nx">Siguiente nivel ▶</button> ':'')+'<button id="ok">Jugar de nuevo</button></div>';
   ov.className='on';document.getElementById('ok').onclick=function(){ov.className='';reset();start(true);};
+  var nx=document.getElementById('nx');if(nx)nx.onclick=function(){var u=new URLSearchParams(location.search);u.set('nivel','2');u.set('who',who);location.search=u.toString();};
 }
 // ---------- dibujo ----------
 function frameDraw(img,a,i,x,y,s,flip){
@@ -191,17 +194,18 @@ function frameDraw(img,a,i,x,y,s,flip){
   cx.drawImage(img,sx,0,a.cw,a.ch,-w/2,0,w,h);
   cx.restore();
 }
-var BGS=[],STRIP=[],F11C=null;
+var BGS=[],STRIP=[],F11C=null,X0v=Math.round(SRC_X/2),X1v=Math.round((SRC_X+SRC_W)/2);
 function mk(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c;}
 function prepBG(){
   // cada fondo se reduce una sola vez a 960x540 (escala 1:2): dibujarlo cada cuadro es casi gratis
+  var X0=Math.round(SRC_X/2),X1=Math.round((SRC_X+SRC_W)/2);
   N.fondos.forEach(function(f,i){var c=mk(960,540);c.getContext('2d').drawImage(BG[i],0,0,960,540);BGS[i]=c;});
   // costura entre fondos: el palenque queda en el mismo lugar, se funden 160px alrededor
   for(var k=0;k<N.fondos.length-1;k++){
     var st=mk(200,540),g=st.getContext('2d');
-    g.drawImage(BGS[k],780,0,180,540,0,0,180,540);
+    g.drawImage(BGS[k],X1-100,0,180,540,0,0,180,540);
     var t=mk(180,540),tg=t.getContext('2d');
-    tg.drawImage(BGS[k+1],2,0,180,540,0,0,180,540);
+    tg.drawImage(BGS[k+1],X0-80,0,180,540,0,0,180,540);
     var gr=tg.createLinearGradient(0,0,180,0);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.89,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,1)');
     tg.globalCompositeOperation='destination-in';tg.fillStyle=gr;tg.fillRect(0,0,180,540);
     g.drawImage(t,20,0);STRIP[k]=st;
@@ -210,7 +214,7 @@ function prepBG(){
 }
 function drawBG(){
   var ix=Math.floor(S.cam/P),n=N.fondos.length,k;
-  for(k=ix;k<=ix+2&&k<n;k++){if(BGS[k])cx.drawImage(BGS[k],82,0,798,540,Math.round(k*P-S.cam),0,798,540);}
+  for(k=ix;k<=ix+2&&k<n;k++){if(BGS[k])cx.drawImage(BGS[k],X0v,0,X1v-X0v,540,Math.round(k*P-S.cam),0,798,540);}
   for(k=Math.max(0,ix-1);k<=ix+2&&k<n-1;k++){if(STRIP[k])cx.drawImage(STRIP[k],Math.round((k+1)*P-100-S.cam),0);}
 }
 function shadow(x,y,w){cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(x,y+2,w,6,0,0,7);cx.fill();}
@@ -285,7 +289,7 @@ function drawHUD(){
   for(var i=0;i<5;i++){cx.fillStyle=i<S.hp?'#e74c3c':'#555';cx.fillRect(16+i*20,36,16,12);}
   cx.fillStyle='#fff';cx.fillText(INF?'♥ ∞':'♥ x'+S.lives,122,47);
   cx.fillStyle='rgba(0,0,0,.45)';cx.fillRect(W-208,8,200,22);cx.fillStyle='#e8c84a';cx.fillRect(W-204,14,192*Math.min(1,S.p.x/LEN),10);
-  cx.fillStyle='#fff';cx.font='12px sans-serif';cx.textAlign='right';cx.fillText('Nivel 1 · '+N.nombre+' '+N.anio,W-12,44);
+  cx.fillStyle='#fff';cx.font='12px sans-serif';cx.textAlign='right';cx.fillText('Nivel '+N.n+' · '+N.nombre+' '+N.anio,W-12,44);
 }
 function render(){
   if(S.ep){renderEp();return;}
@@ -414,12 +418,15 @@ if(fsb){
 }
 setInterval(function(){document.body.classList.toggle('menu',paused||state!=='play');},120);
 // ---------- arranque ----------
-var base='assets/nivel1/';
+var base='assets/nivel1/',lb='assets/nivel'+N.n+'/';
+var jefeF=N.jefeAtlas||'jefe',npcsF=N.npcsAtlas||'npcs';
 Promise.all([].concat(
-  N.fondos.map(function(f,i){return load(base+'fondos/'+f+'.jpg').then(function(im){BG[i]=im;});}),
+  N.fondos.map(function(f,i){return load(lb+'fondos/'+f+'.jpg').then(function(im){BG[i]=im;});}),
   fetch(base+'atlas/atlas.json').then(function(r){return r.json()}).then(function(m){['guemes','caballo'].forEach(function(k){if(m[k])AT[k]=m[k];});['liniers_ataque','guemes_ataque'].forEach(function(k){if(m[k]){AT[k]=m[k];load(base+'atlas/'+k+'.webp').then(function(im){IM[k]=im;}).catch(function(){});}});}).catch(function(){}),
-  [load(base+'fondos/F11_Barco_ingles_varado.jpg').then(function(im){IM.f11=im;})],
-  ['liniers','guemes','caballo','marinero','enemigos','jefe','npcs'].map(function(n){return load(base+'atlas/'+n+'.webp').then(function(im){IM[n]=im;});})
+  fetch(lb+'atlas/atlas.json').then(function(r){return r.json()}).then(function(m){if(m[jefeF])AT.jefe=m[jefeF];if(m[npcsF])AT.npcs=m[npcsF];}).catch(function(){}),
+  N.episodio?[load(base+'fondos/F11_Barco_ingles_varado.jpg').then(function(im){IM.f11=im;})]:[],
+  ['liniers','guemes','caballo','marinero','enemigos'].map(function(n){return load(base+'atlas/'+n+'.webp').then(function(im){IM[n]=im;});}),
+  [load(lb+'atlas/'+jefeF+'.webp').then(function(im){IM.jefe=im;}),load(lb+'atlas/'+npcsF+'.webp').then(function(im){IM.npcs=im;})]
 )).then(function(){
   prepBG();document.getElementById('loading').style.display='none';
   var sel=document.getElementById('sel');sel.style.display='flex';

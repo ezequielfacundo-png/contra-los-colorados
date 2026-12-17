@@ -13,6 +13,13 @@ def main(name, path, outdir, N, ref_h):
     n, lab, st, _ = cv2.connectedComponentsWithStats(a, connectivity=8)
     comps = sorted([i for i in range(1, n) if st[i, 4] > 4000], key=lambda i: st[i, 0])
     masks = [(lab == i) for i in comps]
+    # si sobran (espada suelta, humo), unir el par contiguo más cercano
+    while len(masks) > N:
+        xr = [np.where(m.any(0))[0] for m in masks]
+        order = sorted(range(len(masks)), key=lambda i: xr[i].min())
+        masks = [masks[i] for i in order]; xr = [xr[i] for i in order]
+        gaps = [xr[i + 1].min() - xr[i].max() for i in range(len(masks) - 1)]
+        j = int(np.argmin(gaps)); masks[j:j + 2] = [masks[j] | masks[j + 1]]
     # partir los más anchos hasta llegar a N
     while len(masks) < N:
         ws = [np.where(m.any(0))[0] for m in masks]
