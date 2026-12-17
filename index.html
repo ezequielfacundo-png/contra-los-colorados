@@ -4,9 +4,9 @@
 <title>Contra los Colorados</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7a1f1f">
 <style>
-html,body{margin:0;height:100%;background:#14100e;color:#fff;font-family:system-ui,sans-serif;overflow:hidden}
-#wrap{position:relative;width:100vw;height:100vh;display:flex;align-items:center;justify-content:center}
-#stage{position:relative;aspect-ratio:16/9;width:min(100vw,calc(100vh*16/9));max-height:100vh}
+html,body{margin:0;height:100%;position:fixed;inset:0;background:#14100e;color:#fff;font-family:system-ui,sans-serif;overflow:hidden}
+#wrap{position:relative;width:100vw;height:100dvh;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;aspect-ratio:16/9;width:min(100vw,calc(100dvh*16/9));max-height:100dvh}
 canvas{width:100%;height:100%;display:block;background:#000}
 #ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,6,4,.72);padding:3%;box-sizing:border-box}
 #ov.on{display:flex}
@@ -27,7 +27,7 @@ button.op.good{background:#bfe3b0;border-color:#3d8b2f}button.op.bad{background:
 .touch #touch{display:block}
 #touch div{position:absolute;bottom:3%;display:flex;gap:8px}
 #touch .L{left:2%}#touch .R{right:2%}
-#touch button{width:clamp(48px,9vw,76px);height:clamp(48px,9vw,76px);border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5);font-size:22px;padding:0;margin:0;color:#fff;touch-action:none}
+#touch button{width:clamp(44px,8dvh,72px);height:clamp(44px,8dvh,72px);border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5);font-size:22px;padding:0;margin:0;color:#fff;touch-action:none}
 #touch button.d{background:rgba(255,255,255,.5)}
 </style></head><body>
 <div id="wrap"><div id="stage">

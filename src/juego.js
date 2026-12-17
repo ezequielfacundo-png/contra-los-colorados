@@ -192,7 +192,7 @@ function drawEnemy(e){
   else if(e.hurt>0)f=d.f+4;
   else f=d.f+Math.floor(e.w)%4;
   shadow(x,e.y,30);
-  frameDraw(IM.enemigos,a,f,x,e.y,.66,e.face>0);
+  frameDraw(IM.enemigos,a,f,x,e.y,.66,e.face<0);
   cx.globalAlpha=1;
 }
 function drawBoss(){
@@ -271,7 +271,7 @@ function renderEp(){
   E.en.forEach(function(e){
     var f=e.dead?7:e.hurt>0?6:e.atk>0?(e.atk>14?4:5):Math.floor(e.w)%4;
     if(e.dead)cx.globalAlpha=Math.max(0,1-e.dead/60);
-    shadow(e.x,GY,30);frameDraw(IM.marinero,AT.marinero,f,e.x,GY,.66,E.px<e.x?false:true);
+    shadow(e.x,GY,30);frameDraw(IM.marinero,AT.marinero,f,e.x,GY,.66,E.px<e.x?true:false);
     cx.globalAlpha=1;
   });
   var f=E.air?(E.vy<0?4:5):E.atk>0?6:E.mv?Math.floor(E.w)%4:7;
