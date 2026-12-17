@@ -1,0 +1,46 @@
+PROMPTS PARA GEMINI - "CONTRA LOS COLORADOS" - NIVEL 2: LA DEFENSA DE BUENOS AIRES (1807)
+
+CÓMO USARLOS: igual que en el Nivel 1 (docs/prompts_gemini_nivel1.txt). Un chat de Gemini por prompt, con 1 o 2 hojas de referencia de estilo adjuntas (las del Nivel 1 sirven y mantienen el estilo). Los personajes jugables (Liniers, Güemes) y los enemigos comunes (soldado de casaca colorada, gaitero, artillero) SE REUTILIZAN del Nivel 1: para este nivel solo hacen falta FONDOS, UN JEFE NUEVO y, si querés, 3 NPCs nuevos.
+
+######################################################################
+#### PARTE 1: FONDOS. 10 IMÁGENES (mismo formato y truco del palenque que el Nivel 1)
+######################################################################
+
+FORMATO: 10 imágenes SEPARADAS de 2400 x 1350 px (16:9). Cada imagen empieza y termina con el MISMO palenque de madera con soga y farol de aceite chico, a 120 px de cada borde, idéntico en ambos bordes. Para que salgan consecutivas: generá la 1; para la 2 adjuntá la 1 y agregá "Continuá hacia la derecha esta escena. El primer 8% del borde izquierdo debe ser idéntico al último 8% del borde derecho de la imagen adjunta". Repetir con cada una.
+
+PLANTILLA (cambiar [ESCENA]):
+Usá las imágenes adjuntas como referencia de estilo. Generá un fondo de videojuego 2D de acción lateral de 2400 x 1350 píxeles (16:9), estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas, luz de invierno rioplatense (junio y julio de 1807, cielo gris con claros fríos). SIN personajes en primer plano. Escena: [ESCENA]. Composición: horizonte a ~80% de la altura, franja inferior (piso de tierra o adoquín) lisa, clara y despejada para caminar. Palenque idéntico en ambos bordes, a 120 px de cada uno. Sin texto legible, sin firma, sin personas reales.
+
+ESCENAS (en orden):
+F1. Ensenada de Barragán, fines de junio de 1807: costa baja con juncales y barro, lanchones de desembarco varados, muchos barcos de guerra a lo lejos en el río, cielo gris.
+F2. Camino de tierra anegado hacia Buenos Aires: charcos y barro, carretas de bueyes encajadas, pasto alto, ombúes pelados.
+F3. Cañada de Miserere y los Corrales (afueras de Buenos Aires): corrales de palo a pique, tunales, puente de madera sobre un arroyito, hacienda de vacas.
+F4. Arrabal con quintas y huertas: casas bajas con techo de paja, cercos de tuna, un horno de barro, humo de fogones.
+F5. Calle de tierra de la ciudad con las casas cerradas a cal y canto: zaguanes con barricadas de cajones y muebles, azoteas con tinajas y ollas asomando por el borde.
+F6. Calle empedrada en pendiente con balcones y azoteas: tinajas de agua y ollas humeantes apoyadas en las cornisas (para arrojar agua hirviendo, sin personas), ladrillos y tejas apilados.
+F7. Plaza de Toros del Retiro: la gran plaza circular de madera y ladrillo con su portón y graderías, cañones de campaña emplazados atrás de las tablas, humo de pólvora flotando.
+F8. Convento de Santo Domingo y su iglesia con las banderas colgadas en el interior visible desde el atrio: calle de adoquines, barricada de carros dados vuelta.
+F9. Plaza Mayor con la Recova, el Cabildo al fondo y la Catedral: adoquines mojados, cañones apuntando a las bocacalles, banderas españolas.
+F10. Frente del Fuerte con el portón abierto y el pabellón español flameando, un cielo que se despeja con luz dorada de atardecer.
+
+######################################################################
+#### PARTE 2: JEFE DEL NIVEL 2
+######################################################################
+
+EL COMANDANTE DE LAS COLUMNAS (arquetipo inventado, no es una persona real):
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de un ENEMIGO caricaturesco de época: oficial británico GRANDE, rígido y obstinado de 1807, casaca roja con charreteras, bicornio, un mapa gigante enrollado bajo el brazo con el que se confunde, y un catalejo. Aire de quien no entiende por qué la ciudad no se rinde. Ataca con una espada de gala y da órdenes con el catalejo.
+
+Cuadros, de izquierda a derecha: 1 a 4: ciclo de caminata rígida con el mapa; 5: levanta la espada hacia atrás; 6: ataca hacia adelante con la espada; 7: recibe un golpe (se echa hacia atrás); 8: derrotado, sentado sobre un cajón con el mapa desplegado sobre la cabeza.
+
+FORMATO ESTRICTO: una sola fila horizontal de 8 cuadros iguales de 256 x 256 px (imagen total 2048 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies en la misma línea imaginaria. Sin sangre.
+
+######################################################################
+#### PARTE 3: PERSONAJES QUE TE FRENAN (hoja de 3, bucle de 4 cuadros cada uno)
+######################################################################
+
+Usá las imágenes adjuntas como referencia de estilo. Hoja de sprites 2D, mismo estilo cartoon. Tres personajes del Buenos Aires de 1807, cada uno PARADO EN EL LUGAR en un bucle de 4 cuadros (respira, parpadea, gesticula):
+1) VECINA EN LA AZOTEA: mujer criolla con mantilla y delantal que sostiene una olla humeante con las dos manos, lista para arrojarla.
+2) ESCLAVO LIBERTO MILICIANO: hombre afrodescendiente con gorro de milicia y casaca sencilla, mosquete al hombro, sonriendo con orgullo.
+3) CURA DEL CONVENTO: fraile dominico con hábito blanco y negro, rosario en la mano, mirada serena.
+
+FORMATO ESTRICTO: una sola fila de 12 cuadros iguales de 256 x 256 px (3072 x 256), fondo transparente, todos miran hacia la DERECHA, sin texto ni sombras.
