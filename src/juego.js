@@ -11,7 +11,7 @@ function load(src){return new Promise(function(ok,ko){var i=new Image();i.onload
 // ---------- audio mínimo (sin archivos) ----------
 var AC=null;function sfx(f,d,t,v){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type=t||'square';o.frequency.value=f;g.gain.value=v||0.04;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+d);o.stop(AC.currentTime+d);}catch(e){}}
 // ---------- estado ----------
-var S,keys={},pad={},paused=true,state='load',frame=0,who='liniers';
+var S,keys={},pad={ax:0,ay:0},paused=true,state='load',frame=0,who='liniers';
 var LEN=N.fondos.length*P;
 function reset(){
   S={cam:0,score:0,lives:3,hp:5,
@@ -87,9 +87,10 @@ function update(){
   if(S.ep){updateEp();return;}
   frame++;var p=S.p;
   var L=keys.ArrowLeft||keys.a||pad.l,R=keys.ArrowRight||keys.d||pad.r;
-  p.aimUp=!!(keys.ArrowUp||keys.w||pad.u);p.crouch=!!(keys.ArrowDown||keys.s||pad.d)&&!p.air;
+  p.aimUp=!!(keys.ArrowUp||keys.w||pad.ay<-.55);p.crouch=!!(keys.ArrowDown||keys.s||pad.ay>.55)&&!p.air;
   var sp=p.crouch?0:3.1;p.vx=0;
-  if(L){p.vx=-sp;p.face=-1;}if(R){p.vx=sp;p.face=1;}
+  if(L){p.vx=-sp;p.face=-1;}else if(R){p.vx=sp;p.face=1;}
+  else if(Math.abs(pad.ax)>.18&&!p.crouch){p.vx=sp*Math.max(-1,Math.min(1,pad.ax*1.15));p.face=pad.ax>0?1:-1;}
   p.x+=p.vx;if(p.vx)p.walk+=.22;
   if((keys[' ']||keys.z||pad.a)&&!p.air&&!p.crouch){p.vy=-12.5;p.air=true;sfx(420,.1,'triangle',.04);}
   if(p.air){p.vy+=.62;p.y+=p.vy;if(p.y>=GY){p.y=GY;p.vy=0;p.air=false;}}
@@ -276,7 +277,8 @@ function updateEp(){
   var E=S.ep;frame++;E.t++;
   if(E.boarding)return;
   var L=keys.ArrowLeft||keys.a||pad.l,R=keys.ArrowRight||keys.d||pad.r;
-  var vx=0;if(L){vx=-4;E.face=-1;}if(R){vx=4;E.face=1;}E.px=Math.max(70,Math.min(W-90,E.px+vx));E.mv=vx!==0;if(vx)E.w+=.25;
+  var vx=0;if(L){vx=-4;E.face=-1;}if(R){vx=4;E.face=1;}
+  if(!L&&!R&&Math.abs(pad.ax)>.18){vx=4*Math.max(-1,Math.min(1,pad.ax*1.15));E.face=pad.ax>0?1:-1;}E.px=Math.max(70,Math.min(W-90,E.px+vx));E.mv=vx!==0;if(vx)E.w+=.25;
   if((keys[' ']||keys.z||pad.a)&&!E.air){E.vy=-12;E.air=true;sfx(300,.12,'triangle',.05);}
   if(E.air){E.vy+=.62;E.y+=E.vy;if(E.y>=GY){E.y=GY;E.vy=0;E.air=false;}}
   if((keys.x||keys.j||keys.k||pad.b)&&E.cd<=0){E.atk=16;E.cd=24;sfx(500,.1,'sawtooth',.04);}
@@ -349,6 +351,17 @@ window.addEventListener('keyup',function(e){keys[e.key.length===1?e.key.toLowerC
   b.addEventListener('mousedown',on);b.addEventListener('mouseup',off);b.addEventListener('mouseleave',off);
 });
 if('ontouchstart' in window||Q.has('touch'))document.body.classList.add('touch');
+// joystick analógico
+(function(){
+  var j=document.getElementById('joy'),k=document.getElementById('knob'),id=null;if(!j)return;
+  function mv(e){var r=j.getBoundingClientRect(),R=r.width/2,dx=e.clientX-(r.left+R),dy=e.clientY-(r.top+R),d=Math.hypot(dx,dy),m=R*.8;
+    if(d>m){dx=dx/d*m;dy=dy/d*m;}pad.ax=dx/m;pad.ay=dy/m;k.style.transform='translate('+dx+'px,'+dy+'px)';}
+  function end(){id=null;pad.ax=0;pad.ay=0;k.style.transform='';}
+  j.addEventListener('pointerdown',function(e){e.preventDefault();id=e.pointerId;j.setPointerCapture(id);mv(e);});
+  j.addEventListener('pointermove',function(e){if(e.pointerId===id){e.preventDefault();mv(e);}});
+  j.addEventListener('pointerup',function(e){if(e.pointerId===id)end();});
+  j.addEventListener('pointercancel',end);
+})();
 // ---------- arranque ----------
 var base='assets/nivel1/';
 Promise.all([].concat(
