@@ -2,6 +2,7 @@
 // Las tesis de González y de Gullo se presentan tal cual, con la fuente (libro y capítulo) al pie.
 window.NIVEL1 = {
   n: 1, anio: 1806, nombre: 'La Reconquista',
+  srcX: 120, srcW: 1682,
   fondos: ['F01_Costa_de_Quilmes','F02_Camino_a_Lujan','F03_Afueras_de_Buenos_Aires','F04_Barrio_colonial','F05_Calle_empedrada','F06_Puerto_de_Buenos_Aires','F07_Plaza_de_la_Victoria','F08_Convento_Santo_Domingo','F09_Calle_de_la_Reconquista','F10_Fuerte_de_Buenos_Aires'],
   intro: {
     tag: '25 de junio de 1806',

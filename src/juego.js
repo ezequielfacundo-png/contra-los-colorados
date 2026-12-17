@@ -210,7 +210,7 @@ function prepBG(){
     tg.globalCompositeOperation='destination-in';tg.fillStyle=gr;tg.fillRect(0,0,180,540);
     g.drawImage(t,20,0);STRIP[k]=st;
   }
-  if(IM.f11){F11C=mk(960,540);F11C.getContext('2d').drawImage(IM.f11,SRC_X,0,SRC_W,1080,0,0,960,540);}
+  if(IM.f11){F11C=mk(960,540);F11C.getContext('2d').drawImage(IM.f11,164,0,1596,1080,0,0,960,540);}
 }
 function drawBG(){
   var ix=Math.floor(S.cam/P),n=N.fondos.length,k;
