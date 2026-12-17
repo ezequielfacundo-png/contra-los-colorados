@@ -62,7 +62,8 @@ function quiz(qs,cb){
 }
 // ---------- entidades ----------
 var ET=N.et||[{n:'soldado',f:0,hp:2,v:1.1,sh:1},{n:'gaitero',f:6,hp:3,v:1.7,sh:0},{n:'artillero',f:12,hp:3,v:.8,sh:2}];
-function mkEnemy(x,t){var d=ET[t];return {x:x,y:GY,t:t,hp:d.hp,dead:0,hurt:0,cd:60+Math.random()*90,w:0};}
+var HPM=3; // los soldados aguantan una tanda de golpes
+function mkEnemy(x,t){var d=ET[t];return {x:x,y:GY,t:t,hp:d.hp*HPM,kv:0,dead:0,hurt:0,cd:60+Math.random()*90,w:0};}
 function shoot(){
   var p=S.p;if(p.rl>0||p.sl>0)return;
   p.rl=170;p.flash=18;sfx(90,.35,'sawtooth',.09);sfx(300,.12,'square',.05);
@@ -105,7 +106,7 @@ function doSlash(){
   var p=S.p,f=p.face,g=GOLPE[p.kind],dmg=g.dmg,R=g.reach*AR.r;
   S.en.forEach(function(e){
     if(e.dead)return;var rel=(e.x-p.x)*f;
-    if(rel>-25&&rel<R&&Math.abs(p.y-e.y)<g.vy){e.hp-=dmg;e.hurt=7+(dmg>2?5:0);e.x+=f*g.kb;sfx(dmg>2?100:160,dmg>2?.1:.05,'square',.045);S.score+=5*dmg;if(e.hp<=0){e.dead=1;S.score+=100*(e.t+1)+50;}}
+    if(rel>-25&&rel<R&&Math.abs(p.y-e.y)<g.vy){e.hp-=dmg;e.hurt=10+dmg*3;e.kv=f*g.kb*.15;sfx(dmg>2?100:160,dmg>2?.1:.05,'square',.045);S.score+=5*dmg;if(e.hp<=0){e.dead=1;S.score+=100*(e.t+1)+50;}}
   });
   S.eb.forEach(function(b){var rel=(b.x-p.x)*f;if(rel>0&&rel<R&&b.y>p.y-210&&b.y<p.y){b.life=0;S.score+=10;sfx(700,.05,'triangle',.04);}});
   var B=S.boss;if(B&&!B.dead){var r=(B.x-p.x)*f;if(r>-25&&r<R+60){B.hp-=dmg;B.hurt=5+(dmg>2?4:0);sfx(110,.05,'square',.05);if(B.hp<=0){B.dead=1;S.bossDead=true;S.score+=2000;endLevel();}}}
@@ -153,8 +154,9 @@ function update(){
   // enemigos
   S.en.forEach(function(e){
     var d=ET[e.t];
-    if(e.dead){e.dead++;return;}
+    if(e.dead){e.dead++;e.x+=e.kv;e.kv*=.9;return;}
     if(e.hurt>0)e.hurt--;
+    if(Math.abs(e.kv)>.05){e.x+=e.kv;e.kv*=.85;if(e.x>S.cam+W+30)e.x=S.cam+W+30;}else e.kv=0;
     var dx=p.x-e.x;e.face=dx>0?1:-1;
     if(e.hurt==0){
       if(d.sh===2){ if(Math.abs(dx)>420)e.x+=e.face*d.v;else if(Math.abs(dx)<280)e.x-=e.face*d.v*.5; }
@@ -162,7 +164,7 @@ function update(){
       e.w+=.14*(d.v>1.2?1.6:1);
     }
     e.cd--;
-    if(e.cd<=0&&Math.abs(dx)<520&&e.x<S.cam+W-10&&e.x>S.cam+10){
+    if(e.cd<=0&&e.hurt<=0&&Math.abs(dx)<520&&e.x<S.cam+W-10&&e.x>S.cam+10){
       if(d.sh===1){S.eb.push({x:e.x+e.face*30,y:e.y-120,vx:e.face*4.2,vy:0,r:4,life:200});e.cd=110+Math.random()*80;sfx(150,.07,'square',.03);}
       else if(d.sh===2){S.eb.push({x:e.x+e.face*30,y:e.y-160,vx:e.face*3.4,vy:-6.2,g:.2,r:7,life:200});e.cd=170+Math.random()*60;sfx(70,.18,'sawtooth',.05);}
       else e.cd=60;
@@ -182,7 +184,7 @@ function update(){
     S.en.forEach(function(e){
       if(e.dead||b.dead)return;
       var id=S.en.indexOf(e);if(b.pierce&&b.h[id])return;
-      if(Math.abs(b.x-e.x)<34&&b.y>e.y-170&&b.y<e.y){if(b.pierce)b.h[id]=1;else{b.dead=1;b.life=0;}e.hp-=(b.dmg||1);e.hurt=14;sfx(120,.06,'square',.04);
+      if(Math.abs(b.x-e.x)<34&&b.y>e.y-170&&b.y<e.y){if(b.pierce)b.h[id]=1;else{b.dead=1;b.life=0;}e.hp-=(b.dmg||1);e.hurt=22;e.kv=(b.vx>0?1:-1)*(b.dmg||1)*1.2;sfx(120,.06,'square',.04);
         if(e.hp<=0){e.dead=1;S.score+=100*(e.t+1);}}});
     var B=S.boss;
     if(B&&!B.dead&&!b.dead&&!(b.h&&b.h.boss)&&Math.abs(b.x-B.x)<85&&b.y>B.y-265&&b.y<B.y){if(b.pierce)b.h.boss=1;else{b.dead=1;b.life=0;}B.hp-=(b.dmg||1);B.hurt=8;sfx(100,.06,'square',.05);if(B.hp<=0){B.dead=1;S.bossDead=true;S.score+=2000;endLevel();}}
@@ -302,7 +304,7 @@ function drawPlayer(){
 function drawEnemy(e){
   var d=ET[e.t],a=AT.enemigos,x=e.x-S.cam,f;
   if(e.dead){cx.globalAlpha=Math.max(0,1-(e.dead-40)/40);f=d.f+5;}
-  else if(e.hurt>0)f=d.f+4;
+  else if(e.hurt>0){f=d.f+4;x+=(e.hurt%2?3:-3);}
   else f=d.f+Math.floor(e.w)%4;
   shadow(x,e.y,30);
   frameDraw(IM.enemigos,a,f,x,e.y,.66,e.face<0);
