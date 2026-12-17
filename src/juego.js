@@ -6,6 +6,7 @@ var N=window.NIVEL1;
 var cv=document.getElementById('c'),cx=cv.getContext('2d');
 cv.width=W;cv.height=H;
 var AT={liniers:{n:16,cw:196,ch:352,foot:340},guemes:{n:16,cw:188,ch:352,foot:340.5},caballo:{n:8,cw:396,ch:352,foot:340},marinero:{n:9,cw:313,ch:352,foot:327.5},enemigos:{n:18,cw:183,ch:352,foot:328},jefe:{n:8,cw:352,ch:352,foot:326.5},npcs:{n:12,cw:235,ch:352,foot:335}};
+var ATK={liniers_ataque:{s1:[0,1,2,3],s2:[4,5,5,3],shot:[7,9,9,8],rl:[10,11,12,13,14,15,16,16]},guemes_ataque:{s1:[0,1,2,3],s2:[4,5,6,7],shot:[8,9,10,11],rl:[12,13,14,15,16,17,18,18]}};
 var IM={},BG=[];
 function load(src){return new Promise(function(ok,ko){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){ko(src)};i.src=src;});}
 // ---------- audio mínimo (sin archivos) ----------
@@ -59,11 +60,11 @@ var ET=[{n:'soldado',f:0,hp:2,v:1.1,sh:1},{n:'gaitero',f:6,hp:3,v:1.7,sh:0},{n:'
 function mkEnemy(x,t){var d=ET[t];return {x:x,y:GY,t:t,hp:d.hp,dead:0,hurt:0,cd:60+Math.random()*90,w:0};}
 function shoot(){
   var p=S.p;if(p.rl>0||p.sl>0)return;
-  p.rl=170;p.flash=14;sfx(90,.35,'sawtooth',.09);sfx(300,.12,'square',.05);
+  p.rl=170;p.flash=18;sfx(90,.35,'sawtooth',.09);sfx(300,.12,'square',.05);
   var up=p.aimUp,mv=Math.abs(p.vx)>0.1,vx,vy,y=p.y-(p.crouch?70:122);
   if(up&&!mv){vx=0;vy=-16;y=p.y-185;}else if(up){vx=p.face*11;vy=-11;y=p.y-170;}else{vx=p.face*17;vy=0;}
   S.bul.push({x:p.x+(vx?p.face*62:0),y:y,vx:vx,vy:vy,life:80,dmg:4,pierce:true,h:{}});
-  S.fx.push({t:'humo',x:p.x+p.face*70,y:y,life:34,max:34});S.fx.push({t:'fogonazo',x:p.x+p.face*66,y:y,f:p.face,life:7,max:7});p.x-=p.face*10;
+  S.fx.push({t:'humo',x:p.x+p.face*70,y:y,life:34,max:34});if(!IM[who+'_ataque'])S.fx.push({t:'fogonazo',x:p.x+p.face*66,y:y,f:p.face,life:7,max:7});p.x-=p.face*10;
 }
 function slash(){
   var p=S.p;if(p.sl>0||p.slcd>0)return;
@@ -179,6 +180,7 @@ function fin(ok,n){
 }
 // ---------- dibujo ----------
 function frameDraw(img,a,i,x,y,s,flip){
+  if(a.k)s=s/a.k;
   var sx=i*a.cw,w=a.cw*s,h=a.ch*s;
   cx.save();cx.translate(x,y-a.foot*s);
   if(flip){cx.scale(-1,1);}
@@ -205,9 +207,10 @@ function drawPlayer(){
   else f=6;
   var AK=who+'_ataque',AA=IM[AK]?AT[AK]:null,usaAA=false;
   if(AA&&!p.air){
-    if(p.sl>0){f=(p.cmb?4:0)+Math.min(3,Math.floor((1-p.sl/14)*4));usaAA=true;}
-    else if(p.flash>0&&!mv&&!p.aimUp&&!p.crouch){f=8+Math.min(3,Math.floor((1-p.flash/14)*4));usaAA=true;}
-    else if(p.rl>0&&p.rl<=170&&!mv&&!p.aimUp&&!p.crouch&&p.flash<=0){f=12+Math.min(7,Math.floor((1-p.rl/170)*8));usaAA=true;}
+    var M=ATK[AK];
+    if(p.sl>0){f=(p.cmb?M.s2:M.s1)[Math.min(3,Math.floor((1-p.sl/14)*4))];usaAA=true;}
+    else if(p.flash>0&&!mv&&!p.aimUp&&!p.crouch){f=M.shot[Math.min(3,Math.floor((1-p.flash/18)*4))];usaAA=true;}
+    else if(p.rl>0&&!mv&&!p.aimUp&&!p.crouch&&p.flash<=0){f=M.rl[Math.min(7,Math.floor((1-p.rl/170)*8))];usaAA=true;}
   }
   if(!usaAA){
     if(p.sl>0&&!p.air){f=10;}
@@ -217,7 +220,7 @@ function drawPlayer(){
   if(usaAA)frameDraw(IM[AK],AA,f,p.x-S.cam,p.y,.66,p.face<0);
   else frameDraw(img,a,f,p.x-S.cam+(p.sl>0?p.face*8:0),p.y,.66,p.face<0);
   var sx=p.x-S.cam;
-  if(p.sl>0){ // arco del sablazo
+  if(p.sl>0&&!usaAA){ // arco del sablazo
     var t=1-p.sl/14,al=Math.sin(Math.min(1,t)*Math.PI);
     cx.save();cx.translate(sx+p.face*30,p.y-105);if(p.face<0)cx.scale(-1,1);
     cx.strokeStyle='rgba(235,240,250,'+(.15+.8*al)+')';cx.lineWidth=7;cx.lineCap='round';
@@ -388,6 +391,7 @@ if(fsb){
   };
   document.addEventListener('fullscreenchange',function(){fsb.textContent=document.fullscreenElement?'🗗':'⛶';setTimeout(window.fit&&fit,200);});
 }
+setInterval(function(){document.body.classList.toggle('menu',paused||state!=='play');},120);
 // ---------- arranque ----------
 var base='assets/nivel1/';
 Promise.all([].concat(

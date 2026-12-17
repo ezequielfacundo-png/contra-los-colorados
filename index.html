@@ -24,13 +24,15 @@ button.op.good{background:#bfe3b0;border-color:#3d8b2f}button.op.bad{background:
 #sel small{opacity:.8;font-size:clamp(11px,1.8vw,14px)}
 #mute{position:absolute;top:8px;right:8px;margin:0;padding:.2em .5em;z-index:5;background:rgba(0,0,0,.5);font-size:18px;top:34px}
 #fs{position:absolute;top:68px;right:8px;margin:0;padding:.2em .5em;z-index:5;background:rgba(0,0,0,.5);font-size:18px}
-#touch{display:none}
-#joy{position:relative;width:clamp(110px,26dvh,190px);height:clamp(110px,26dvh,190px);border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);touch-action:none;margin:0 0 4px 10px}
+#touch{display:none;z-index:1}
+.menu #touch{display:none!important}
+#ov,#sel{z-index:10}
+#joy{position:relative;width:clamp(84px,21dvh,140px);height:clamp(84px,21dvh,140px);border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);touch-action:none;margin:0 0 4px 10px}
 #knob{position:absolute;left:50%;top:50%;width:42%;height:42%;margin:-21% 0 0 -21%;border-radius:50%;background:rgba(255,255,255,.45);border:2px solid rgba(255,255,255,.8);pointer-events:none}
 .touch #touch{display:block}
 #touch div{position:absolute;bottom:3%;display:flex;gap:8px}
 #touch .L{left:2%}#touch .R{right:2%}
-#touch button{width:clamp(44px,8dvh,72px);height:clamp(44px,8dvh,72px);border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5);font-size:22px;padding:0;margin:0;color:#fff;touch-action:none}
+#touch button{width:clamp(38px,7dvh,58px);height:clamp(38px,7dvh,58px);border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5);font-size:22px;padding:0;margin:0;color:#fff;touch-action:none}
 #touch button.d{background:rgba(255,255,255,.5)}
 </style></head><body>
 <div id="wrap"><div id="stage">
@@ -56,5 +58,5 @@ addEventListener('resize',fit);addEventListener('orientationchange',function(){s
 if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 fit();setTimeout(fit,300);
 </script>
-<script src="src/nivel1.js?v=5"></script><script src="src/juego.js?v=5"></script>
+<script src="src/nivel1.js?v=6"></script><script src="src/juego.js?v=6"></script>
 </body></html>
