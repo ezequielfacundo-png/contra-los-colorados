@@ -6,7 +6,7 @@ window.NIVEL1 = {
   intro: {
     tag: '25 de junio de 1806',
     t: 'Los colorados desembarcan',
-    b: 'Una flota inglesa fondea frente a Quilmes. El virrey Sobremonte huye hacia Córdoba y Buenos Aires cae casi sin pelear. Según Gullo, la gente de la pampa los llamó "colorados" por el color de sus casacas. Abrite paso hasta el Fuerte: hay una ciudad para reconquistar.',
+    b: 'Una flota inglesa fondea frente a Quilmes. El virrey Sobremonte huye hacia Córdoba y Buenos Aires cae casi sin pelear. Según Gullo, la gente de la pampa los llamó "colorados" por el color de sus casacas. Abrite paso a sablazo limpio hasta el Fuerte, y guardá el mosquetazo (X: sablazo, C: mosquete, que tarda en recargar) para cuando de verdad lo necesites.',
     fuente: ''
   },
   // Carteles que saltan al pasar por una posición del mundo (x)
