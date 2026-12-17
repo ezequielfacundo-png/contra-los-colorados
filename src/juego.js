@@ -19,9 +19,9 @@ var AC=null;function sfx(f,d,t,v){try{AC=AC||new (window.AudioContext||window.we
 // ---------- estado ----------
 var S,keys={},pad={ax:0,ay:0},paused=true,state='load',frame=0,who='liniers';
 var LEN=N.fondos.length*P;
-function reset(){
+function reset(){AR=ARMA[who]||ARMA.guemes;
   S={cam:0,score:0,lives:3,hp:5,
-     p:{x:120,y:GY,vx:0,vy:0,face:1,air:false,crouch:false,aimUp:false,cd:0,flash:0,inv:0,walk:0,sl:0,slcd:0,rl:0,cmb:0,cmbT:0},
+     p:{x:120,y:GY,vx:0,vy:0,face:1,air:false,crouch:false,aimUp:false,cd:0,flash:0,inv:0,walk:0,sl:0,slcd:0,rl:0,cmb:0,cmbT:0,cs:0,slMax:9,sk:'s1',kind:0},
      bul:[],eb:[],en:[],fx:[],sp:0,cart:0,npcDone:{},boss:null,bossDead:false,done:false,gameOver:false};
   N.carteles.forEach(function(c){c.visto=false});
   if(DEBUG&&Q.get('x')){S.p.x=+Q.get('x');S.cam=Math.max(0,S.p.x-300);}
@@ -71,18 +71,37 @@ function shoot(){
   S.bul.push({x:p.x+(vx?p.face*62:0),y:y,vx:vx,vy:vy,life:80,dmg:4,pierce:true,h:{}});
   S.fx.push({t:'humo',x:p.x+p.face*70,y:y,life:34,max:34});if(!IM[who+'_ataque'])S.fx.push({t:'fogonazo',x:p.x+p.face*66,y:y,f:p.face,life:7,max:7});p.x-=p.face*10;
 }
+// Armas por personaje: alcance y rapidez (historicamente: espada larga de oficial vs. sable corvo de caballeria)
+var ARMA={liniers:{r:1.18,v:1.12},guemes:{r:1,v:.88},belgrano:{r:1.06,v:1},artigas:{r:1,v:.95}};
+var AR=ARMA.guemes;
+// Tipos de golpe: 0 tajo, 1 reves, 2 remate (estocada larga), 3 estocada baja (agachado), 4 tajo desde el aire
+var GOLPE=[
+  {n:'tajo',  dmg:1, reach:140,sl:8, ch:1,  kb:9,  lunge:2.2,sk:'s1',vy:90},
+  {n:'reves', dmg:1, reach:152,sl:8, ch:1,  kb:12, lunge:2.2,sk:'s2',vy:90},
+  {n:'remate',dmg:3, reach:215,sl:15,ch:0,  kb:34, lunge:4.2,sk:'s2',vy:90},
+  {n:'baja',  dmg:2, reach:195,sl:12,ch:0,  kb:18, lunge:2.8,sk:'s1',vy:70},
+  {n:'aire',  dmg:2, reach:125,sl:11,ch:0,  kb:14, lunge:0,  sk:'s2',vy:190}
+];
 function slash(){
-  var p=S.p;if(p.sl>0)return;
-  p.cmb=1-p.cmb;p.sl=9;p.slHit=false;sfx(p.cmb?650:520,.05,'sawtooth',.035);
+  var p=S.p;if(p.sl>0||p.slcd>0)return;
+  var k;
+  if(p.air){k=4;p.cs=0;}
+  else if(p.crouch){k=3;p.cs=0;}
+  else{p.cs=(p.cmbT>0)?(p.cs+1)%3:0;k=p.cs;}
+  var g=GOLPE[k];p.kind=k;p.sk=g.sk;p.cmb=(g.sk==='s2')?1:0;
+  p.slMax=Math.round(g.sl*AR.v);p.sl=p.slMax;p.slHit=false;
+  p.cmbT=p.slMax+26; // ventana para encadenar el proximo golpe
+  if(k===2)p.slcd=10; // pausa tras el remate: el 1-2-3 tiene ritmo
+  sfx(k===2?380:(p.cmb?650:520),k===2?.12:.05,'sawtooth',k===2?.06:.035);
 }
 function doSlash(){
-  var p=S.p,f=p.face,dmg=p.cmb?2:1;
+  var p=S.p,f=p.face,g=GOLPE[p.kind],dmg=g.dmg,R=g.reach*AR.r;
   S.en.forEach(function(e){
     if(e.dead)return;var rel=(e.x-p.x)*f;
-    if(rel>-25&&rel<140&&Math.abs(p.y-e.y)<90){e.hp-=dmg;e.hurt=7;e.x+=f*(p.cmb?16:9);sfx(160,.05,'square',.045);S.score+=5;if(e.hp<=0){e.dead=1;S.score+=100*(e.t+1)+50;}}
+    if(rel>-25&&rel<R&&Math.abs(p.y-e.y)<g.vy){e.hp-=dmg;e.hurt=7+(dmg>2?5:0);e.x+=f*g.kb;sfx(dmg>2?100:160,dmg>2?.1:.05,'square',.045);S.score+=5*dmg;if(e.hp<=0){e.dead=1;S.score+=100*(e.t+1)+50;}}
   });
-  S.eb.forEach(function(b){var rel=(b.x-p.x)*f;if(rel>0&&rel<140&&b.y>p.y-200&&b.y<p.y){b.life=0;S.score+=10;sfx(700,.05,'triangle',.04);}});
-  var B=S.boss;if(B&&!B.dead){var r=(B.x-p.x)*f;if(r>-25&&r<200){B.hp-=dmg;B.hurt=5;sfx(110,.05,'square',.05);if(B.hp<=0){B.dead=1;S.bossDead=true;S.score+=2000;endLevel();}}}
+  S.eb.forEach(function(b){var rel=(b.x-p.x)*f;if(rel>0&&rel<R&&b.y>p.y-210&&b.y<p.y){b.life=0;S.score+=10;sfx(700,.05,'triangle',.04);}});
+  var B=S.boss;if(B&&!B.dead){var r=(B.x-p.x)*f;if(r>-25&&r<R+60){B.hp-=dmg;B.hurt=5+(dmg>2?4:0);sfx(110,.05,'square',.05);if(B.hp<=0){B.dead=1;S.bossDead=true;S.score+=2000;endLevel();}}}
 }
 function hurt(){
   var p=S.p;if(p.inv>0)return;S.hp--;p.inv=100;sfx(90,.25,'sawtooth',.07);
@@ -103,7 +122,7 @@ function update(){
   if(p.air){p.vy+=.62;p.y+=p.vy;if(p.y>=GY){p.y=GY;p.vy=0;p.air=false;}}
   if(keys.x||keys.j||pad.b)slash();
   if(keys.c||keys.k||pad.c)shoot();
-  if(p.sl>0){p.sl--;if(p.sl===5&&!p.slHit){p.slHit=true;doSlash();}p.x+=p.face*(p.sl>5?2.2:0);}
+  if(p.sl>0){p.sl--;var hitAt=Math.round(p.slMax*.55);if(p.sl<=hitAt&&!p.slHit){p.slHit=true;doSlash();}p.x+=p.face*(p.sl>hitAt?GOLPE[p.kind].lunge:0);}
   if(p.slcd>0)p.slcd--;if(p.cmbT>0)p.cmbT--;if(p.rl>0){p.rl--;if(p.rl===0)sfx(880,.12,'triangle',.05);}
   if(p.cd>0)p.cd--;if(p.flash>0)p.flash--;if(p.inv>0)p.inv--;
   // cámara
@@ -231,7 +250,7 @@ function drawPlayer(){
   var AK=who+'_ataque',AA=IM[AK]?AT[AK]:null,usaAA=false;
   if(AA&&!p.air){
     var M=ATK[AK];
-    if(p.sl>0){f=(p.cmb?M.s2:M.s1)[Math.min(3,Math.floor((1-p.sl/9)*4))];usaAA=true;}
+    if(p.sl>0){f=M[p.sk][Math.min(3,Math.floor((1-p.sl/p.slMax)*4))];usaAA=true;}
     else if(p.flash>0&&!mv&&!p.aimUp&&!p.crouch){f=M.shot[Math.min(3,Math.floor((1-p.flash/18)*4))];usaAA=true;}
     else if(p.rl>0&&!mv&&!p.aimUp&&!p.crouch&&p.flash<=0){f=M.rl[Math.min(7,Math.floor((1-p.rl/170)*8))];usaAA=true;}
   }
@@ -243,13 +262,22 @@ function drawPlayer(){
   if(usaAA)frameDraw(IM[AK],AA,f,p.x-S.cam,p.y,.66,p.face<0);
   else frameDraw(img,a,f,p.x-S.cam+(p.sl>0?p.face*8:0),p.y,.66,p.face<0);
   var sx=p.x-S.cam;
-  if(p.sl>0&&!usaAA){ // arco del sablazo
-    var t=1-p.sl/9,al=Math.sin(Math.min(1,t)*Math.PI);
-    cx.save();cx.translate(sx+p.face*30,p.y-105);if(p.face<0)cx.scale(-1,1);
-    cx.strokeStyle='rgba(235,240,250,'+(.15+.8*al)+')';cx.lineWidth=7;cx.lineCap='round';
-    if(p.cmb){cx.scale(1,-1);cx.translate(0,-30);}
-    cx.beginPath();cx.arc(0,0,92,-1.15+t*.4,.75+t*.5);cx.stroke();
-    cx.strokeStyle='rgba(255,255,255,'+al+')';cx.lineWidth=2;cx.beginPath();cx.arc(0,0,84,-1.05+t*.4,.65+t*.5);cx.stroke();
+  if(p.sl>0&&(!usaAA||p.kind>=2)){ // estela del sable, segun el tipo de golpe
+    var t=1-p.sl/p.slMax,al=Math.sin(Math.min(1,t)*Math.PI),k=p.kind,Rr=GOLPE[k].reach*AR.r;
+    cx.save();cx.translate(sx+p.face*30,p.y-(k===3?55:105));if(p.face<0)cx.scale(-1,1);
+    cx.strokeStyle='rgba(235,240,250,'+(.15+.8*al)+')';cx.lineWidth=k===2?9:7;cx.lineCap='round';
+    if(k===2||k===3){ // estocada: linea de acero que se alarga
+      var L1=Rr*(.35+.65*Math.min(1,t*1.6));
+      cx.beginPath();cx.moveTo(20,0);cx.lineTo(20+L1,0);cx.stroke();
+      cx.strokeStyle='rgba(255,255,255,'+al+')';cx.lineWidth=2;cx.beginPath();cx.moveTo(30,0);cx.lineTo(30+L1,0);cx.stroke();
+    }else if(k===4){ // tajo cayendo desde arriba
+      cx.beginPath();cx.arc(0,-20,80,-1.9+t*1.4,-.5+t*1.4);cx.stroke();
+    }else{
+      if(p.cmb){cx.scale(1,-1);cx.translate(0,-30);}
+      var rr=k===1?96:90;
+      cx.beginPath();cx.arc(0,0,rr*AR.r,-1.15+t*.4,.75+t*.5);cx.stroke();
+      cx.strokeStyle='rgba(255,255,255,'+al+')';cx.lineWidth=2;cx.beginPath();cx.arc(0,0,(rr-8)*AR.r,-1.05+t*.4,.65+t*.5);cx.stroke();
+    }
     cx.restore();
   }
   // indicador de recarga del mosquete
@@ -399,16 +427,26 @@ window.addEventListener('keyup',function(e){keys[e.key.length===1?e.key.toLowerC
   b.addEventListener('mousedown',on);b.addEventListener('mouseup',off);b.addEventListener('mouseleave',off);
 });
 if('ontouchstart' in window||Q.has('touch'))document.body.classList.add('touch');
-// joystick analógico
+// joystick flotante: aparece donde apoyas el pulgar en la mitad izquierda
 (function(){
-  var j=document.getElementById('joy'),k=document.getElementById('knob'),id=null;if(!j)return;
-  function mv(e){var r=j.getBoundingClientRect(),R=r.width/2,dx=e.clientX-(r.left+R),dy=e.clientY-(r.top+R),d=Math.hypot(dx,dy),m=R*.8;
+  var j=document.getElementById('joy'),k=document.getElementById('knob'),id=null,cx0=0,cy0=0;if(!j)return;
+  j.className='idle';
+  function mv(e){var R=j.offsetWidth/2,dx=e.clientX-cx0,dy=e.clientY-cy0,d=Math.hypot(dx,dy),m=R*.8;
     if(d>m){dx=dx/d*m;dy=dy/d*m;}pad.ax=dx/m;pad.ay=dy/m;k.style.transform='translate('+dx+'px,'+dy+'px)';}
-  function end(){id=null;pad.ax=0;pad.ay=0;k.style.transform='';}
-  j.addEventListener('pointerdown',function(e){e.preventDefault();id=e.pointerId;j.setPointerCapture(id);mv(e);});
-  j.addEventListener('pointermove',function(e){if(e.pointerId===id){e.preventDefault();mv(e);}});
-  j.addEventListener('pointerup',function(e){if(e.pointerId===id)end();});
-  j.addEventListener('pointercancel',end);
+  function end(){id=null;pad.ax=0;pad.ay=0;k.style.transform='';j.className='idle';j.style.left='';j.style.top='';j.style.bottom='';}
+  window.addEventListener('pointerdown',function(e){
+    if(id!==null||e.pointerType==='mouse'||document.body.classList.contains('menu'))return;
+    if(e.clientX>window.innerWidth*.5)return;
+    if(e.target.closest&&e.target.closest('button,#ov,#sel'))return;
+    var R=j.offsetWidth/2;
+    cx0=Math.max(R,Math.min(window.innerWidth*.5-4,e.clientX));cy0=Math.max(R,Math.min(window.innerHeight-R,e.clientY));
+    j.className='live';j.style.left=(cx0-R)+'px';j.style.top=(cy0-R)+'px';j.style.bottom='auto';
+    id=e.pointerId;e.preventDefault();mv(e);
+  },{passive:false});
+  window.addEventListener('pointermove',function(e){if(e.pointerId===id){e.preventDefault();mv(e);}},{passive:false});
+  window.addEventListener('pointerup',function(e){if(e.pointerId===id)end();});
+  window.addEventListener('pointercancel',function(e){if(e.pointerId===id)end();});
+  setInterval(function(){if(id!==null&&document.body.classList.contains('menu'))end();},200);
 })();
 var fsb=document.getElementById('fs');
 if(fsb){
