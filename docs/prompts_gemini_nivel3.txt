@@ -1,0 +1,69 @@
+PROMPTS PARA GEMINI - "CONTRA LOS COLORADOS" - NIVEL 3: REVOLUCIÓN DE MAYO Y CABEZA DE TIGRE (1810)
+
+Aviso: los jefes y enemigos son arquetipos inventados, no personas reales. Mantener ese criterio.
+CÓMO USARLOS: igual que en los niveles anteriores. Un chat de Gemini por prompt, con 1 o 2 hojas de referencia de estilo adjuntas. Güemes se reutiliza como jugable. Este nivel necesita FONDOS (8), ENEMIGOS NUEVOS (3), UN JEFE y 3 NPCs.
+
+CONTEXTO PARA EL ARTE: primera mitad, la semana de Mayo en Buenos Aires: garúa, cielo gris, paraguas, capas y sombreros mojados, cintas celestes y blancas, pueblo reunido en la plaza. Segunda mitad, agosto de 1810 en el camino a Córdoba: campo abierto, postas, carretas, atardecer frío.
+
+######################################################################
+#### PARTE 1: FONDOS. 8 IMÁGENES (mismo formato y truco del palenque)
+######################################################################
+
+FORMATO: 8 imágenes SEPARADAS de 2720 x 1530 px (16:9). Cada imagen empieza y termina con el MISMO palenque de madera con soga y farol de aceite chico, a unos 170 px de cada borde, idéntico en ambos bordes. Para que salgan consecutivas: generá la 1; para la 2 adjuntá la 1 y agregá "Continuá hacia la derecha esta escena. El primer 8% del borde izquierdo debe ser idéntico al último 8% del borde derecho de la imagen adjunta". Repetir con cada una.
+
+PLANTILLA (cambiar [ESCENA]):
+Usá las imágenes adjuntas como referencia de estilo. Generá un fondo de videojuego 2D de acción lateral de 2720 x 1530 píxeles (16:9), estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época. Sin personajes en primer plano. REGLA DE VIDA: el fondo NUNCA es un escenario vacío. En el plano medio y el lejano hay gente de época haciendo cosas propias de la escena, chicos de dibujo animado, sin retratos de personas reales. Esa gente va en el fondo, lejos de la franja de piso: la franja de caminar y el primer plano quedan libres, sin figuras que tapen a los personajes jugables. Escena: [ESCENA]. Composición: horizonte a ~80% de la altura, franja inferior (adoquín o tierra) lisa y despejada para caminar. Palenque idéntico en ambos bordes. Sin texto legible, sin firma, sin personas reales.
+
+ESCENAS (en orden):
+F1. Plaza de la Victoria en una mañana de garúa, 22 de mayo de 1810: vecinos con paraguas, capas y sombreros mojados llegando de a grupos hacia el Cabildo, vendedores resguardados bajo toldos, un aguatero, chicos corriendo por los charcos, el Cabildo con su balcón al fondo.
+F2. Calle de Buenos Aires con casas bajas: grupos de hombres comentando con gestos, un pregonero pegando un bando en una pared, una vecina asomada a la reja, carretas, un carbonero, perros.
+F3. Interior de una jabonería de la época con barriles, panes de jabón apilados y velas, y al fondo una mesa donde unos hombres conversan en voz baja a la luz de una vela; un aprendiz barriendo, una pila de papeles.
+F4. Frente de un cuartel de milicias con el portón abierto: milicianos formando en fila, un tambor, chicos mirando, mujeres alcanzando mate; chisperos al fondo repartiendo cintas celestes y blancas.
+F5. La plaza llena de pueblo el 25 de mayo de 1810 bajo la lluvia fina: multitud con paraguas y cintas celestes y blancas, sombreros en alto, vivas, gente en balcones y azoteas, frente del Cabildo con su balcón.
+F6. Sala Capitular del Cabildo con los ventanales abiertos: mesa con tapete verde, tinteros, sillones, algunos hombres de levita discutiendo en un costado, curiosos asomados a las ventanas desde la plaza.
+F7. Camino real hacia Córdoba en agosto de 1810: postas con corral y palenque, una carreta tirada por bueyes, gauchos con ponchos en un fogón, ganado a lo lejos, ranchos con humo.
+F8. Paraje de Cabeza de Tigre al atardecer: llanura con monte bajo, un algarrobo grande, campamento de soldados patriotas con fogones y carretas, caballos atados, mulas, un abrevadero, banderas celestes y blancas.
+
+######################################################################
+#### PARTE 2: ENEMIGOS COMUNES (hoja de 3)
+######################################################################
+
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de 3 enemigos caricaturescos de época (no son personas reales), estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande:
+1) SOLDADO DEL REGIMIENTO FIJO: infantería española colonial, casaca azul con vueltas rojas, sombrero de ala con escarapela roja, mosquete largo con bayoneta. Cara de enojado.
+2) LETRADO REALISTA: hombre de levita negra y golilla, peluquín empolvado, anteojitos, con un rollo de leyes enorme como arma. Cara pomposa y ridícula.
+3) DRAGÓN REALISTA: jinete a pie, casaca amarilla con vueltas verdes, casco con crines, sable curvo. Cara de mal humor.
+
+Cuadros, de izquierda a derecha:
+1 a 4: el enemigo 1, ciclo de caminata con el mosquete adelante.
+5: el enemigo 1 recibe un golpe y se echa hacia atrás.
+6: el enemigo 1 derrotado, sentado y aturdido, sin sangre.
+7 a 10: el enemigo 2, ciclo de caminata (rollo de leyes al hombro).
+11: el enemigo 2 recibe un golpe.
+12: el enemigo 2 derrotado, sentado y aturdido, con el rollo desenrollado en la falda.
+13 a 16: el enemigo 3, ciclo de caminata con el sable al hombro.
+17: el enemigo 3 recibe un golpe.
+18: el enemigo 3 derrotado, sentado y aturdido.
+
+FORMATO ESTRICTO: una sola fila horizontal de 18 cuadros iguales de 256 x 256 píxeles (imagen total 4608 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies apoyados en la misma línea imaginaria. Sin sangre ni violencia gráfica.
+
+######################################################################
+#### PARTE 3: JEFE DEL NIVEL 3
+######################################################################
+
+EL VIRREY DEL SELLO (arquetipo inventado, no es una persona real):
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de un ENEMIGO caricaturesco de época: autoridad colonial GRANDE y rígida de 1810, casaca bordada con muchas condecoraciones, peluquín empolvado, bicornio, bastón de mando, y colgado del brazo un sello real gigante de lacre rojo (el "sello del rey"). Debe verse pomposo y antipático, nunca violento ni sangriento. Ataca estampando el sello gigante como si fuera un martillo.
+
+Cuadros, de izquierda a derecha: 1 a 4: ciclo de caminata solemne con el sello; 5: levanta el sello hacia atrás; 6: estampa el sello hacia adelante; 7: recibe un golpe (se echa hacia atrás, el peluquín se le mueve); 8: derrotado, sentado sobre un baúl de documentos, con el sello roto a un costado y aturdido.
+
+FORMATO ESTRICTO: una sola fila horizontal de 8 cuadros iguales de 256 x 256 px (2048 x 256), FONDO TRANSPARENTE (PNG con alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies en la misma línea. Sin sangre.
+
+######################################################################
+#### PARTE 4: PERSONAJES QUE TE FRENAN (hoja de 3, bucle de 4 cuadros cada uno)
+######################################################################
+
+Usá las imágenes adjuntas como referencia de estilo. Hoja de sprites 2D, mismo estilo cartoon. Tres personajes de 1810, cada uno PARADO EN EL LUGAR en un bucle de 4 cuadros (respira, parpadea, gesticula):
+1) CHISPERO: joven criollo con sombrero de ala y capa corta, un puñado de cintas celestes y blancas en la mano, sonrisa pícara.
+2) VECINA CON PARAGUAS: mujer criolla con mantilla y paraguas abierto, mirando con curiosidad y un poco de miedo.
+3) POSTILLÓN: hombre de campo con poncho, sombrero y un mate en la mano, un látigo corto en el cinturón, mirada tranquila.
+
+FORMATO ESTRICTO: una sola fila de 12 cuadros iguales de 256 x 256 px (3072 x 256), fondo transparente, todos miran hacia la DERECHA, sin texto ni sombras.

@@ -12,38 +12,37 @@ Personajes jugables por etapa: Liniers y Güemes (1806-1807), Belgrano, Artigas,
 
 1. Reconquista, 1806.
 2. Defensa de Buenos Aires, 1807.
-3. Revolución de Mayo, 1810.
-4. Cabeza de Tigre: el fusilamiento de Liniers, agosto de 1810.
+3. Revolución de Mayo y Cabeza de Tigre, 1810: la semana de Mayo en primera mitad y la reacción de Córdoba con el fusilamiento de Liniers (agosto) como cierre. Jugable: Güemes. Liniers deja de ser jugable y aparece como NPC.
 
 ## 1810-1813
 
-5. Belgrano en Paraguay: Paraguarí y Tacuarí.
-6. Suipacha y Huaqui.
-7. Las Piedras, con Artigas, 1811.
-8. Éxodo del pueblo oriental, con Artigas, 1811-1812.
-9. Éxodo Jujeño, 1812.
-10. Batalla de Tucumán, 1812.
-11. Batalla de Salta, 1813.
-12. Vilcapugio y Ayohuma, 1813.
-13. San Lorenzo, 1813.
+4. Belgrano en Paraguay: Paraguarí y Tacuarí.
+5. Suipacha y Huaqui.
+6. Las Piedras, con Artigas, 1811.
+7. Éxodo del pueblo oriental, con Artigas, 1811-1812.
+8. Éxodo Jujeño, 1812.
+9. Batalla de Tucumán, 1812.
+10. Batalla de Salta, 1813.
+11. Vilcapugio y Ayohuma, 1813.
+12. San Lorenzo, 1813.
 
 ## 1814-1816
 
-14. Combate naval de Montevideo, con Brown, 1814.
-15. Juana Azurduy y las republiquetas del Alto Perú.
-16. Güemes y la guerra gaucha.
-17. Liga de los Pueblos Libres, con Artigas, 1815.
-18. Congreso de Tucumán e Independencia, 1816.
+13. Combate naval de Montevideo, con Brown, 1814.
+14. Juana Azurduy y las republiquetas del Alto Perú.
+15. Güemes y la guerra gaucha.
+16. Liga de los Pueblos Libres, con Artigas, 1815.
+17. Congreso de Tucumán e Independencia, 1816.
 
 ## 1817-1824
 
-19. Cruce de los Andes.
-20. Chacabuco.
-21. Cancha Rayada y Maipú.
-22. Expedición Libertadora al Perú, 1820.
-23. Muerte de Güemes, 1821.
-24. Entrevista de Guayaquil, 1822.
-25. Ayacucho, con Sucre, 1824.
+18. Cruce de los Andes.
+19. Chacabuco.
+20. Cancha Rayada y Maipú.
+21. Expedición Libertadora al Perú, 1820.
+22. Muerte de Güemes, 1821.
+23. Entrevista de Guayaquil, 1822.
+24. Ayacucho, con Sucre, 1824.
 
 ## Decisiones de contenido
 
