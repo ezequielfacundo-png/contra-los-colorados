@@ -27,12 +27,13 @@ button.op.good{background:#bfe3b0;border-color:#3d8b2f}button.op.bad{background:
 #touch{display:none;z-index:1}
 .menu #touch{display:none!important}
 #ov,#sel{z-index:10}
-#joy{position:relative;width:clamp(84px,21dvh,140px);height:clamp(84px,21dvh,140px);border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);touch-action:none;margin:0 0 4px 10px}
+#joy{position:relative;width:clamp(80px,min(21dvh,30vw),140px);height:clamp(80px,min(21dvh,30vw),140px);border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);touch-action:none;margin:0 0 4px 10px}
 #knob{position:absolute;left:50%;top:50%;width:42%;height:42%;margin:-21% 0 0 -21%;border-radius:50%;background:rgba(255,255,255,.45);border:2px solid rgba(255,255,255,.8);pointer-events:none}
 .touch #touch{display:block}
-#touch div{position:absolute;bottom:3%;display:flex;gap:8px}
+#touch div{position:fixed;bottom:max(2%,env(safe-area-inset-bottom));display:flex;gap:8px;align-items:flex-end}
 #touch .L{left:2%}#touch .R{right:2%}
-#touch button{width:clamp(38px,7dvh,58px);height:clamp(38px,7dvh,58px);border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5);font-size:22px;padding:0;margin:0;color:#fff;touch-action:none}
+#touch{position:fixed;inset:0;pointer-events:none}#touch div{pointer-events:none}#touch button,#joy{pointer-events:auto}
+#touch button{width:clamp(40px,min(7dvh,13vw),58px);height:clamp(40px,min(7dvh,13vw),58px);border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5);font-size:22px;padding:0;margin:0;color:#fff;touch-action:none}
 #touch button.d{background:rgba(255,255,255,.5)}
 </style></head><body>
 <div id="wrap"><div id="stage">
@@ -58,5 +59,5 @@ addEventListener('resize',fit);addEventListener('orientationchange',function(){s
 if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 fit();setTimeout(fit,300);
 </script>
-<script src="src/nivel1.js?v=6"></script><script src="src/juego.js?v=6"></script>
+<script src="src/nivel1.js?v=7"></script><script src="src/juego.js?v=7"></script>
 </body></html>

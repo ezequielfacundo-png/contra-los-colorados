@@ -1,29 +1,29 @@
 // Contenido del nivel 1 — La Reconquista (1806)
-// Las tesis de González y de Gullo se presentan siempre como "según el autor".
+// Las tesis de González y de Gullo se presentan tal cual, con la fuente (libro y capítulo) al pie.
 window.NIVEL1 = {
   n: 1, anio: 1806, nombre: 'La Reconquista',
   fondos: ['F01_Costa_de_Quilmes','F02_Camino_a_Lujan','F03_Afueras_de_Buenos_Aires','F04_Barrio_colonial','F05_Calle_empedrada','F06_Puerto_de_Buenos_Aires','F07_Plaza_de_la_Victoria','F08_Convento_Santo_Domingo','F09_Calle_de_la_Reconquista','F10_Fuerte_de_Buenos_Aires'],
   intro: {
     tag: '25 de junio de 1806',
     t: 'Los colorados desembarcan',
-    b: 'Una flota inglesa fondea frente a Quilmes. El virrey Sobremonte huye hacia Córdoba y Buenos Aires cae casi sin pelear. Según Gullo, la gente de la pampa los llamó "colorados" por el color de sus casacas. Abrite paso a sablazo limpio hasta el Fuerte, y guardá el mosquetazo (X: sablazo, C: mosquete, que tarda en recargar) para cuando de verdad lo necesites.',
+    b: 'Una flota inglesa fondea frente a Quilmes. El virrey Sobremonte huye hacia Córdoba y Buenos Aires cae casi sin pelear. La gente de la pampa los llamó "colorados" por el color de sus casacas. Abrite paso a sablazo limpio hasta el Fuerte, y guardá el mosquetazo (X: sablazo, C: mosquete, que tarda en recargar) para cuando de verdad lo necesites.',
     fuente: ''
   },
   // Carteles que saltan al pasar por una posición del mundo (x)
   carteles: [
     { x: 700, tag: 'Dato', t: 'El virrey se fue con los caudales', b: 'Sobremonte se retiró hacia Córdoba llevándose los fondos del Virreinato. Esos caudales no alcanzaron a salvarse: el general Beresford tomó la ciudad con unos 1.600 hombres.', fuente: 'Hecho histórico, 27 de junio de 1806.' },
-    { x: 2800, tag: 'Dato poco conocido', t: 'El desfile del tesoro', b: 'Según González, el 20 de septiembre de 1806 ocho carros tirados por seis caballos cada uno cruzaron Londres con banderas que decían "Tesoro": más de dos millones de pesos fuertes que fueron al Banco de Inglaterra. Era el botín de una ciudad que había caído sin resistencia.', fuente: 'J. C. González, La involución hispanoamericana, cap. VII (cita a Foster).' },
-    { x: 5600, tag: 'Dato poco conocido', t: 'El libro de las firmas', b: 'Según González, el general Gillespie llevaba un libro donde firmaron 58 porteños que juraban fidelidad a la Corona británica. Entre ellos habría tres de los seis integrantes de la futura Junta de 1810. Es una tesis del autor, que cita a García Mellid.', fuente: 'J. C. González, La involución hispanoamericana, cap. VII.' },
+    { x: 2800, tag: 'Dato poco conocido', t: 'El desfile del tesoro', b: 'El 20 de septiembre de 1806 ocho carros tirados por seis caballos cada uno cruzaron Londres con banderas que decían "Tesoro": más de dos millones de pesos fuertes que fueron al Banco de Inglaterra. Era el botín de una ciudad que había caído sin resistencia.', fuente: 'J. C. González, La involución hispanoamericana, cap. VII (cita a Foster).' },
+    { x: 5600, tag: 'Dato poco conocido', t: 'El libro de las firmas', b: 'El general Gillespie llevaba un libro donde firmaron 58 porteños que juraban fidelidad a la Corona británica. Entre ellos, tres de los seis integrantes de la futura Junta de 1810.', fuente: 'J. C. González, La involución hispanoamericana, cap. VII.' },
     { x: 6600, tag: 'Plaza de la Victoria', t: 'La bandera inglesa en el Fuerte', b: 'Durante 46 días flameó la Union Jack sobre el Fuerte de Buenos Aires. Liniers ya cruzaba desde Montevideo con unos mil hombres, y Pueyrredón había combatido en Perdriel el 1° de agosto.', fuente: 'Hecho histórico.' }
   ],
   // NPCs que te frenan: x, tipo (0 cura, 1 vecina, 2 miliciano)
   npcs: [
     { x: 1800, k: 0, nombre: 'El cura', d: [
       'Hijo, el obispo Lué salió a recibir con elogios al invasor. No todos en la Iglesia pensamos igual.',
-      'Según González, la muerte del obispo habría sido muy probablemente un envenenamiento. Es una tesis del autor, no un hecho probado.' ], fuente: 'J. C. González, cap. VII (cita a Carbia).' },
+      'La muerte del obispo Lué fue, muy probablemente, un envenenamiento.' ], fuente: 'J. C. González, cap. VII (cita a Carbia).' },
     { x: 4300, k: 1, nombre: 'La vecina', d: [
       '¡Vecino! Mirá cómo desfilan por la calle como si fueran los dueños. Ojo: no todas las casas pensaban igual.',
-      'Según González, las señoras de las familias acomodadas saludaban desde los balcones. En los barrios de afuera, en cambio, la gente se armaba.' ], fuente: 'J. C. González, cap. VII.' },
+      'Las señoras de las familias acomodadas saludaban desde los balcones. En los barrios de afuera, en cambio, la gente se armaba.' ], fuente: 'J. C. González, cap. VII.' },
     { x: 6000, k: 2, nombre: 'El miliciano', d: [
       'Liniers cruza el río con lo que tiene. ¡No somos soldados de oficio, pero esta es nuestra tierra!',
       'Hay que llegar al Fuerte antes de que Beresford se atrinchere. ¡Con vos, paisano!' ], fuente: '' }
@@ -37,7 +37,7 @@ window.NIVEL1 = {
   jefe: { x: 7560, nombre: 'El General del Tesoro', hp: 34 },
   preguntas: [
     { q: '¿Qué hizo el virrey Sobremonte cuando desembarcaron los ingleses?', o: ['Se retiró hacia Córdoba con los caudales', 'Encabezó la resistencia en el Fuerte', 'Se rindió a Beresford en la playa'], c: 0, e: 'Sobremonte se retiró hacia Córdoba con los fondos del Virreinato.' },
-    { q: 'Según González, ¿qué mandaron los invasores a Londres tras tomar Buenos Aires?', o: ['Armas y cañones', 'Los caudales, en un desfile de carros con banderas de "Tesoro"', 'Cartas al rey Jorge III'], c: 1, e: 'Ocho carros con más de dos millones de pesos que terminaron en el Banco de Inglaterra.' },
+    { q: '¿Qué mandaron los invasores a Londres tras tomar Buenos Aires?', o: ['Armas y cañones', 'Los caudales, en un desfile de carros con banderas de "Tesoro"', 'Cartas al rey Jorge III'], c: 1, e: 'Ocho carros con más de dos millones de pesos que terminaron en el Banco de Inglaterra.' },
     { q: '¿Desde dónde cruzó el río Santiago de Liniers para reconquistar la ciudad?', o: ['Desde Montevideo', 'Desde Córdoba', 'Desde Asunción'], c: 0, e: 'Liniers cruzó desde la Banda Oriental, desde Montevideo.' },
     { q: '¿En qué fecha se rindió Beresford ante Liniers?', o: ['9 de julio de 1816', '12 de agosto de 1806', '25 de mayo de 1810'], c: 1, e: 'El 12 de agosto de 1806 se produjo la Reconquista de Buenos Aires.' }
   ],
