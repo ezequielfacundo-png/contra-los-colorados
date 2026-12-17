@@ -3,7 +3,7 @@
 window.NIVEL5 = {
   n: 5, anio: 1810, nombre: 'Suipacha y Huaqui',
   srcX: 120, srcW: 1682, forceWho: 'guemes',
-  jefeAtlas: 'jefe5', enemigosAtlas: 'enemigos5',
+  jefeAtlas: 'jefe5', npcsAtlas: 'npcs5', enemigosAtlas: 'enemigos5',
   et: [{n:'fusilero',f:0,hp:2,v:1.1,sh:1},{n:'dragon',f:6,hp:3,v:1.7,sh:0},{n:'canonero',f:12,hp:3,v:.9,sh:2}],
   fondos: ['F01_Quebrada_Humahuaca','F02_Pueblo_Tupiza','F03_Quebrada_Suipacha','F04_Plaza_Potosi','F05_Tiahuanaco_25_Mayo','F06_Lago_Titicaca','F07_Campamento_Huaqui','F08_Retirada_Altiplano'],
   intro: {
@@ -20,7 +20,17 @@ window.NIVEL5 = {
     { x: 3600, tag: '25 de mayo de 1811', t: 'Tiahuanaco', b: 'En las ruinas de Tiahuanaco, Castelli proclama ante las comunidades indígenas la igualdad de derechos y el fin de los tributos. Es el primer aniversario de la Revolución de Mayo.', fuente: '' },
     { x: 5200, tag: '20 de junio de 1811', t: 'Huaqui', b: 'Cerca del lago Titicaca el ejército realista de Goyeneche ataca a los patriotas y los derrota en Huaqui. El ejército se retira hacia el sur.', fuente: '' }
   ],
-  npcs: [],
+  npcs: [
+    { x: 1000, k: 0, nombre: 'El arriero de la llama', d: [
+      'Ando por estos caminos desde antes que pasaran los ejércitos. Las llamas conocen cada piedra.',
+      'Si vas para el norte, cuidate de los pasos altos, que el frío no perdona.' ], fuente: '' },
+    { x: 3400, k: 2, nombre: 'El cacique aymara', d: [
+      'Hace siglos que estas piedras ven pasar gobiernos. Veremos si este escucha a las comunidades.',
+      'Nuestros pueblos llevan mucho tiempo esperando que alguien cumpla su palabra.' ], fuente: '' },
+    { x: 4300, k: 1, nombre: 'La mujer del aguayo', d: [
+      'Mi bebé nació con la guerra en el aire. Solo quiero que vuelva la paz.',
+      'Tomá un poco de agua del lago, soldado. El altiplano es duro con quien no lo conoce.' ], fuente: '' }
+  ],
   enemigos: [
     [900,0],[1150,1],[1400,0],[1650,2],[1900,0],[2150,1],[2400,0],[2650,1],[2900,0],[3150,2],
     [3400,0],[3650,1],[3900,0],[4150,2],[4400,1],[4650,0],[4850,1],[5050,2],[5250,0],[5400,1],[5600,2]
