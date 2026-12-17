@@ -2,7 +2,7 @@
 // Hechos documentados de la historiografía clásica. Las citas de González y Gullo se agregan con libro y capítulo cuando se carguen.
 window.NIVEL2 = {
   n: 2, anio: 1807, nombre: 'La Defensa de Buenos Aires',
-  srcX: 170, srcW: 1580, jefeAtlas: 'jefe2', npcsAtlas: 'npcs2',
+  srcX: 120, srcW: 1682, jefeAtlas: 'jefe2', npcsAtlas: 'npcs2',
   fondos: ['F01_Ensenada_de_Barragan','F02_Camino_anegado_a_Buenos_Aires','F03_Canada_de_Miserere_y_Corrales','F04_Arrabal_con_quintas_y_huertas','F05_Calle_de_tierra_cerrada_y_barricadas','F06_Calle_empedrada_en_pendiente_ollas','F07_Plaza_de_Toros_del_Retiro','F08_Convento_Santo_Domingo_1807'],
   intro: {
     tag: 'Junio de 1807',
