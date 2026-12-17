@@ -20,7 +20,7 @@ Personajes jugables por etapa: Liniers y Güemes (1806-1807), Belgrano, Artigas,
 5. Suipacha y Huaqui.
 6. Las Piedras, con Artigas, 1811.
 7. Éxodo del pueblo oriental, con Artigas, 1811-1812.
-8. Éxodo Jujeño, 1812.
+8. Éxodo Jujeño, 1812. Arranca con el izamiento de la bandera en la Batería Libertad de Rosario (27 de febrero de 1812), con Belgrano.
 9. Batalla de Tucumán, 1812.
 10. Batalla de Salta, 1813.
 11. Vilcapugio y Ayohuma, 1813.
