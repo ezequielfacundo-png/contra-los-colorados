@@ -1,0 +1,54 @@
+# Plan de niveles (borrador)
+
+Hilo conductor: la lucha contra el dominio inglés, de las Invasiones a Ayacucho. Cada cartel atribuye la tesis a su autor. Las fichas por nivel se arman con los libros de la bibliografía, con capítulo o página para poder verificar cada dato.
+
+Personajes jugables por etapa: Liniers y Güemes (1806-1807), Belgrano, Artigas, Azurduy, San Martín y, al final, Sucre.
+
+## Prólogo
+
+0. La Conquista y el Imperio español (base: *Madre patria*, caps. 5 a 8; *Nada por lo que pedir perdón*, caps. 1 a 3).
+
+## 1806-1810
+
+1. Reconquista, 1806.
+2. Defensa de Buenos Aires, 1807.
+3. Motín de Álzaga, 1 de enero de 1809.
+4. Revolución de Mayo, 1810.
+5. Cabeza de Tigre: el fusilamiento de Liniers, agosto de 1810.
+
+## 1810-1813
+
+6. Belgrano en Paraguay: Paraguarí y Tacuarí.
+7. Suipacha y Huaqui.
+8. Las Piedras, con Artigas, 1811.
+9. Éxodo del pueblo oriental, con Artigas, 1811-1812.
+10. Éxodo Jujeño, 1812.
+11. Batalla de Tucumán, 1812.
+12. Batalla de Salta, 1813.
+13. Vilcapugio y Ayohuma, 1813.
+14. San Lorenzo, 1813.
+
+## 1814-1816
+
+15. Combate naval de Montevideo, con Brown, 1814.
+16. Juana Azurduy y las republiquetas del Alto Perú.
+17. Güemes y la guerra gaucha.
+18. Liga de los Pueblos Libres, con Artigas, 1815.
+19. Congreso de Tucumán e Independencia, 1816.
+
+## 1817-1824
+
+20. Cruce de los Andes.
+21. Chacabuco.
+22. Cancha Rayada y Maipú.
+23. Expedición Libertadora al Perú, 1820.
+24. Muerte de Güemes, 1821.
+25. Entrevista de Guayaquil, 1822.
+26. Ayacucho, con Sucre, 1824.
+
+## Decisiones técnicas
+
+- Gratis: repo público y GitHub Pages.
+- Imágenes y audio en archivos aparte y carga por etapa, para que el juego no pese decenas de MB en el celular.
+- Música de época o de dominio público (por ejemplo la Marcha de San Lorenzo y el Himno).
+- Se construye por tandas, empezando por los niveles 1 a 5.
