@@ -25,3 +25,6 @@ El plan de niveles está en [docs/PLAN_NIVELES.md](docs/PLAN_NIVELES.md).
 ## Autoría
 
 Juego creado por Ezequiel Facundo Pollero. Todos los derechos reservados.
+
+## Música
+- Marcha de San Lorenzo (audio aportado por el autor), en `assets/audio/`.

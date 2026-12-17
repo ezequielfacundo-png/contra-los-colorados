@@ -292,7 +292,15 @@ function loop(t){
   while(acc>=1000/60){acc-=1000/60;if(!paused)update();}
   render();
 }
+var MUS=null,muted=false;
+function musica(){
+  try{ if(!MUS){MUS=new Audio('assets/audio/marcha_san_lorenzo.mp3');MUS.loop=true;MUS.volume=.45;}
+    MUS.muted=muted; var pr=MUS.play(); if(pr&&pr.catch)pr.catch(function(){}); }catch(e){}
+}
+var mb=document.getElementById('mute');
+if(mb)mb.onclick=function(){muted=!muted;mb.textContent=muted?'🔇':'🔊';if(MUS)MUS.muted=muted;};
 function start(skip){
+  musica();
   state='play';paused=true;
   var go=function(){paused=false;};
   if(skip||CORRIDO)go();else card(N.intro,go);
