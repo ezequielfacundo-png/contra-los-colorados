@@ -1,0 +1,126 @@
+PROMPTS PARA GEMINI - "CONTRA LOS COLORADOS" - NIVEL 4: BELGRANO EN PARAGUAY (1810-1811)
+
+Aviso: los jefes y enemigos son arquetipos inventados, no personas reales.
+CÓMO USARLOS: un chat de Gemini por prompt, con 1 o 2 hojas de referencia de estilo adjuntas (las de niveles anteriores). Este nivel necesita: 8 FONDOS, 1 JUGABLE NUEVO (Belgrano: hoja base + hoja de ataque), 3 ENEMIGOS, 1 JEFE y 3 NPCs.
+
+REGLA DE VIDA (va en TODOS los fondos): el fondo NUNCA es un escenario vacío. En el plano medio y lejano hay personajes de época chiquitos, de dibujo animado (no retratos de personas reales), haciendo cosas propias de la escena. Esa gente va lejos de la franja de piso: la franja inferior y el primer plano quedan LIBRES.
+
+CONTEXTO PARA EL ARTE: diciembre de 1810 a marzo de 1811, verano subtropical: calor húmedo, selva, esteros, pueblos guaraníes de Misiones con ruinas jesuíticas, ranchos paraguayos, cielo azul con nubes cargadas. Colores más cálidos y verdes que en los niveles anteriores.
+
+######################################################################
+#### PARTE 1: FONDOS. 8 IMÁGENES de 2720 x 1530 px (mismo truco del palenque)
+######################################################################
+
+FORMATO: 8 imágenes SEPARADAS. Cada una empieza y termina con el MISMO palenque de madera con soga y farol de aceite chico, a unos 170 px de cada borde, idéntico en ambos bordes. Para que salgan consecutivas: generá la 1; para la 2 adjuntá la 1 y agregá "Continuá hacia la derecha esta escena. El primer 8% del borde izquierdo debe ser idéntico al último 8% del borde derecho de la imagen adjunta (mismo palenque, mismo suelo, mismo cielo)".
+
+PLANTILLA (cambiar [ESCENA]):
+Usá las imágenes adjuntas como referencia de estilo. Generá un fondo de videojuego 2D de acción lateral de 2720 x 1530 píxeles (16:9), estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores cálidos de verano subtropical, luz de tarde. Sin personajes en primer plano. FONDO CON VIDA: en el plano medio y lejano hay personajes chiquitos de dibujo animado haciendo cosas, no es un escenario vacío; la franja inferior de piso queda libre y despejada para caminar. Escena: [ESCENA]. Horizonte a ~80% de la altura. En el borde izquierdo y en el borde derecho, un palenque de madera con soga y farol de aceite chico, idéntico en ambos bordes, a unos 170 px de cada borde. Sin texto legible, sin firma, sin personas reales.
+
+ESCENAS (en orden):
+F1. Costa del río Paraná en Candelaria, fines de 1810: barranca roja, balsas de troncos y canoas, selva al otro lado. GENTE: soldados patriotas de uniforme azul cruzando en balsas con cañones y mulas, un oficial dirigiendo con un catalejo, canoeros guaraníes remando, mujeres lavando ropa, chicos mirando desde la barranca, un burro que se resiste a subir.
+F2. Pueblo guaraní de Misiones con las ruinas de una iglesia jesuítica de piedra roja con árboles creciendo en la fachada, plaza de pasto y ranchos con techo de paja. GENTE: guaraníes con túnica y plumas conversando, una asamblea en la plaza donde un oficial lee un papel en voz alta y la gente escucha, mujeres con canastos de mandioca, chicos jugando, un cacique con bastón, vacas y gallinas.
+F3. Camino de monte por la selva y el estero: sendero de tierra roja, palmeras, lapachos en flor, pantano con camalotes, un puente de troncos. GENTE: arrieros llevando mulas cargadas, soldados cruzando el puente de troncos con los cañones, un baqueano a caballo marcando el camino, un guaraní con una canasta de naranjas ofreciéndolas a los soldados, loros y garzas.
+F4. Campamento patriota al caer la tarde: carpas de lona, fogones, caballos atados, cañones de bronce, bandera patria de la época. GENTE: soldados cebando mate, un cocinero revolviendo una olla enorme, un tambor ensayando, un oficial escribiendo una carta sobre un cajón, un enfermero vendando a un soldado, un chico llevando leña.
+F5. Lomada de Paraguarí, enero de 1811: campo abierto con lomas, ranchos paraguayos de paja, naranjos, trincheras de tierra con cañones. GENTE: milicianos paraguayos en filas con sombreros de paja, jinetes con lanzas, mujeres paraguayas con tipoy blanco llevando agua, un cura en un caballo, un campesino mirando asombrado desde un rancho, un tambor.
+F6. Orilla del arroyo Tacuarí al amanecer, marzo de 1811: arroyo bajo, cañaverales y lomas, humo de cañones a lo lejos. GENTE: patriotas con uniforme azul formados a la defensiva, un abanderado, artilleros cargando, un oficial dando órdenes con la espada, jinetes paraguayos que avanzan lejos, un tamborcito.
+F7. Campamento paraguayo en lo alto de una loma, con ranchos y banderas: una mesa de madera bajo un árbol, con dos oficiales (uno patriota y uno paraguayo) conversando con cordialidad y tomando mate, rodeados de soldados de ambos bandos que se miran con curiosidad. GENTE: soldados de ambos lados mezclados conversando, una mujer repartiendo chipá, un perro, chicos curiosos, un cura bendiciendo la mesa, un secretario escribiendo un papel.
+F8. Despedida en la costa del Paraná: balsas con los soldados patriotas y sus cañones ya cruzando de regreso, y en la barranca guaraníes y paraguayos saludando con sombreros en alto. GENTE: una familia guaraní despidiéndose con la mano, un oficial paraguayo a caballo saludando, mujeres con pañuelos, chicos corriendo por la barranca, canoeros, un maestro de escuela con un grupo de alumnos mirando el río, atardecer dorado.
+
+######################################################################
+#### PARTE 2: JUGABLE NUEVO. BELGRANO (hoja base de 16 cuadros)
+######################################################################
+
+PLANTILLA JUGABLE:
+Usá las imágenes adjuntas como referencia de estilo y de proporciones. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande. BELGRANO (personaje de dibujo animado, no un retrato): hombre de 40 años, delgado, de rasgos finos y expresión serena y decidida, pelo claro peinado hacia atrás con coleta, casaca azul de oficial patriota con vueltas rojas y botones dorados, chaleco claro, pantalón blanco, botas negras, bicornio negro con escarapela celeste y blanca, banda celeste en la cintura. En TODOS los cuadros lleva un MOSQUETE DE CHISPA de 1810 con bayoneta, bien visible, sostenido con las dos manos. Estilo de humor simpático, sin sangre ni violencia gráfica.
+
+Cuadros, de izquierda a derecha:
+1 a 6: ciclo de caminata con el mosquete apoyado en la cadera, apuntando hacia adelante.
+7: parado en reposo, con el mosquete bajo.
+8: salto: subiendo, con el mosquete hacia adelante.
+9: salto: cayendo, con el mosquete hacia adelante.
+10 a 12: disparando hacia adelante (tres cuadros, con pequeño retroceso y una nube chica de humo de pólvora en la boca del caño).
+13: agachado, con el mosquete hacia adelante.
+14: agachado disparando hacia adelante, con humo de pólvora.
+15: disparando derecho hacia ARRIBA: el mosquete casi vertical, brazos estirados, con humo de pólvora.
+16: disparando en diagonal hacia arriba y adelante (45 grados), con humo de pólvora.
+
+FORMATO ESTRICTO: una sola fila horizontal de 16 cuadros iguales de 256 x 256 píxeles (imagen total 4096 x 256), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto, sin efectos de movimiento). Todos miran hacia la DERECHA, de perfil o 3/4, con los pies apoyados en la misma altura en todos los cuadros (salvo los de salto) y centrados. Que no se corte ninguna parte del cuerpo ni del arma. Mismo traje, mismos colores y misma cara en los 16 cuadros.
+
+######################################################################
+#### PARTE 3: BELGRANO, hoja de ATAQUE de 20 cuadros
+######################################################################
+(Adjuntá la hoja base de Belgrano aprobada como referencia exacta del personaje.)
+
+Usá la hoja adjunta de Belgrano como referencia exacta del personaje (mismo bicornio, casaca azul, banda celeste, mismo mosquete y mismo estilo cartoon). Generá una hoja de sprites de videojuego 2D de acción lateral con las animaciones de ATAQUE y RECARGA. Todos los cuadros están a la misma escala que la hoja de referencia y con los pies a la misma altura.
+
+Cuadros, de izquierda a derecha:
+SABLAZO 1 (tajo de arriba hacia abajo: ida):
+1: se prepara: el mosquete colgado a la espalda (con la correa), saca el sable con la mano derecha y lo levanta por encima del hombro, cuerpo hacia atrás.
+2: el tajo en pleno movimiento: el sable cruza al frente, brazo extendido, cuerpo lanzado hacia adelante.
+3: final del tajo: el sable abajo adelante, el cuerpo inclinado, paso largo.
+4: recupera: el sable en guardia a la altura de la cintura.
+SABLAZO 2 (revés, de abajo hacia arriba: vuelta):
+5: sable abajo atrás, cuerpo girado.
+6: el revés en pleno movimiento: el sable sube cruzando al frente en diagonal, brazo extendido.
+7: final: el sable arriba adelante, cuerpo erguido y estirado.
+8: recupera: el sable en guardia.
+MOSQUETAZO (disparo):
+9: apunta con el mosquete al hombro, el ojo en la mira, piernas firmes.
+10: el disparo: el fogonazo grande y naranja en la boca del caño, humo blanco abundante, el cuerpo empieza a echarse atrás.
+11: el retroceso: el mosquete sube, el hombro atrás, una nube grande de humo de pólvora delante del caño.
+12: se recompone con el mosquete en alto y el humo disipándose.
+RECARGA:
+13: baja el mosquete con la culata apoyada en el piso, el caño apuntando hacia arriba.
+14: se lleva un cartucho de papel a la boca (lo muerde para abrirlo).
+15: vuelca la pólvora por la boca del caño.
+16: mete la bala y el papel por el caño.
+17: saca la baqueta del mosquete.
+18: apisona con la baqueta, la mano arriba en el extremo.
+19: guarda la baqueta, mosquete aún en vertical.
+20: levanta el mosquete al hombro, listo, mirada decidida.
+
+FORMATO ESTRICTO: una sola fila horizontal de 20 cuadros IGUALES (separados por un espacio vacío, que nada se pise entre cuadros, ni el humo ni el sable ni el mosquete), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto, sin líneas de movimiento). Todos miran hacia la DERECHA, de perfil o 3/4, pies en la misma línea en todos los cuadros.
+
+######################################################################
+#### PARTE 4: ENEMIGOS COMUNES (hoja de 3, 18 cuadros)
+######################################################################
+
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de 3 enemigos caricaturescos de época (no son personas reales), estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, expresión de enojo pero simpática:
+1) SOLDADO REALISTA DE ASUNCIÓN: sombrero de paja de ala ancha, chaqueta corta blanca, pantalón blanco arremangado, pies descalzos o con ojotas, mosquete largo con bayoneta.
+2) LANCERO DE LA CABALLERÍA DE MILICIA: poncho corto de rayas, sombrero de ala ancha, una lanza larga con banderín, botas de potro.
+3) ARTILLERO DE LOS CAÑONES PEDREROS: casaca verde oscuro, gorro de fajina, un atacador de cañón como arma.
+
+Cuadros, de izquierda a derecha:
+1 a 4: el enemigo 1, ciclo de caminata con el mosquete adelante.
+5: el enemigo 1 recibe un golpe y se echa hacia atrás.
+6: el enemigo 1 derrotado, sentado y aturdido, sin sangre.
+7 a 10: el enemigo 2, ciclo de caminata con la lanza al hombro.
+11: el enemigo 2 recibe un golpe.
+12: el enemigo 2 derrotado, sentado y aturdido.
+13 a 16: el enemigo 3, ciclo de caminata con el atacador al hombro.
+17: el enemigo 3 recibe un golpe.
+18: el enemigo 3 derrotado, sentado y aturdido.
+
+FORMATO ESTRICTO: una sola fila horizontal de 18 cuadros iguales de 256 x 256 px (4608 x 256), FONDO TRANSPARENTE (PNG con alfa, sin cuadriculado dibujado, sin sombras, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies en la misma línea. Sin sangre ni violencia gráfica.
+
+######################################################################
+#### PARTE 5: JEFE DEL NIVEL 4
+######################################################################
+
+EL GOBERNADOR ATRINCHERADO (arquetipo inventado, no es una persona real):
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de un ENEMIGO caricaturesco de época: autoridad colonial GRANDE y robusta de 1811, casaca azul con muchas condecoraciones, bicornio con plumas, bigote enorme, un bastón de mando con borla y un escudo de madera con el escudo del rey. Se ve terco y gruñón, nunca violento ni sangriento. Ataca embistiendo con el escudo.
+
+Cuadros, de izquierda a derecha: 1 a 4: ciclo de caminata terca con el escudo al frente; 5: retrocede el escudo para tomar impulso; 6: embiste con el escudo hacia adelante; 7: recibe un golpe (se echa hacia atrás); 8: derrotado, sentado sobre un barril, con el bicornio torcido y aturdido.
+
+FORMATO ESTRICTO: una sola fila de 8 cuadros iguales de 256 x 256 px (2048 x 256), FONDO TRANSPARENTE (PNG con alfa, sin cuadriculado dibujado, sin sombras, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies en la misma línea. Sin sangre.
+
+######################################################################
+#### PARTE 6: PERSONAJES QUE TE FRENAN (hoja de 3, bucle de 4 cuadros cada uno)
+######################################################################
+
+Usá las imágenes adjuntas como referencia de estilo. Hoja de sprites 2D, mismo estilo cartoon. Tres personajes de 1810-1811, cada uno PARADO EN EL LUGAR en un bucle de 4 cuadros (respira, parpadea, gesticula):
+1) CACIQUE GUARANÍ: hombre mayor de Misiones con túnica larga de algodón, plumas en la cabeza y un bastón de mando, mirada atenta y serena.
+2) PARAGUAYA CON CÁNTARO: mujer joven con tipoy blanco, un cántaro de barro en el hombro y una sonrisa curiosa.
+3) OFICIAL PARAGUAYO CORDIAL: oficial de milicia con sombrero de ala ancha y chaquetilla sencilla, una taza de mate en la mano, gesto amable y de buena educación.
+
+FORMATO ESTRICTO: una sola fila de 12 cuadros iguales de 256 x 256 px (3072 x 256), fondo transparente, todos miran hacia la DERECHA, sin texto ni sombras.
