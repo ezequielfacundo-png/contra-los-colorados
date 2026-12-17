@@ -435,7 +435,7 @@ Promise.all([].concat(
   N.episodio?[load(base+'fondos/F11_Barco_ingles_varado.jpg').then(function(im){IM.f11=im;})]:[],
   ['liniers','guemes','caballo','marinero'].map(function(n){return load(base+'atlas/'+n+'.webp').then(function(im){IM[n]=im;});}),
   [load(eD+'atlas/'+eF+'.webp').then(function(im){IM.enemigos=im;})],
-  [load(lb+'atlas/'+jefeF+'.webp').then(function(im){IM.jefe=im;}),load(lb+'atlas/'+npcsF+'.webp').then(function(im){IM.npcs=im;})]
+  [load(lb+'atlas/'+jefeF+'.webp').then(function(im){IM.jefe=im;}),(N.npcs.length?load(lb+'atlas/'+npcsF+'.webp').then(function(im){IM.npcs=im;}):Promise.resolve())]
 )).then(function(){
   prepBG();document.getElementById('loading').style.display='none';
   var sel=document.getElementById('sel');sel.style.display='flex';
