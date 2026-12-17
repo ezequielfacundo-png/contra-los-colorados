@@ -1,0 +1,62 @@
+PROMPTS PARA GEMINI - "CONTRA LOS COLORADOS" - NIVEL 1: GÜEMES Y EL BARCO VARADO (1806)
+
+Escena histórica: en agosto de 1806, con el Río de la Plata en una bajante extraordinaria, un buque de guerra inglés quedó varado en el barro cerca de la costa. Güemes, a caballo, avanza por el barro hasta el barco y lo toma con su gente.
+
+Cómo usarlos: un chat nuevo por prompt, adjuntando 1 o 2 hojas de referencia de estilo (las de Liniers y los enemigos que ya salieron bien). Las hojas piden FONDO TRANSPARENTE. Si Gemini devuelve fondo liso o cuadriculado, pasámelo igual.
+
+######################################################################
+#### G1. GÜEMES REHECHO (a pie): GAUCHO SALTEÑO, hoja de 16 cuadros
+######################################################################
+Usá las imágenes adjuntas como referencia de estilo y de proporciones (la hoja de Liniers), pero este personaje tiene que verse CLARAMENTE DISTINTO de Liniers: nada de casaca azul de oficial ni bicornio. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande. Personaje de dibujo animado, no un retrato: GÜEMES, joven jinete salteño de 22 años, delgado y ágil, pelo oscuro y largo hasta la nuca con patillas, sombrero de ala ancha de color crema con barbijo (la tira bajo el mentón), pañuelo rojo al cuello, camisa blanca arremangada, chaleco corto marrón, chiripá de lana a rayas rojas y negras sobre calzoncillo cribado blanco, botas de potro, faja roja con un facón en la cintura y un sable corto. Poncho corto de lana colgado del hombro. En TODOS los cuadros lleva un MOSQUETE DE CHISPA de 1806, bien visible, sostenido con las dos manos. Expresión valiente y simpática, sin sangre ni violencia gráfica.
+
+Cuadros, de izquierda a derecha:
+1 a 6: ciclo de caminata con el mosquete apoyado en la cadera, apuntando hacia adelante.
+7: parado en reposo, con el mosquete bajo.
+8: salto: subiendo, con el mosquete hacia adelante.
+9: salto: cayendo, con el mosquete hacia adelante.
+10 a 12: disparando hacia adelante (tres cuadros, con pequeño retroceso y una nube chica de humo de pólvora en la boca del caño).
+13: agachado, con el mosquete hacia adelante.
+14: agachado disparando hacia adelante, con humo de pólvora.
+15: disparando derecho hacia ARRIBA: el mosquete casi vertical, brazos estirados, con humo de pólvora.
+16: disparando en diagonal hacia arriba y adelante (45 grados), con humo de pólvora.
+
+FORMATO ESTRICTO: una sola fila horizontal de 16 cuadros IGUALES (cada cuadro del mismo ancho, separados por un espacio vacío, que nada se pise entre cuadros, ni el humo ni el mosquete), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto, sin efectos de movimiento). Todos miran hacia la DERECHA, de perfil o 3/4, con los pies apoyados en la misma altura en todos los cuadros (salvo los de salto) y centrados. Que no se corte ninguna parte del cuerpo ni del arma. Mismo traje, mismos colores y misma cara en los 16 cuadros.
+
+
+######################################################################
+#### G2. GÜEMES A CABALLO (hoja de 8 cuadros)
+######################################################################
+Usá la hoja de Güemes ya aprobada (G1) como referencia de personaje. Generá una hoja de sprites de videojuego 2D de acción lateral, estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época. GÜEMES A CABALLO: el mismo Güemes (sombrero de ala ancha con barbijo, pañuelo rojo, chiripá rayado, poncho corto) montado en un caballo criollo color alazán con crines oscuras y montura criolla con pellones, riendas de cuero. Lleva el sable corto en la mano derecha. Debe verse simpático y valiente; caballo con expresión noble, sin sangre ni violencia gráfica.
+
+Cuadros, de izquierda a derecha:
+1 a 4: galope (ciclo de cuatro cuadros, el caballo con las patas en distintas fases, Güemes inclinado hacia adelante).
+5: el caballo se encabrita (se para en dos patas) y Güemes levanta el sable.
+6: salto del caballo hacia adelante, con las cuatro patas recogidas.
+7: ataque: Güemes extiende el sable hacia adelante al galope.
+8: el caballo parado, al paso lento, Güemes con el sable apoyado en el hombro.
+
+FORMATO ESTRICTO: una sola fila horizontal de 8 cuadros IGUALES (cada cuadro del mismo ancho, con espacio vacío entre ellos para que nada se pise), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto). Todos miran hacia la DERECHA, de perfil, con las patas del caballo apoyadas en la misma altura en todos los cuadros (salvo salto y encabritada). Que no se corte ninguna parte del caballo ni del jinete.
+
+
+######################################################################
+#### G3. FONDO: EL RÍO EN BAJANTE Y EL BARCO VARADO (F11)
+######################################################################
+Usá las imágenes adjuntas como referencia de estilo (los fondos del nivel 1). Generá un fondo de videojuego 2D de acción lateral de 2400 x 1350 píxeles (16:9), estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, luz de invierno rioplatense, cielo gris azulado con claros. SIN personajes. Escena: agosto de 1806, el Río de la Plata en una bajante extraordinaria: el agua se retiró y dejó una playa muy ancha de barro oscuro y brillante, con charcos, juncos y algunas piedras. A unos 200 metros de la orilla, un buque de guerra inglés de dos palos está VARADO en el barro, inclinado hacia un costado, con la quilla a medias fuera del agua, las velas recogidas, una escala de cuerda colgando de la borda y la bandera inglesa (Union Jack) en el palo. Más lejos, el río apenas se ve como una franja gris. En la orilla, tunas y un camino de tierra que baja a la playa. Composición: horizonte a ~80% de la altura, franja inferior (el barro firme por donde se camina) lisa, clara y despejada, sin objetos en primer plano. En el borde izquierdo y en el borde derecho, un palenque de madera con soga y farol de aceite chico, idéntico en ambos bordes, centrado a 120 px de cada borde. Sin texto legible, sin firma, sin personas.
+
+
+######################################################################
+#### G4. MARINERO INGLÉS (enemigo del barco, hoja de 9 cuadros)
+######################################################################
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de un ENEMIGO caricaturesco de época (no es una persona real): MARINERO INGLÉS de 1806, camisa a rayas azules y blancas, pantalón blanco de lona, gorro de lana azul, pañuelo al cuello, descalzo o con zapatos simples, y un machete de abordaje (alfanje) en la mano. Cara simpática y un poco asustada, nunca violenta ni sangrienta.
+
+Cuadros, de izquierda a derecha:
+1 a 4: ciclo de caminata con el machete adelante.
+5: levanta el machete hacia atrás.
+6: ataca hacia adelante con el machete.
+7: recibe un golpe y se echa hacia atrás.
+8: derrotado, sentado y aturdido, sin sangre.
+9: se tira al agua (cayendo de espaldas, brazos abiertos), por si se lo hace caer del barco.
+
+FORMATO ESTRICTO: una sola fila horizontal de 9 cuadros IGUALES, con espacio vacío entre cuadros para que nada se pise, FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies apoyados en la misma línea imaginaria.
+
+ORDEN SUGERIDO: G1 (Güemes rehecho), G2 (a caballo, adjuntando G1), G3 (fondo) y G4 (marinero).
