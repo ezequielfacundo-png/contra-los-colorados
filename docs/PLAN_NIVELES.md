@@ -49,6 +49,10 @@ Personajes jugables por etapa: Liniers y Güemes (1806-1807), Belgrano, Artigas,
 
 - El Motín de Álzaga (1809) no tiene nivel propio. Se menciona en un cartel dentro del nivel de la Revolución de Mayo.
 
+## Regla de arte
+
+- Los fondos nunca van vacíos: llevan gente de época haciendo cosas en el plano medio y lejano (vecinos, vendedores, soldados, chicos), sin invadir la franja de piso por donde camina el jugador. Eso le da vida al nivel. Va en todos los prompts de fondos.
+
 ## Decisiones técnicas
 
 - Gratis: repo público y GitHub Pages.
