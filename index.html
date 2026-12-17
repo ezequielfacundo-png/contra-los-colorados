@@ -6,7 +6,7 @@
 <style>
 html,body{margin:0;height:100%;position:fixed;inset:0;background:#14100e;color:#fff;font-family:system-ui,sans-serif;overflow:hidden}
 #wrap{position:relative;width:100vw;height:100dvh;display:flex;align-items:center;justify-content:center}
-#stage{position:relative;aspect-ratio:16/9;width:min(100vw,calc(100dvh*16/9));max-height:100dvh}
+#stage{position:relative;width:min(100vw,calc(100dvh*16/9))}
 canvas{width:100%;height:100%;display:block;background:#000}
 #ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,6,4,.72);padding:3%;box-sizing:border-box}
 #ov.on{display:flex}
@@ -22,25 +22,27 @@ button.op.good{background:#bfe3b0;border-color:#3d8b2f}button.op.bad{background:
 #sel h1{margin:0;font-size:clamp(22px,5vw,42px);color:#f1c40f;text-shadow:2px 2px #000}#sel h3{margin:0 0 8px;font-weight:400;font-size:clamp(12px,2.2vw,18px);max-width:600px}
 #sel .row{display:flex;gap:14px}#sel button{font-size:clamp(14px,2.6vw,22px)}
 #sel small{opacity:.8;font-size:clamp(11px,1.8vw,14px)}
-#mute{position:absolute;top:8px;right:8px;margin:0;padding:.2em .5em;z-index:5;background:rgba(0,0,0,.5);font-size:18px;top:34px}
-#fs{position:absolute;top:68px;right:8px;margin:0;padding:.2em .5em;z-index:5;background:rgba(0,0,0,.5);font-size:18px}
+#mute{position:absolute;right:8px;margin:0;padding:.2em .5em;z-index:5;background:rgba(0,0,0,.5);font-size:18px;top:60px}
+#fs{position:absolute;top:100px;right:8px;margin:0;padding:.2em .5em;z-index:5;background:rgba(0,0,0,.5);font-size:18px}
 #touch{display:none;z-index:1}
 .menu #touch{display:none!important}
 #ov,#sel{z-index:10}
-#joy{position:relative;width:clamp(80px,min(21dvh,30vw),140px);height:clamp(80px,min(21dvh,30vw),140px);border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);touch-action:none;margin:0 0 4px 10px}
-#knob{position:absolute;left:50%;top:50%;width:42%;height:42%;margin:-21% 0 0 -21%;border-radius:50%;background:rgba(255,255,255,.45);border:2px solid rgba(255,255,255,.8);pointer-events:none}
+#touch{--js:clamp(96px,min(25dvh,36vw),168px)}
+#joy{position:relative;flex:none;width:var(--js);height:var(--js);border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);touch-action:none;margin:0 0 4px 10px;box-sizing:border-box}
+#knob{position:absolute;left:50%;top:50%;width:calc(var(--js)*.42);height:calc(var(--js)*.42);margin:calc(var(--js)*-.21) 0 0 calc(var(--js)*-.21);border-radius:50%;background:rgba(255,255,255,.45);border:2px solid rgba(255,255,255,.8);pointer-events:none;box-sizing:border-box}
 .touch #touch{display:block}
-#touch div{position:fixed;bottom:max(2%,env(safe-area-inset-bottom));display:flex;gap:8px;align-items:flex-end}
+#touch .L,#touch .R{position:fixed;bottom:max(2%,env(safe-area-inset-bottom));display:flex;gap:10px;align-items:flex-end;pointer-events:none}
 #touch .L{left:2%}#touch .R{right:2%}
-#touch{position:fixed;inset:0;pointer-events:none}#touch div{pointer-events:none}#touch button,#joy{pointer-events:auto}
-#touch button{width:clamp(40px,min(7dvh,13vw),58px);height:clamp(40px,min(7dvh,13vw),58px);border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5);font-size:22px;padding:0;margin:0;color:#fff;touch-action:none}
+#touch{position:fixed;inset:0;pointer-events:none}#touch button,#joy{pointer-events:auto}
+#touch button{width:clamp(48px,min(8.4dvh,15.6vw),70px);height:clamp(48px,min(8.4dvh,15.6vw),70px);line-height:1.05;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.5);font-size:22px;padding:0;margin:0;color:#fff;touch-action:none}
+#touch button small{display:block;font-size:10px;font-weight:600;opacity:.9}
 #touch button.d{background:rgba(255,255,255,.5)}
 </style></head><body>
 <div id="wrap"><div id="stage">
 <canvas id="c"></canvas>
 <div id="ov"></div>
 <button id="mute" title="Música">🔊</button><button id="fs" title="Pantalla completa">⛶</button>
-<div id="touch"><div class="L"><div id="joy"><div id="knob"></div></div></div><div class="R"><button data-pad="a">⤒</button><button data-pad="c">●</button><button data-pad="b">⚔</button></div></div>
+<div id="touch"><div class="L"><div id="joy"><div id="knob"></div></div></div><div class="R"><button data-pad="a">⬆<small>Saltar</small></button><button data-pad="c">●<small>Mosq.</small></button><button data-pad="b">⚔<small>Sable</small></button></div></div>
 <div id="sel"><h1>Contra los Colorados</h1><h3>La batalla contra el dominio inglés: de las invasiones a Ayacucho</h3>
 <div class="row"><button data-who="liniers">Jugar con Liniers</button><button data-who="guemes">Jugar con Güemes</button></div>
 <small>Flechas: moverse (▲ apuntar arriba, ▼ agacharse) · Z o Espacio: saltar · X: sablazo · C: mosquetazo (lento y potente)</small><small>Nivel 1 de 26 · en construcción</small></div>
@@ -51,7 +53,7 @@ button.op.good{background:#bfe3b0;border-color:#3d8b2f}button.op.bad{background:
 function fit(){
   var vv=window.visualViewport,w=vv?vv.width:innerWidth,h=vv?vv.height:innerHeight;
   h=Math.min(h,innerHeight);
-  var sw=Math.min(w,h*16/9),sh=sw*9/16,st=document.getElementById('stage'),wr=document.getElementById('wrap');
+  var ga=window.GA||16/9,sw=Math.min(w,h*ga),sh=sw/ga,st=document.getElementById('stage'),wr=document.getElementById('wrap');
   wr.style.width=w+'px';wr.style.height=h+'px';
   st.style.width=sw+'px';st.style.height=sh+'px';
 }
@@ -59,5 +61,5 @@ addEventListener('resize',fit);addEventListener('orientationchange',function(){s
 if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 fit();setTimeout(fit,300);
 </script>
-<script src="src/nivel1.js?v=8"></script><script src="src/juego.js?v=8"></script>
+<script src="src/nivel1.js?v=10"></script><script src="src/juego.js?v=10"></script>
 </body></html>

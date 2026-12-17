@@ -4,7 +4,11 @@ var W=960,H=540,GY=480,P=798,SRC_X=164,SRC_W=1596;
 var Q=new URLSearchParams(location.search), CORRIDO=Q.has('corrido'), DEBUG=Q.has('debug');
 var N=window.NIVEL1;
 var cv=document.getElementById('c'),cx=cv.getContext('2d');
-cv.width=W;cv.height=H;
+function sizeView(){
+  var vv=window.visualViewport,w=vv?vv.width:innerWidth,h=vv?vv.height:innerHeight,a=w/h;
+  W=Math.round(Math.max(960,Math.min(1300,540*a)));cv.width=W;cv.height=H;window.GA=W/H;if(window.fit)fit();
+}
+sizeView();addEventListener('resize',function(){setTimeout(sizeView,60);});addEventListener('orientationchange',function(){setTimeout(sizeView,250);});
 var AT={liniers:{n:16,cw:196,ch:352,foot:340},guemes:{n:16,cw:188,ch:352,foot:340.5},caballo:{n:8,cw:396,ch:352,foot:340},marinero:{n:9,cw:313,ch:352,foot:327.5},enemigos:{n:18,cw:183,ch:352,foot:328},jefe:{n:8,cw:352,ch:352,foot:326.5},npcs:{n:12,cw:235,ch:352,foot:335}};
 var ATK={liniers_ataque:{s1:[0,1,2,3],s2:[4,5,5,3],shot:[7,9,9,8],rl:[10,11,12,13,14,15,16,16]},guemes_ataque:{s1:[0,1,2,3],s2:[4,5,6,7],shot:[8,10,10,9],rl:[12,13,14,15,16,17,18,18]}};
 var IM={},BG=[];
@@ -189,7 +193,7 @@ function frameDraw(img,a,i,x,y,s,flip){
 }
 function drawBG(){
   var ix=Math.floor(S.cam/P);
-  for(var k=ix;k<=ix+1&&k<N.fondos.length;k++){
+  for(var k=ix;k<=ix+2&&k<N.fondos.length;k++){
     var im=BG[k];if(!im)continue;
     cx.drawImage(im,SRC_X,0,SRC_W,1080,k*P-S.cam,0,P+1,H);
   }
@@ -311,14 +315,16 @@ function updateEp(){
     if(E.atk>8&&!e.dead){var rel=(e.x-E.px)*E.face;if(rel>0&&rel<260){e.dead=1;E.kills++;S.score+=150;sfx(130,.1,'square',.05);}}
   });
   E.en=E.en.filter(function(e){return e.dead<60;});
-  if(E.kills>=E.need&&E.px>560&&!E.boarding){
+  if(E.kills>=E.need&&E.px>560+Math.round((W-960)/2)&&!E.boarding){
     E.boarding=true;S.score+=1000;
     setTimeout(function(){card(N.abordaje,function(){fin(S.okQ,S.nQ);});},500);
   }
 }
 function renderEp(){
   var E=S.ep;cx.clearRect(0,0,W,H);
-  if(IM.f11)cx.drawImage(IM.f11,SRC_X,0,SRC_W,1080,0,0,W,H);
+  var OFF=Math.round((W-960)/2);
+  if(IM.f11){cx.drawImage(IM.f11,SRC_X,0,SRC_W,1080,OFF,0,960,H);
+    if(OFF>0){cx.drawImage(IM.f11,SRC_X,0,2,1080,0,0,OFF+1,H);cx.drawImage(IM.f11,SRC_X+SRC_W-2,0,2,1080,OFF+959,0,OFF+2,H);}}
   E.en.forEach(function(e){
     var f=e.dead?7:e.hurt>0?6:e.atk>0?(e.atk>14?4:5):Math.floor(e.w)%4;
     if(e.dead)cx.globalAlpha=Math.max(0,1-e.dead/60);
