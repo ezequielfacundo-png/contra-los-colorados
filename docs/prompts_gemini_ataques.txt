@@ -1,0 +1,43 @@
+PROMPTS PARA GEMINI - "CONTRA LOS COLORADOS" - ANIMACIONES DE ATAQUE (Liniers y Güemes)
+
+Qué necesitamos: dos sablazos distintos (de ida y de vuelta, para encadenar), un mosquetazo con buena animación de disparo, y la recarga del mosquete cuadro por cuadro.
+
+Cómo usarlos: un chat nuevo por personaje. Adjuntá la hoja de 16 cuadros de ESE personaje (la aprobada) como referencia de cara, ropa, proporciones y estilo. FONDO TRANSPARENTE. Si Gemini devuelve fondo liso o cuadriculado, pasámelo igual.
+
+######################################################################
+#### A1. LINIERS: hoja de ATAQUE de 20 cuadros
+######################################################################
+Usá la hoja adjunta de Liniers como referencia exacta del personaje (mismo bicornio, casaca azul, chaleco claro, pantalón blanco, botas, mismo mosquete y mismo estilo cartoon de dibujante argentino, contorno oscuro y suave, colores apagados de época). Generá una hoja de sprites de videojuego 2D de acción lateral con las animaciones de ATAQUE y RECARGA. Todos los cuadros están a la misma escala que la hoja de referencia y con los pies a la misma altura.
+
+Cuadros, de izquierda a derecha:
+SABLAZO 1 (tajo de arriba hacia abajo, de derecha a izquierda del dibujo: ida):
+1: se prepara: el mosquete colgado a la espalda (con la correa), saca el sable con la mano derecha y lo levanta por encima del hombro, cuerpo hacia atrás.
+2: el tajo en pleno movimiento: el sable cruza al frente, brazo extendido, cuerpo lanzado hacia adelante (inclinado).
+3: final del tajo: el sable abajo adelante, el cuerpo inclinado, paso largo.
+4: recupera: el sable ya en guardia a la altura de la cintura.
+SABLAZO 2 (revés, de abajo hacia arriba: vuelta):
+5: sable abajo atrás, cuerpo girado.
+6: el revés en pleno movimiento: el sable sube cruzando al frente en diagonal, brazo extendido.
+7: final: el sable arriba adelante, cuerpo erguido y estirado.
+8: recupera: el sable en guardia.
+MOSQUETAZO (disparo):
+9: apunta con el mosquete al hombro, el ojo en la mira, piernas firmes.
+10: el disparo: el fogonazo grande y naranja en la boca del caño, humo blanco abundante, el cuerpo empieza a echarse atrás por el retroceso.
+11: el retroceso: el mosquete sube, el hombro atrás, una nube grande de humo de pólvora delante del caño.
+12: se recompone con el mosquete en alto y el humo disipándose.
+RECARGA (el mosquete se carga por la boca, a la manera de 1806):
+13: baja el mosquete con la culata apoyada en el piso, el caño apuntando hacia arriba.
+14: se lleva un cartucho de papel a la boca (lo muerde para abrirlo).
+15: vuelca la pólvora por la boca del caño.
+16: mete la bala y el papel por el caño.
+17: saca la baqueta del mosquete (la varilla).
+18: apisona con la baqueta, la mano arriba en el extremo.
+19: guarda la baqueta, mosquete aún en vertical.
+20: levanta el mosquete al hombro, listo, mirada decidida.
+
+FORMATO ESTRICTO: una sola fila horizontal de 20 cuadros IGUALES (cada cuadro del mismo ancho, separados por un espacio vacío, que nada se pise entre cuadros, ni el humo ni el sable ni el mosquete), FONDO TRANSPARENTE (PNG con canal alfa, sin cuadriculado dibujado, sin sombras proyectadas, sin suelo, sin texto, sin líneas de movimiento ni estelas dibujadas). Todos miran hacia la DERECHA, de perfil o 3/4, con los pies apoyados en la misma línea en todos los cuadros. Tamaño total de la imagen lo más grande posible, cada cuadro de proporción cuadrada o apaisada suave.
+
+######################################################################
+#### A2. GÜEMES: hoja de ATAQUE de 20 cuadros
+######################################################################
+Igual que A1 pero con GÜEMES: usá la hoja adjunta de Güemes gaucho como referencia exacta del personaje (sombrero de ala ancha con barbijo, pañuelo rojo, chaleco marrón, chiripá rayado rojo, poncho corto, botas, su mosquete). El sable es un sable de caballería criollo, un poco curvo. Los cuadros son EXACTAMENTE los mismos 20 de A1 (sablazo 1 ida, sablazo 2 revés, mosquetazo, recarga paso a paso), con el mismo FORMATO ESTRICTO.

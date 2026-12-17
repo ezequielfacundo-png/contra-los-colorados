@@ -17,6 +17,9 @@ SHEETS = {
     'enemigos': ('Enemigos_Comunes_18cuadros.png', 18),
     'jefe': ('Jefe_General_del_Tesoro_8cuadros.png', 8),
     'npcs': ('NPCs_Buenos_Aires_12cuadros.png', 12),
+    # opcionales (animaciones de ataque, se detectan por nombre)
+    'liniers_ataque': ('Liniers_Ataque_20cuadros.png', 20),
+    'guemes_ataque': ('Guemes_Ataque_20cuadros.png', 20),
 }
 
 def cuts(alpha, n):
@@ -38,8 +41,11 @@ def cuts(alpha, n):
 
 def main(src, dst, scale=0.5):
     os.makedirs(dst, exist_ok=True)
-    meta = {}
+    mp = os.path.join(dst, 'atlas.json')
+    meta = json.load(open(mp)) if os.path.exists(mp) else {}
     for name, (fn, n) in SHEETS.items():
+        if not os.path.exists(os.path.join(src, fn)):
+            continue
         im = Image.open(os.path.join(src, fn)).convert('RGBA')
         a = np.array(im)[:, :, 3]
         b = cuts(a, n)

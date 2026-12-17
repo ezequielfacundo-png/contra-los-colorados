@@ -23,6 +23,7 @@ button.op.good{background:#bfe3b0;border-color:#3d8b2f}button.op.bad{background:
 #sel .row{display:flex;gap:14px}#sel button{font-size:clamp(14px,2.6vw,22px)}
 #sel small{opacity:.8;font-size:clamp(11px,1.8vw,14px)}
 #mute{position:absolute;top:8px;right:8px;margin:0;padding:.2em .5em;z-index:5;background:rgba(0,0,0,.5);font-size:18px;top:34px}
+#fs{position:absolute;top:68px;right:8px;margin:0;padding:.2em .5em;z-index:5;background:rgba(0,0,0,.5);font-size:18px}
 #touch{display:none}
 #joy{position:relative;width:clamp(110px,26dvh,190px);height:clamp(110px,26dvh,190px);border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);touch-action:none;margin:0 0 4px 10px}
 #knob{position:absolute;left:50%;top:50%;width:42%;height:42%;margin:-21% 0 0 -21%;border-radius:50%;background:rgba(255,255,255,.45);border:2px solid rgba(255,255,255,.8);pointer-events:none}
@@ -35,7 +36,7 @@ button.op.good{background:#bfe3b0;border-color:#3d8b2f}button.op.bad{background:
 <div id="wrap"><div id="stage">
 <canvas id="c"></canvas>
 <div id="ov"></div>
-<button id="mute" title="Música">🔊</button>
+<button id="mute" title="Música">🔊</button><button id="fs" title="Pantalla completa">⛶</button>
 <div id="touch"><div class="L"><div id="joy"><div id="knob"></div></div></div><div class="R"><button data-pad="a">⤒</button><button data-pad="c">●</button><button data-pad="b">⚔</button></div></div>
 <div id="sel"><h1>Contra los Colorados</h1><h3>La batalla contra el dominio inglés: de las invasiones a Ayacucho</h3>
 <div class="row"><button data-who="liniers">Jugar con Liniers</button><button data-who="guemes">Jugar con Güemes</button></div>
@@ -55,5 +56,5 @@ addEventListener('resize',fit);addEventListener('orientationchange',function(){s
 if(window.visualViewport)visualViewport.addEventListener('resize',fit);
 fit();setTimeout(fit,300);
 </script>
-<script src="src/nivel1.js?v=4"></script><script src="src/juego.js?v=4"></script>
+<script src="src/nivel1.js?v=5"></script><script src="src/juego.js?v=5"></script>
 </body></html>
