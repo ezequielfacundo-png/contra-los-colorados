@@ -6,7 +6,7 @@ var N=window.NIVEL1;
 var cv=document.getElementById('c'),cx=cv.getContext('2d');
 cv.width=W;cv.height=H;
 var AT={liniers:{n:16,cw:196,ch:352,foot:340},guemes:{n:16,cw:188,ch:352,foot:340.5},caballo:{n:8,cw:396,ch:352,foot:340},marinero:{n:9,cw:313,ch:352,foot:327.5},enemigos:{n:18,cw:183,ch:352,foot:328},jefe:{n:8,cw:352,ch:352,foot:326.5},npcs:{n:12,cw:235,ch:352,foot:335}};
-var ATK={liniers_ataque:{s1:[0,1,2,3],s2:[4,5,5,3],shot:[7,9,9,8],rl:[10,11,12,13,14,15,16,16]},guemes_ataque:{s1:[0,1,2,3],s2:[4,5,6,7],shot:[8,9,10,11],rl:[12,13,14,15,16,17,18,18]}};
+var ATK={liniers_ataque:{s1:[0,1,2,3],s2:[4,5,5,3],shot:[7,9,9,8],rl:[10,11,12,13,14,15,16,16]},guemes_ataque:{s1:[0,1,2,3],s2:[4,5,6,7],shot:[8,10,10,9],rl:[12,13,14,15,16,17,18,18]}};
 var IM={},BG=[];
 function load(src){return new Promise(function(ok,ko){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){ko(src)};i.src=src;});}
 // ---------- audio mínimo (sin archivos) ----------
@@ -396,7 +396,7 @@ setInterval(function(){document.body.classList.toggle('menu',paused||state!=='pl
 var base='assets/nivel1/';
 Promise.all([].concat(
   N.fondos.map(function(f,i){return load(base+'fondos/'+f+'.jpg').then(function(im){BG[i]=im;});}),
-  fetch(base+'atlas/atlas.json').then(function(r){return r.json()}).then(function(m){['liniers_ataque','guemes_ataque'].forEach(function(k){if(m[k]){AT[k]=m[k];load(base+'atlas/'+k+'.webp').then(function(im){IM[k]=im;}).catch(function(){});}});}).catch(function(){}),
+  fetch(base+'atlas/atlas.json').then(function(r){return r.json()}).then(function(m){['guemes','caballo'].forEach(function(k){if(m[k])AT[k]=m[k];});['liniers_ataque','guemes_ataque'].forEach(function(k){if(m[k]){AT[k]=m[k];load(base+'atlas/'+k+'.webp').then(function(im){IM[k]=im;}).catch(function(){});}});}).catch(function(){}),
   [load(base+'fondos/F11_Barco_ingles_varado.jpg').then(function(im){IM.f11=im;})],
   ['liniers','guemes','caballo','marinero','enemigos','jefe','npcs'].map(function(n){return load(base+'atlas/'+n+'.webp').then(function(im){IM[n]=im;});})
 )).then(function(){
