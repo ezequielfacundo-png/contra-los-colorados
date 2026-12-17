@@ -12,39 +12,42 @@ Personajes jugables por etapa: Liniers y Güemes (1806-1807), Belgrano, Artigas,
 
 1. Reconquista, 1806.
 2. Defensa de Buenos Aires, 1807.
-3. Motín de Álzaga, 1 de enero de 1809.
-4. Revolución de Mayo, 1810.
-5. Cabeza de Tigre: el fusilamiento de Liniers, agosto de 1810.
+3. Revolución de Mayo, 1810.
+4. Cabeza de Tigre: el fusilamiento de Liniers, agosto de 1810.
 
 ## 1810-1813
 
-6. Belgrano en Paraguay: Paraguarí y Tacuarí.
-7. Suipacha y Huaqui.
-8. Las Piedras, con Artigas, 1811.
-9. Éxodo del pueblo oriental, con Artigas, 1811-1812.
-10. Éxodo Jujeño, 1812.
-11. Batalla de Tucumán, 1812.
-12. Batalla de Salta, 1813.
-13. Vilcapugio y Ayohuma, 1813.
-14. San Lorenzo, 1813.
+5. Belgrano en Paraguay: Paraguarí y Tacuarí.
+6. Suipacha y Huaqui.
+7. Las Piedras, con Artigas, 1811.
+8. Éxodo del pueblo oriental, con Artigas, 1811-1812.
+9. Éxodo Jujeño, 1812.
+10. Batalla de Tucumán, 1812.
+11. Batalla de Salta, 1813.
+12. Vilcapugio y Ayohuma, 1813.
+13. San Lorenzo, 1813.
 
 ## 1814-1816
 
-15. Combate naval de Montevideo, con Brown, 1814.
-16. Juana Azurduy y las republiquetas del Alto Perú.
-17. Güemes y la guerra gaucha.
-18. Liga de los Pueblos Libres, con Artigas, 1815.
-19. Congreso de Tucumán e Independencia, 1816.
+14. Combate naval de Montevideo, con Brown, 1814.
+15. Juana Azurduy y las republiquetas del Alto Perú.
+16. Güemes y la guerra gaucha.
+17. Liga de los Pueblos Libres, con Artigas, 1815.
+18. Congreso de Tucumán e Independencia, 1816.
 
 ## 1817-1824
 
-20. Cruce de los Andes.
-21. Chacabuco.
-22. Cancha Rayada y Maipú.
-23. Expedición Libertadora al Perú, 1820.
-24. Muerte de Güemes, 1821.
-25. Entrevista de Guayaquil, 1822.
-26. Ayacucho, con Sucre, 1824.
+19. Cruce de los Andes.
+20. Chacabuco.
+21. Cancha Rayada y Maipú.
+22. Expedición Libertadora al Perú, 1820.
+23. Muerte de Güemes, 1821.
+24. Entrevista de Guayaquil, 1822.
+25. Ayacucho, con Sucre, 1824.
+
+## Decisiones de contenido
+
+- El Motín de Álzaga (1809) no tiene nivel propio. Se menciona en un cartel dentro del nivel de la Revolución de Mayo.
 
 ## Decisiones técnicas
 
