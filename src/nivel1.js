@@ -41,5 +41,7 @@ window.NIVEL1 = {
     { q: '¿Desde dónde cruzó el río Santiago de Liniers para reconquistar la ciudad?', o: ['Desde Montevideo', 'Desde Córdoba', 'Desde Asunción'], c: 0, e: 'Liniers cruzó desde la Banda Oriental, desde Montevideo.' },
     { q: '¿En qué fecha se rindió Beresford ante Liniers?', o: ['9 de julio de 1816', '12 de agosto de 1806', '25 de mayo de 1810'], c: 1, e: 'El 12 de agosto de 1806 se produjo la Reconquista de Buenos Aires.' }
   ],
+  episodio: { tag: 'Episodio · 12 de agosto de 1806', t: 'Güemes y el barco varado', b: 'El Río de la Plata está en una bajante extraordinaria y una nave inglesa quedó varada cerca de la costa. Güemes, un joven de 22 años, se lanza a caballo por el barro hacia la nave. Vencé a los marineros y galopá hasta el barco.', fuente: 'Episodio de la tradición histórica de la Reconquista.' },
+  abordaje: { tag: 'La caballería toma un buque', t: '¡Abordaje a caballo!', b: 'Con sus jinetes, Güemes se acerca a la nave encallada por la bajante y la toma. Se lo recuerda como una hazaña casi única: una carga de caballería contra un barco.', fuente: 'Tradición histórica; el nombre de la nave suele recordarse como "Justina".' },
   final: { tag: '12 de agosto de 1806', t: '¡Buenos Aires es reconquistada!', b: 'Beresford se rinde ante Liniers. Pero Londres no se resigna: el año próximo volverá con muchos más soldados. Prepará el pecho para la Defensa.' }
 };
