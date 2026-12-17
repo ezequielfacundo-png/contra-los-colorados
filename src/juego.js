@@ -2,7 +2,7 @@
 'use strict';
 var W=960,H=540,GY=480,P=798,SRC_X=164,SRC_W=1596;
 var Q=new URLSearchParams(location.search), CORRIDO=Q.has('corrido'), DEBUG=Q.has('debug'), INF=!Q.has('vidas');
-var N=(Q.get('nivel')==='2'&&window.NIVEL2)?window.NIVEL2:window.NIVEL1;
+var N=(Q.get('nivel')==='3'&&window.NIVEL3)?window.NIVEL3:(Q.get('nivel')==='2'&&window.NIVEL2)?window.NIVEL2:window.NIVEL1;
 SRC_X=N.srcX||SRC_X;SRC_W=N.srcW||SRC_W;
 var cv=document.getElementById('c'),cx=cv.getContext('2d',{alpha:false});
 function sizeView(){
@@ -61,7 +61,7 @@ function quiz(qs,cb){
   show();
 }
 // ---------- entidades ----------
-var ET=[{n:'soldado',f:0,hp:2,v:1.1,sh:1},{n:'gaitero',f:6,hp:3,v:1.7,sh:0},{n:'artillero',f:12,hp:3,v:.8,sh:2}];
+var ET=N.et||[{n:'soldado',f:0,hp:2,v:1.1,sh:1},{n:'gaitero',f:6,hp:3,v:1.7,sh:0},{n:'artillero',f:12,hp:3,v:.8,sh:2}];
 function mkEnemy(x,t){var d=ET[t];return {x:x,y:GY,t:t,hp:d.hp,dead:0,hurt:0,cd:60+Math.random()*90,w:0};}
 function shoot(){
   var p=S.p;if(p.rl>0||p.sl>0)return;
@@ -180,10 +180,10 @@ function endLevel(){
 }
 function fin(ok,n){
   paused=true;S.done=true;
-  var sig=window.NIVEL2&&N.n===1;
+  var sig=(N.n===1&&window.NIVEL2)||(N.n===2&&window.NIVEL3);
   ov.innerHTML='<div class="card"><div class="tag">Nivel '+N.n+' completo</div><h2>'+N.nombre+'</h2><p>Puntaje: <b>'+S.score+'</b>'+(n?' · Respuestas correctas: <b>'+ok+' de '+n+'</b>':'')+'</p>'+(sig?'':'<p>El próximo nivel está en construcción.</p>')+(sig?'<button id="nx">Siguiente nivel ▶</button> ':'')+'<button id="ok">Jugar de nuevo</button></div>';
   ov.className='on';document.getElementById('ok').onclick=function(){ov.className='';reset();start(true);};
-  var nx=document.getElementById('nx');if(nx)nx.onclick=function(){var u=new URLSearchParams(location.search);u.set('nivel','2');u.set('who',who);location.search=u.toString();};
+  var nx=document.getElementById('nx');if(nx)nx.onclick=function(){var u=new URLSearchParams(location.search);u.set('nivel',String(N.n+1));u.set('who',who);location.search=u.toString();};
 }
 // ---------- dibujo ----------
 function frameDraw(img,a,i,x,y,s,flip){
@@ -418,20 +418,22 @@ if(fsb){
 }
 setInterval(function(){document.body.classList.toggle('menu',paused||state!=='play');},120);
 // ---------- arranque ----------
-var base='assets/nivel1/',lb='assets/nivel'+N.n+'/';
+var base='assets/nivel1/',lb='assets/nivel'+N.n+'/',eF=N.enemigosAtlas||'enemigos',eD=N.enemigosAtlas?lb:base;
 var jefeF=N.jefeAtlas||'jefe',npcsF=N.npcsAtlas||'npcs';
 Promise.all([].concat(
   N.fondos.map(function(f,i){return load(lb+'fondos/'+f+'.jpg').then(function(im){BG[i]=im;});}),
   fetch(base+'atlas/atlas.json').then(function(r){return r.json()}).then(function(m){['guemes','caballo'].forEach(function(k){if(m[k])AT[k]=m[k];});['liniers_ataque','guemes_ataque'].forEach(function(k){if(m[k]){AT[k]=m[k];load(base+'atlas/'+k+'.webp').then(function(im){IM[k]=im;}).catch(function(){});}});}).catch(function(){}),
-  fetch(lb+'atlas/atlas.json').then(function(r){return r.json()}).then(function(m){if(m[jefeF])AT.jefe=m[jefeF];if(m[npcsF])AT.npcs=m[npcsF];}).catch(function(){}),
+  fetch(lb+'atlas/atlas.json').then(function(r){return r.json()}).then(function(m){if(m[jefeF])AT.jefe=m[jefeF];if(m[npcsF])AT.npcs=m[npcsF];if(m[eF])AT.enemigos=m[eF];}).catch(function(){}),
   N.episodio?[load(base+'fondos/F11_Barco_ingles_varado.jpg').then(function(im){IM.f11=im;})]:[],
-  ['liniers','guemes','caballo','marinero','enemigos'].map(function(n){return load(base+'atlas/'+n+'.webp').then(function(im){IM[n]=im;});}),
+  ['liniers','guemes','caballo','marinero'].map(function(n){return load(base+'atlas/'+n+'.webp').then(function(im){IM[n]=im;});}),
+  [load(eD+'atlas/'+eF+'.webp').then(function(im){IM.enemigos=im;})],
   [load(lb+'atlas/'+jefeF+'.webp').then(function(im){IM.jefe=im;}),load(lb+'atlas/'+npcsF+'.webp').then(function(im){IM.npcs=im;})]
 )).then(function(){
   prepBG();document.getElementById('loading').style.display='none';
   var sel=document.getElementById('sel');sel.style.display='flex';
   [].forEach.call(sel.querySelectorAll('button'),function(b){b.onclick=function(){who=b.dataset.who;sel.style.display='none';reset();start();};});
-  if(Q.get('who')){who=Q.get('who');sel.style.display='none';reset();start();}
+  if(N.forceWho){who=N.forceWho;sel.style.display='none';reset();start();}
+  else if(Q.get('who')){who=Q.get('who');sel.style.display='none';reset();start();}
   else reset();
   window.__G={ST:function(){return STRIP},S:function(){return S},keys:keys,startEp:startEp};
   requestAnimationFrame(loop);
