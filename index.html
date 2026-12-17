@@ -40,5 +40,18 @@ button.op.good{background:#bfe3b0;border-color:#3d8b2f}button.op.bad{background:
 <small>Flechas: moverse (▲ apuntar arriba, ▼ agacharse) · Z o Espacio: saltar · X: sablazo · C: mosquetazo (lento y potente)</small><small>Nivel 1 de 26 · en construcción</small></div>
 <div id="loading">Cargando…</div>
 </div></div>
-<script src="src/nivel1.js"></script><script src="src/juego.js"></script>
+<script>
+// Ajusta el escenario al área realmente visible (en celulares 100vh incluye las barras del navegador)
+function fit(){
+  var vv=window.visualViewport,w=vv?vv.width:innerWidth,h=vv?vv.height:innerHeight;
+  h=Math.min(h,innerHeight);
+  var sw=Math.min(w,h*16/9),sh=sw*9/16,st=document.getElementById('stage'),wr=document.getElementById('wrap');
+  wr.style.width=w+'px';wr.style.height=h+'px';
+  st.style.width=sw+'px';st.style.height=sh+'px';
+}
+addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,200)});
+if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+fit();setTimeout(fit,300);
+</script>
+<script src="src/nivel1.js?v=3"></script><script src="src/juego.js?v=3"></script>
 </body></html>
