@@ -34,7 +34,7 @@ window.NIVEL2 = {
     [3350,0],[3550,2],[3750,0],[3950,1],[4150,0],[4350,2],[4550,0],[4750,1],[4950,0],[5150,2],
     [5300,0],[5450,1],[5600,0],[5800,0],[6000,1],[6200,2],[6400,0],[6600,1],[6800,2],[7000,0],[7150,1]
   ],
-  jefe: { x: 7560, nombre: 'El Comandante de las Columnas', hp: 38, aviso: 'Marcha obstinado con su mapa por calles que no entiende. Esquivá la espada (saltá o agachate) y no pares de cortar.' },
+  jefe: { x: 7560, nombre: 'John Whitelocke', hp: 38, aviso: 'El teniente general Whitelocke, jefe de la segunda invasión inglesa, avanza por calles que no conoce. Esquivá la espada (saltá o agachate) y no pares de cortar.' },
   preguntas: [
     { q: '¿Dónde desembarcó la expedición inglesa en junio de 1807?', o: ['En la Ensenada de Barragán', 'En el puerto de Buenos Aires', 'En Quilmes, como en 1806'], c: 0, e: 'Desembarcaron el 28 de junio de 1807 en la Ensenada de Barragán.' },
     { q: '¿Qué ocurrió en los Corrales de Miserere?', o: ['Liniers derrotó a los ingleses', 'Liniers fue derrotado y la defensa pasó a la ciudad', 'Los ingleses se rindieron'], c: 1, e: 'El 2 de julio Liniers fue derrotado en Miserere y la ciudad se preparó para resistir calle por calle.' },

@@ -35,7 +35,7 @@ window.NIVEL1 = {
     [3600,0],[3800,2],[4000,0],[4150,1],[4500,0],[4700,2],[4900,1],[5100,0],[5250,0],[5450,2],
     [5800,0],[5950,1],[6200,0],[6350,2],[6500,1],[6800,0],[6950,0],[7150,2],[7300,1]
   ],
-  jefe: { x: 7560, nombre: 'El General del Tesoro', hp: 34 },
+  jefe: { x: 7560, nombre: 'William Carr Beresford', hp: 34, aviso: 'El brigadier Beresford, jefe de la primera invasión inglesa, defiende el Fuerte con su sable. Esquivá el golpe (saltá o agachate) y no pares de cortar.' },
   preguntas: [
     { q: '¿Qué hizo el virrey Sobremonte cuando desembarcaron los ingleses?', o: ['Se retiró hacia Córdoba con los caudales', 'Encabezó la resistencia en el Fuerte', 'Se rindió a Beresford en la playa'], c: 0, e: 'Sobremonte se retiró hacia Córdoba con los fondos del Virreinato.' },
     { q: '¿Qué mandaron los invasores a Londres tras tomar Buenos Aires?', o: ['Armas y cañones', 'Los caudales, en un desfile de carros con banderas de "Tesoro"', 'Cartas al rey Jorge III'], c: 1, e: 'Ocho carros con más de dos millones de pesos que terminaron en el Banco de Inglaterra.' },

@@ -430,11 +430,75 @@ function loop(t){
   while(acc>=1000/60){acc-=1000/60;if(!paused)update();}
   render();
 }
-var MUS=null,muted=false;
-function musica(){
-  try{ if(!MUS){MUS=new Audio('assets/audio/marcha_san_lorenzo.mp3');MUS.loop=true;MUS.volume=.45;}
-    MUS.muted=muted; var pr=MUS.play(); if(pr&&pr.catch)pr.catch(function(){}); }catch(e){}
+var MUS=null,muted=false,TG=null,TM=null;
+// ---------- musica por nivel ----------
+// Si el nivel trae N.musica ('archivo.mp3' en assets/audio/) suena ese archivo; si no, un tema de marcha (tambor y pifano) generado por codigo, distinto en cada nivel.
+function getAC(){AC=AC||new (window.AudioContext||window.webkitAudioContext)();return AC;}
+var TEMAS={
+  1:{bpm:112,root:50,modo:'men',seed:11}, 2:{bpm:100,root:45,modo:'men',seed:23}, 3:{bpm:104,root:55,modo:'may',seed:5},
+  4:{bpm:116,root:48,modo:'may',seed:41}, 5:{bpm:94,root:52,modo:'pent',seed:7},  6:{bpm:122,root:53,modo:'may',seed:3},
+  7:{bpm:84,root:50,modo:'men',seed:17}
+};
+var ESC={men:[0,2,3,5,7,8,10],may:[0,2,4,5,7,9,11],pent:[0,3,5,7,10]};
+var PROG={men:[0,-4,-2,-5],pent:[0,-4,-2,-5],may:[0,-3,-7,-5]};
+function iniciarTema(cfg){
+  var ac=getAC();if(ac.state==='suspended')ac.resume();
+  TG=ac.createGain();TG.gain.value=muted?0:.9;TG.connect(ac.destination);
+  var nb=ac.createBuffer(1,ac.sampleRate*.2,ac.sampleRate),nd=nb.getChannelData(0);for(var i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  var sc=ESC[cfg.modo],prog=PROG[cfg.modo],rs=cfg.seed;
+  function rnd(){rs=(rs*1664525+1013904223)>>>0;return rs/4294967296;}
+  function hz(m){return 440*Math.pow(2,(m-69)/12);}
+  function pitch(idx){var o=Math.floor(idx/sc.length),d=((idx%sc.length)+sc.length)%sc.length;return cfg.root+12+sc[d]+12*o;}
+  // melodia: 4 compases A, repetida con final distinto (8 compases)
+  var rit=[[0,4,6,8,12],[0,3,4,8,10,12],[0,2,4,8,12,14],[0,4,8,10,12],[0,6,8,12,14]],mel=[],cur=sc.length+2;
+  for(var b=0;b<4;b++){
+    var r=rit[Math.floor(rnd()*rit.length)],bar=[],ro=prog[b];
+    r.forEach(function(st,ix){
+      cur+=Math.floor(rnd()*5)-2;cur=Math.max(sc.length-1,Math.min(sc.length*2+3,cur));
+      if(st===0||st===8){ // en tiempos fuertes: nota del acorde
+        var best=cur,bd=99;for(var c=cur-3;c<=cur+3;c++){var pc=((pitch(c)-cfg.root-ro)%12+12)%12;if(pc===0||pc===3||pc===4||pc===7){var dd=Math.abs(c-cur);if(dd<bd){bd=dd;best=c;}}}cur=best;}
+      var nx=r[ix+1],len=(nx===undefined?16:nx)-st;bar.push({st:st,n:pitch(cur)+ro,len:len});
+    });
+    mel.push(bar);
+  }
+  var fin=[{st:0,n:pitch(sc.length+2)+prog[3],len:8},{st:8,n:pitch(sc.length)+prog[3],len:8}];
+  function nota(f,t,d,tipo,v,filtro){var o=ac.createOscillator(),g=ac.createGain();o.type=tipo;o.frequency.value=f;
+    var out=g;if(filtro){var fl=ac.createBiquadFilter();fl.type='lowpass';fl.frequency.value=filtro;o.connect(fl);fl.connect(g);}else o.connect(g);
+    g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(0.0001,t+d);g.connect(TG);o.start(t);o.stop(t+d+.05);}
+  function redoblante(t,v){var s=ac.createBufferSource();s.buffer=nb;var f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=1900;f.Q.value=.7;
+    var g=ac.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(0.0001,t+.09);s.connect(f);f.connect(g);g.connect(TG);s.start(t);s.stop(t+.1);}
+  function bombo(t){var o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);
+    g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(0.0001,t+.18);o.connect(g);g.connect(TG);o.start(t);o.stop(t+.2);}
+  var dt=60/cfg.bpm/4,t0=ac.currentTime+.15,step=0,bar=0;
+  var SN={0:.1,2:.04,4:.16,6:.08,8:.1,10:.04,12:.16,14:.08};
+  function tick(){
+    while(t0<ac.currentTime+.25){
+      var s=step%16,cb=bar%8,ro=prog[cb%4];
+      if(SN[s])redoblante(t0,SN[s]);
+      if(cb%4===3&&s>=12&&s%1===0)redoblante(t0,.07+.02*(s-12)); // redoble al final de cada 4 compases
+      if(s===0||s===8)bombo(t0);
+      if(s===0){nota(hz(cfg.root-12+ro),t0,dt*7,'triangle',.22);[0,cfg.modo==='may'?4:3,7].forEach(function(x){nota(hz(cfg.root+ro+x),t0,dt*15,'triangle',.035);});}
+      if(s===8)nota(hz(cfg.root-12+ro+7),t0,dt*7,'triangle',.16);
+      var m=(cb===7?fin:mel[cb%4]);
+      m.forEach(function(x){if(x.st===s)nota(hz(x.n),t0,Math.max(.12,dt*x.len*.9),'square',.05,2600);});
+      t0+=dt;step++;if(step%16===0)bar++;
+    }
+    window.__tema={step:step,bar:bar,t:ac.currentTime};
+  }
+  tick();TM=setInterval(tick,60);
 }
+function musica(){
+  try{
+    var tm=TEMAS[N.n];
+    if(N.musica||!tm){
+      if(!MUS){MUS=new Audio('assets/audio/'+(N.musica||'marcha_san_lorenzo.mp3'));MUS.loop=true;MUS.volume=.45;}
+      MUS.muted=muted; var pr=MUS.play(); if(pr&&pr.catch)pr.catch(function(){});
+    }else if(!TM)iniciarTema(tm);
+    else{if(AC&&AC.state==='suspended')AC.resume();}
+  }catch(e){}
+}
+// los navegadores arrancan el audio recien tras un toque: retomarlo
+['pointerdown','keydown','touchstart'].forEach(function(ev){window.addEventListener(ev,function(){if(AC&&AC.state==='suspended')AC.resume();},{passive:true});});
 var lvb=document.getElementById('lv');
 if(lvb)lvb.onclick=function(){
   if(ov.className==='on')return;var was=paused;paused=true;var h='<div class="card"><div class="tag">Elegí un nivel</div><h2>Niveles</h2>',i,L;
@@ -444,7 +508,7 @@ if(lvb)lvb.onclick=function(){
   document.getElementById('lvx').onclick=function(){ov.className='';ov.innerHTML='';paused=was;};
 };
 var mb=document.getElementById('mute');
-if(mb)mb.onclick=function(){muted=!muted;mb.textContent=muted?'🔇':'🔊';if(MUS)MUS.muted=muted;};
+if(mb)mb.onclick=function(){muted=!muted;mb.textContent=muted?'🔇':'🔊';if(MUS)MUS.muted=muted;if(TG)TG.gain.value=muted?0:.9;};
 function start(skip){
   musica();
   state='play';paused=true;
