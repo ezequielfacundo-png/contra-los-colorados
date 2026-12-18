@@ -176,7 +176,7 @@ function update(){
     S.en.forEach(function(e){
       if(e.dead||b.dead)return;
       var id=S.en.indexOf(e);if(b.pierce&&b.h[id])return;
-      if(Math.abs(b.x-e.x)<34&&b.y>e.y-170&&b.y<e.y){if(b.pierce)b.h[id]=1;else{b.dead=1;b.life=0;}e.hp-=(b.dmg||1);e.hurt=22;e.kv=(b.vx>0?1:-1)*(b.dmg||1)*1.2;sfx(120,.06,'square',.04);
+      if(Math.abs(b.x-e.x)<34&&b.y>e.y-190&&b.y<e.y){if(b.pierce)b.h[id]=1;else{b.dead=1;b.life=0;}e.hp-=(b.dmg||1);e.hurt=22;e.kv=(b.vx>0?1:-1)*(b.dmg||1)*1.2;sfx(120,.06,'square',.04);
         if(e.hp<=0){e.dead=1;S.score+=100*(e.t+1);}}});
     var B=S.boss;
     if(B&&!B.dead&&!b.dead&&!(b.h&&b.h.boss)&&Math.abs(b.x-B.x)<85&&b.y>B.y-265&&b.y<B.y){if(b.pierce)b.h.boss=1;else{b.dead=1;b.life=0;}B.hp-=(b.dmg||1);B.hurt=8;sfx(100,.06,'square',.05);if(B.hp<=0){B.dead=1;S.bossDead=true;S.score+=2000;endLevel();}}
@@ -241,7 +241,9 @@ function drawBG(){
   for(k=Math.max(0,ix-1);k<=ix+2&&k<n-1;k++){if(STRIP[k])cx.drawImage(STRIP[k],Math.round((k+1)*P-100-S.cam),0);}
 }
 function shadow(x,y,w){cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(x,y+2,w,6,0,0,7);cx.fill();}
+var PM=1;
 function drawPlayer(){
+  PM=(who==='liniers'||who==='guemes')?1.15:1; // 158 px -> 182 px (tamaño de las hojas de ataque nuevas)
   var p=S.p,a=AT[who],img=IM[who],f;
   if(p.inv>0&&Math.floor(p.inv/4)%2)return;
   var mv=Math.abs(p.vx)>.1;
@@ -271,8 +273,8 @@ function drawPlayer(){
   }
   shadow(p.x-S.cam,p.y,32);
   if(NK){usaAA=true;frameDraw(IM[NK],AT[NK],nfr,p.x-S.cam,p.y,.66,p.face<0);}
-  else if(usaAA)frameDraw(IM[AK],AA,f,p.x-S.cam,p.y,.66,p.face<0);
-  else frameDraw(img,a,f,p.x-S.cam+(p.sl>0?p.face*8:0),p.y,.66,p.face<0);
+  else if(usaAA)frameDraw(IM[AK],AA,f,p.x-S.cam,p.y,.66*PM,p.face<0);
+  else frameDraw(img,a,f,p.x-S.cam+(p.sl>0?p.face*8:0),p.y,.66*PM,p.face<0);
   var sx=p.x-S.cam;
   if(p.sl>0&&!NK&&(!usaAA||p.kind>=2)){ // estela del sable, segun el tipo de golpe
     var t=1-p.sl/p.slMax,al=Math.sin(Math.min(1,t)*Math.PI),k=p.kind,Rr=GOLPE[k].reach*AR.r;
@@ -303,7 +305,7 @@ function drawEnemy(e){
   else if(e.hurt>0){f=d.f+4;x+=(e.hurt%2?3:-3);}
   else f=d.f+Math.floor(e.w)%4;
   shadow(x,e.y,30);
-  frameDraw(IM.enemigos,a,f,x,e.y,.66,e.face<0);
+  frameDraw(IM.enemigos,a,f,x,e.y,a.k?.66:.66*1.18,e.face<0);
   cx.globalAlpha=1;
 }
 function drawBoss(){
