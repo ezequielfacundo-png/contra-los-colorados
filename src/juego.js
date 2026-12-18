@@ -99,7 +99,10 @@ function doSlash(){
   var p=S.p,f=p.face,g=GOLPE[p.kind],dmg=g.dmg,R=g.reach*AR.r;
   S.en.forEach(function(e){
     if(e.dead)return;var rel=(e.x-p.x)*f;
-    if(rel>-25&&rel<R&&Math.abs(p.y-e.y)<g.vy){e.hp-=dmg;e.hurt=10+dmg*3;e.kv=f*g.kb*.15;sfx(dmg>2?100:160,dmg>2?.1:.05,'square',.045);S.score+=5*dmg;if(e.hp<=0){e.dead=1;S.score+=100*(e.t+1)+50;}}
+    if(rel>-25&&rel<R&&Math.abs(p.y-e.y)<g.vy){e.hp-=dmg;e.cmbH=(e.cmbT>0?e.cmbH:0)+1;e.cmbT=45;
+      var armor=dmg<3&&(e.atk>0||e.cmbH>=4); // aguanta: si ya lo vienen combeando o esta por pegar, el golpe liviano no lo frena
+      if(dmg>=3)e.cmbH=0;
+      if(armor){e.kv=f*2;e.sw=0;}else{e.hurt=10+dmg*3;e.kv=f*g.kb*.15;}sfx(dmg>2?100:160,dmg>2?.1:.05,'square',.045);S.score+=5*dmg;if(e.hp<=0){e.dead=1;S.score+=100*(e.t+1)+50;}}
   });
   S.eb.forEach(function(b){var rel=(b.x-p.x)*f;if(rel>0&&rel<R&&b.y>p.y-210&&b.y<p.y){b.life=0;S.score+=10;sfx(700,.05,'triangle',.04);}});
   var B=S.boss;if(B&&!B.dead){var r=(B.x-p.x)*f;if(r>-25&&r<R+60){B.hp-=dmg;B.hurt=5+(dmg>2?4:0);sfx(110,.05,'square',.05);if(B.hp<=0){B.dead=1;S.bossDead=true;S.score+=2000;endLevel();}}}
@@ -151,6 +154,7 @@ function update(){
     if(Math.abs(e.kv)>.05){e.x+=e.kv;e.kv*=.85;if(e.x>S.cam+W+30)e.x=S.cam+W+30;}else e.kv=0;
     var dx=p.x-e.x;e.face=dx>0?1:-1;
     if(e.hurt>0)e.atk=0;
+    if(e.cmbT>0)e.cmbT--;
     if(e.atk>0){ // sablazo enemigo: aviso (levanta el arma), golpe, recuperacion
       e.atk--;
       if(e.atk===12){var rr=(p.x-e.x)*e.face;sfx(210,.08,'sawtooth',.05);
@@ -281,11 +285,11 @@ function drawPlayer(){
   else if(usaAA)frameDraw(IM[AK],AA,f,p.x-S.cam,p.y,.66*PM,p.face<0);
   else frameDraw(img,a,f,p.x-S.cam+(p.sl>0?p.face*8:0),p.y,.66*PM,p.face<0);
   var sx=p.x-S.cam;
-  if(p.sl>0&&!NK&&(!usaAA||p.kind>=2)){ // estela del sable, segun el tipo de golpe
+  if(p.sl>0&&!NK&&!usaAA){ // estela del sable, segun el tipo de golpe
     var t=1-p.sl/p.slMax,al=Math.sin(Math.min(1,t)*Math.PI),k=p.kind,Rr=GOLPE[k].reach*AR.r;
     cx.save();cx.translate(sx+p.face*30,p.y-(k===3?55:105));if(p.face<0)cx.scale(-1,1);
     cx.strokeStyle='rgba(235,240,250,'+(.15+.8*al)+')';cx.lineWidth=k===2?9:7;cx.lineCap='round';
-    if(k===2||k===3){ // estocada: linea de acero que se alarga
+    if(k===3){ // estocada baja sin sprite: linea corta
       var L1=Rr*(.35+.65*Math.min(1,t*1.6));
       cx.beginPath();cx.moveTo(20,0);cx.lineTo(20+L1,0);cx.stroke();
       cx.strokeStyle='rgba(255,255,255,'+al+')';cx.lineWidth=2;cx.beginPath();cx.moveTo(30,0);cx.lineTo(30+L1,0);cx.stroke();
