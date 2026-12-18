@@ -1,0 +1,79 @@
+PROMPTS PARA GEMINI - "CONTRA LOS COLORADOS" - NIVEL 7: EL ÉXODO DEL PUEBLO ORIENTAL (1811-1812), CON ARTIGAS
+
+Ya están hechos (los 6 que mandaste): Sitio de Montevideo, proclama en el campamento, preparando las carretas, caravana, cruce del arroyo, campamento nocturno.
+Faltan: 2 fondos, enemigos, jefe, personajes que te frenan, un fondo nuevo para el final y la corrección de banderas. Artigas a pie es el mismo del nivel 6 (no hay que rehacerlo).
+Cómo usarlos: un chat nuevo por prompt, adjuntando 1 o 2 imágenes de referencia de estilo (los fondos del nivel 7 que ya salieron bien).
+
+######################################################################
+#### PARTE 1: LOS 2 FONDOS QUE FALTAN (2720 x 1530 px, mismo palenque)
+######################################################################
+Para que encajen con los anteriores: adjuntá la imagen del campamento nocturno (la 6) al generar la 7, y la 7 al generar la 8, y agregá: "Continuá hacia la derecha esta escena. El primer 8% del borde izquierdo debe ser idéntico al último 8% del borde derecho de la imagen adjunta (mismo palenque, mismo suelo, mismo cielo)".
+
+F7 (paso del río Uruguay):
+Usá las imágenes adjuntas como referencia de estilo. Generá un fondo de videojuego 2D de acción lateral de 2720 x 1530 píxeles (16:9), estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, luz de amanecer rosado sobre el río. Sin personajes en primer plano. FONDO CON VIDA: en el plano medio y lejano hay personajes chiquitos de dibujo animado haciendo cosas; la franja inferior de piso queda libre y despejada para caminar. Escena: la orilla barrosa del río Uruguay, muy ancho, con la otra costa lejana y boscosa. El pueblo oriental cruza el río en balsas de troncos, canoas y carretas puestas sobre botes atados entre sí. GENTE: familias con bultos subiendo a las canoas, un boyero metiendo los bueyes al agua nadando, una mujer con un niño en brazos agarrada a una balsa, un viejo remando, jinetes de uniforme azul cuidando la orilla, perros, un chico llorando por un gato, caballos nadando, patos. Horizonte a ~80% de la altura. En el borde izquierdo y en el borde derecho, un palenque de madera con soga y farol de aceite chico, idéntico en ambos bordes, a unos 170 px de cada borde. Sin banderas, sin texto legible, sin firma, sin personas reales.
+
+F8 (el Ayuí, llegada y escena del jefe):
+Usá las imágenes adjuntas como referencia de estilo. Generá un fondo de videojuego 2D de acción lateral de 2720 x 1530 píxeles (16:9), estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores cálidos de fin de tarde, luz dorada. Sin personajes en primer plano. FONDO CON VIDA: en el plano medio y lejano hay personajes chiquitos de dibujo animado haciendo cosas; la franja inferior de piso queda libre y despejada para pelear. Escena: diciembre de 1811, la costa del arroyo Ayuí, en Entre Ríos: monte de ñandubay y espinillos, un arroyo ancho de aguas oscuras, una loma con un gran árbol, un campamento improvisado de carretas en círculo. GENTE: el pueblo oriental armando ranchos de cuero y varas, mujeres encendiendo fogones, un grupo de hombres levantando una zanja con palas, jinetes con lanzas vigilando la loma, chicos acarreando agua, un anciano rezando bajo el árbol, ganado pastando. Horizonte a ~80% de la altura. En el borde izquierdo y en el borde derecho, un palenque de madera con soga y farol de aceite chico, idéntico en ambos bordes, a unos 170 px de cada borde. Sin banderas, sin texto legible, sin firma, sin personas reales.
+
+######################################################################
+#### PARTE 2: FONDO NUEVO PARA EL FINAL (reemplaza al de la caravana, que ahora va en el nivel)
+######################################################################
+Usá las imágenes adjuntas como referencia de estilo. Generá un fondo de videojuego 2D de acción lateral de 2400 x 1350 píxeles (16:9), estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, luz de atardecer. Escena: el vado de un arroyo angosto con barrancas de tierra colorada. Una carreta con toldo de cuero cruza despacio el vado empujada por la gente, y del otro lado hay más carretas esperando en fila; en la loma de atrás, jinetes oriental con lanzas vigilando. GENTE: familias con bultos cruzando a pie, un boyero con picana, una mujer con un niño, un abuelo con bastón. Horizonte a ~80% de la altura; la franja inferior de piso queda lisa, clara y despejada, sin objetos en primer plano. Sin banderas, sin texto legible, sin firma. En el borde izquierdo y en el derecho, un palenque de madera con soga y farol de aceite chico, idéntico en ambos bordes, a 120 px de cada borde.
+
+######################################################################
+#### PARTE 3: ENEMIGOS COMUNES (hoja de 3, 18 cuadros)
+######################################################################
+(Arquetipos de la persecución al pueblo oriental: realistas de Montevideo y portugueses. A confirmar con tus libros quiénes van.)
+
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de 3 enemigos caricaturescos de época (no son personas reales), estilo cartoon de dibujante argentino (tipo Liniers): trazo de contorno oscuro y suave, colores apagados de época, proporciones simpáticas con cabeza algo grande, expresión de enojo pero simpática:
+1) SOLDADO REALISTA DE MONTEVIDEO: casaca azul oscuro con vueltas rojas, pantalón blanco, chacó negro con escarapela roja, mosquete largo con bayoneta.
+2) LANCERO PORTUGUÉS DE RÍO GRANDE: sombrero de ala ancha, poncho corto de rayas, pañuelo amarillo al cuello, una lanza larga con banderín (SIN banderas ni escudos reconocibles), botas de potro.
+3) ARTILLERO: casaca azul con vueltas amarillas, gorro de fajina, un atacador de cañón como arma.
+
+Cuadros, de izquierda a derecha:
+1 a 4: el enemigo 1, ciclo de caminata con el mosquete adelante.
+5: el enemigo 1 recibe un golpe y se echa hacia atrás.
+6: el enemigo 1 derrotado, sentado y aturdido, sin sangre.
+7 a 10: el enemigo 2, ciclo de caminata con la lanza al hombro.
+11: el enemigo 2 recibe un golpe.
+12: el enemigo 2 derrotado, sentado y aturdido.
+13 a 16: el enemigo 3, ciclo de caminata con el atacador al hombro.
+17: el enemigo 3 recibe un golpe.
+18: el enemigo 3 derrotado, sentado y aturdido.
+
+FORMATO ESTRICTO: una sola fila horizontal de 18 cuadros iguales de 256 x 256 px (4608 x 256), FONDO TRANSPARENTE (PNG con alfa, sin cuadriculado dibujado, sin sombras, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies en la misma línea. Sin sangre ni violencia gráfica.
+
+######################################################################
+#### PARTE 4: JEFE DEL NIVEL 7 (8 cuadros)
+######################################################################
+EL GENERAL PORTUGUÉS (arquetipo; en el juego se llamará Diego de Souza si lo confirmás con tus libros):
+Usá las imágenes adjuntas como referencia de estilo. Generá una hoja de sprites de un ENEMIGO caricaturesco de época: general GRANDE y robusto de 1811, casaca azul con muchas condecoraciones y charreteras doradas, bicornio con plumas, bigote enorme, capa corta, un sable largo de caballería con empuñadura dorada. Se ve soberbio y gruñón, nunca violento ni sangriento. Ataca con un tajo grande.
+
+Cuadros, de izquierda a derecha: 1 a 4: ciclo de caminata soberbia con el sable apoyado en el hombro; 5: levanta el sable hacia atrás para tomar impulso; 6: tajo grande hacia adelante; 7: recibe un golpe (se echa hacia atrás); 8: derrotado, sentado en el suelo con el bicornio torcido y aturdido.
+
+FORMATO ESTRICTO: una sola fila de 8 cuadros iguales de 256 x 256 px (2048 x 256), FONDO TRANSPARENTE (PNG con alfa, sin cuadriculado dibujado, sin sombras, sin suelo, sin texto), todos miran hacia la DERECHA, mismo tamaño y pies en la misma línea. Sin sangre.
+
+######################################################################
+#### PARTE 5: PERSONAJES QUE TE FRENAN (hoja de 3, bucle de 4 cuadros cada uno)
+######################################################################
+Usá las imágenes adjuntas como referencia de estilo. Hoja de sprites 2D, mismo estilo cartoon. Tres personajes de 1811, cada uno PARADO EN EL LUGAR en un bucle de 4 cuadros (respira, parpadea, gesticula):
+1) ANCIANA ORIENTAL: mujer mayor con pañuelo en la cabeza, un atado grande sobre la espalda y un mate en la mano, mirada serena.
+2) BOYERO: hombre con sombrero de ala ancha, chiripá y una picana larga, gesto cansado pero firme.
+3) MADRE CON SU HIJO: mujer joven con rebozo y un niño en brazos, que mira curioso.
+
+FORMATO ESTRICTO: una sola fila de 12 cuadros iguales de 256 x 256 px (3072 x 256), fondo transparente, todos miran hacia la DERECHA, sin texto ni sombras.
+
+######################################################################
+#### CORRECCIÓN DE BANDERAS (las que faltan)
+######################################################################
+Antes de 1812 no existía la bandera celeste y blanca. Estas imágenes tienen banderas o banderines que hay que sacar. En un chat nuevo, adjuntá la imagen y pegá este prompt:
+
+"Editá la imagen adjunta. Mantené EXACTAMENTE todo lo demás (composición, personajes, colores, estilo, palenques con farol de los bordes, piso): sólo cambiá las banderas. Reemplazá cada bandera o banderín celeste y blanco, rojo y blanco o de cualquier otro color por una bandera blanca española con cruz de Borgoña (aspa roja), o simplemente quitá la bandera y dejá el asta o la lanza sin tela. Conservá las cintas y escarapelas celestes y blancas (esas sí existían en 1810). No cambies nada más."
+
+Imágenes a corregir:
+- Nivel 7: la caravana de carretas (F04) y la imagen del final que ya cargué (tienen banderines rojos y blancos en las lanzas).
+- Nivel 3: F04, F05 (cintas ok) y F08.
+- Nivel 4: F04 y F06.
+- Nivel 5: F01, F04, F05 y F07 (revisar).
+- Nivel 6: F02 y de F04 a F07.
+Me mandás las imágenes corregidas con su nombre (por ejemplo N3-F04) y las reemplazo.
