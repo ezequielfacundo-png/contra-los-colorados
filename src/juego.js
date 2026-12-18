@@ -423,8 +423,39 @@ function renderEp(){
 }
 // ---------- loop ----------
 var acc=0,last=0;
+// ---------- mando / joystick fisico (Gamepad API: Xbox, PlayStation, 8BitDo, etc.) ----------
+// Palanca izquierda o cruceta: moverse (arriba apunta, abajo agacha) · A: saltar · X o RB: sablazo · B, Y, RT o LT: mosquetazo
+// En los menus: cruceta/palanca para elegir, A para aceptar.
+var GPON=false,gpEdge={},gpF=0,gpKey=null;
+function gpEd(k,v){var r=v&&!gpEdge[k];gpEdge[k]=v;return r;}
+function pollPad(){
+  var gs=navigator.getGamepads?navigator.getGamepads():null,g=null;
+  if(gs)for(var i=0;i<gs.length;i++)if(gs[i]&&gs[i].connected){g=gs[i];break;}
+  if(!g)return;
+  var B=function(i){return !!(g.buttons[i]&&g.buttons[i].pressed);};
+  var ax=g.axes[0]||0,ay=g.axes[1]||0;
+  if(Math.abs(ax)<.2)ax=0;if(Math.abs(ay)<.2)ay=0;
+  if(B(14))ax=-1;if(B(15))ax=1;if(B(12))ay=-1;if(B(13))ay=1;
+  var a=B(0),b=B(2)||B(5),c=B(1)||B(3)||B(7)||B(6);
+  var selEl=document.getElementById('sel'),menu=ov.className==='on'?ov:((selEl&&selEl.style.display!=='none')?selEl:null);
+  if(menu){
+    var it=[].slice.call(menu.querySelectorAll('button,.op,.lvb')).filter(function(e){return e.offsetParent!==null;});
+    if(!it.length)return;
+    if(gpKey!==it[0]){gpKey=it[0];gpF=0;}
+    if(gpEd('r',ax>.5||ay>.5))gpF=Math.min(it.length-1,gpF+1);
+    if(gpEd('l',ax<-.5||ay<-.5))gpF=Math.max(0,gpF-1);
+    it.forEach(function(e,i){e.classList.toggle('gpf',i===gpF);});
+    if(gpEd('a',a)){it[gpF].click();}
+    if(GPON){pad.ax=pad.ay=0;pad.a=pad.b=pad.c=false;GPON=false;}
+    return;
+  }
+  gpEd('a',a);
+  var any=ax||ay||a||b||c;
+  if(any||GPON){pad.ax=ax;pad.ay=ay;pad.a=a;pad.b=b;pad.c=c;GPON=!!any;}
+}
 function loop(t){
   requestAnimationFrame(loop);
+  pollPad();
   if(state!=='play')return;
   acc+=Math.min(50,t-last);last=t;
   while(acc>=1000/60){acc-=1000/60;if(!paused)update();}
