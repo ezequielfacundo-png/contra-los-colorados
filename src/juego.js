@@ -4,6 +4,16 @@ var W=960,H=540,GY=480,P=798,SRC_X=164,SRC_W=1596;
 var Q=new URLSearchParams(location.search), CORRIDO=Q.has('corrido'), DEBUG=Q.has('debug'), INF=!Q.has('vidas');
 var N=window['NIVEL'+Q.get('nivel')]||window.NIVEL1;
 SRC_X=N.srcX||SRC_X;SRC_W=N.srcW||SRC_W;
+// Niveles el doble de largos: el recorrido se repite (sin la escena del jefe) y el jefe pasa al final
+(function alargar(){
+  if(N.largo)return;N.largo=1;
+  var n=N.fondos.length,A=N.fondos.slice(0,n-1),off=(n-1)*P;
+  N.fondos=A.concat(A,[N.fondos[n-1]]);
+  var e=N.enemigos.filter(function(q){return q[0]<off;});
+  var e2=N.enemigos.map(function(q){return [q[0]+off,q[1]];});
+  N.enemigos=e.concat(e2).sort(function(a,b){return a[0]-b[0];});
+  N.jefe.x+=off;
+})();
 var cv=document.getElementById('c'),cx=cv.getContext('2d',{alpha:false});
 function sizeView(){
   var vv=window.visualViewport,w=vv?vv.width:innerWidth,h=vv?vv.height:innerHeight,a=w/h;
