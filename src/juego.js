@@ -63,7 +63,7 @@ function quiz(qs,cb){
 // ---------- entidades ----------
 var ET=N.et||[{n:'soldado',f:0,hp:2,v:1.1,sh:1},{n:'gaitero',f:6,hp:3,v:1.7,sh:0},{n:'artillero',f:12,hp:3,v:.8,sh:2}];
 var HPM=3; // los soldados aguantan una tanda de golpes
-function mkEnemy(x,t){var d=ET[t];return {x:x,y:GY,t:t,hp:d.hp*HPM,kv:0,dead:0,hurt:0,cd:60+Math.random()*90,w:0};}
+function mkEnemy(x,t){var d=ET[t];return {x:x,y:GY,t:t,hp:d.hp*HPM,kv:0,atk:0,sw:30+Math.random()*30,dead:0,hurt:0,cd:60+Math.random()*90,w:0};}
 function shoot(){
   var p=S.p;if(p.rl>0||p.sl>0)return;
   p.rl=170;p.flash=18;sfx(90,.35,'sawtooth',.09);sfx(300,.12,'square',.05);
@@ -150,10 +150,17 @@ function update(){
     if(e.hurt>0)e.hurt--;
     if(Math.abs(e.kv)>.05){e.x+=e.kv;e.kv*=.85;if(e.x>S.cam+W+30)e.x=S.cam+W+30;}else e.kv=0;
     var dx=p.x-e.x;e.face=dx>0?1:-1;
-    if(e.hurt==0){
+    if(e.hurt>0)e.atk=0;
+    if(e.atk>0){ // sablazo enemigo: aviso (levanta el arma), golpe, recuperacion
+      e.atk--;
+      if(e.atk===12){var rr=(p.x-e.x)*e.face;sfx(210,.08,'sawtooth',.05);
+        if(rr>-20&&rr<142&&p.y>e.y-80)hurt();}
+    }else if(e.hurt==0){
       if(d.sh===2){ if(Math.abs(dx)>420)e.x+=e.face*d.v;else if(Math.abs(dx)<280)e.x-=e.face*d.v*.5; }
-      else e.x+=e.face*d.v*(Math.abs(dx)>40?1:0);
+      else e.x+=e.face*d.v*(Math.abs(dx)>78?1:0);
       e.w+=.14*(d.v>1.2?1.6:1);
+      if(e.sw>0)e.sw--;
+      if(d.sh!==2&&e.sw<=0&&Math.abs(dx)<118&&e.x<S.cam+W-10&&e.x>S.cam+10){e.atk=30;e.sw=70+Math.random()*50;}
     }
     e.cd--;
     if(e.cd<=0&&e.hurt<=0&&Math.abs(dx)<520&&e.x<S.cam+W-10&&e.x>S.cam+10){
@@ -161,8 +168,6 @@ function update(){
       else if(d.sh===2){S.eb.push({x:e.x+e.face*30,y:e.y-160,vx:e.face*3.4,vy:-6.2,g:.2,r:7,life:200});e.cd=170+Math.random()*60;sfx(70,.18,'sawtooth',.05);}
       else e.cd=60;
     }
-    // contacto
-    if(!e.dead&&e.hurt==0&&Math.abs(dx)<38&&p.y>e.y-85&&d.sh!==2)hurt();
   });
   S.en=S.en.filter(function(e){return e.dead<80&&e.x>S.cam-150;});
   // balas enemigas
@@ -304,8 +309,19 @@ function drawEnemy(e){
   if(e.dead){cx.globalAlpha=Math.max(0,1-(e.dead-40)/40);f=d.f+5;}
   else if(e.hurt>0){f=d.f+4;x+=(e.hurt%2?3:-3);}
   else f=d.f+Math.floor(e.w)%4;
+  if(e.atk>12&&!e.dead){f=d.f; x-=e.face*8*(1-(e.atk-12)/18);} // se echa hacia atras al levantar el sable
   shadow(x,e.y,30);
   frameDraw(IM.enemigos,a,f,x,e.y,a.k?.66:.66*1.18,e.face<0);
+  if(e.atk>0&&!e.dead){ // sable enemigo
+    cx.save();cx.translate(x+e.face*26,e.y-118);if(e.face<0)cx.scale(-1,1);cx.lineCap='round';
+    if(e.atk>12){var q=(30-e.atk)/18; // aviso: hoja en alto con brillo
+      cx.strokeStyle='rgba(235,240,250,'+(.4+.5*q)+')';cx.lineWidth=5;cx.beginPath();cx.moveTo(2,-4);cx.lineTo(-10-10*q,-78);cx.stroke();
+      if(q>.6){cx.fillStyle='rgba(255,230,120,'+(q-.4)+')';cx.beginPath();cx.arc(-12,-84,6+4*q,0,7);cx.fill();}
+    }else if(e.atk>3){var t=(12-e.atk)/9,al=Math.sin(Math.min(1,t)*Math.PI);
+      cx.strokeStyle='rgba(255,235,235,'+(.25+.7*al)+')';cx.lineWidth=8;cx.beginPath();cx.arc(-8,-8,96,-1.5+t*1.9,-.9+t*2.0);cx.stroke();
+      cx.strokeStyle='rgba(200,40,40,'+al*.7+')';cx.lineWidth=3;cx.beginPath();cx.arc(-8,-8,104,-1.5+t*1.9,-.9+t*2.0);cx.stroke();}
+    cx.restore();
+  }
   cx.globalAlpha=1;
 }
 function drawBoss(){
