@@ -96,12 +96,6 @@ function slash(){
   if(k===2)p.slcd=10; // pausa tras el remate: el 1-2-3 tiene ritmo
   sfx(k===2?380:(p.cmb?650:520),k===2?.12:.05,'sawtooth',k===2?.06:.035);
 }
-function estocada(c){ // sable cargado: al soltar sale la estocada; mas carga = mas dano y alcance
-  var p=S.p;if(p.sl>0)return;var r=Math.min(1,(c-16)/34),g=GOLPE[5];
-  g.dmg=3+Math.round(r*2);g.reach=230+r*70;g.kb=40+r*40;
-  p.kind=5;p.sk='s1';p.cmb=0;p.cs=0;p.slMax=Math.round(g.sl*AR.v);p.sl=p.slMax;p.slHit=false;p.cmbT=0;p.slcd=12;
-  sfx(300,.16,'sawtooth',.07);
-}
 function doSlash(){
   var p=S.p,f=p.face,g=GOLPE[p.kind],dmg=g.dmg,R=g.reach*AR.r;
   S.en.forEach(function(e){
@@ -122,16 +116,13 @@ function update(){
   frame++;var p=S.p;
   var L=keys.ArrowLeft||keys.a||pad.l,R=keys.ArrowRight||keys.d||pad.r;
   p.aimUp=!!(keys.ArrowUp||keys.w||pad.ay<-.55);p.crouch=!!(keys.ArrowDown||keys.s||pad.ay>.55)&&!p.air;
-  var sp=p.crouch?0:((p.hold||0)>=16?1.1:3.1);p.vx=0;
+  var sp=p.crouch?0:3.1;p.vx=0;
   if(L){p.vx=-sp;p.face=-1;}else if(R){p.vx=sp;p.face=1;}
   else if(Math.abs(pad.ax)>.18&&!p.crouch){p.vx=sp*Math.max(-1,Math.min(1,pad.ax*1.15));p.face=pad.ax>0?1:-1;}
   p.x+=p.vx;if(p.vx)p.walk+=.22;
   if((keys[' ']||keys.z||pad.a)&&!p.air&&!p.crouch){p.vy=-12.5;p.air=true;sfx(420,.1,'triangle',.04);}
   if(p.air){p.vy+=.62;p.y+=p.vy;if(p.y>=GY){p.y=GY;p.vy=0;p.air=false;}}
-  var sw=!!(keys.x||keys.j||pad.b);
-  if(sw){p.hold=(p.hold||0)+1;if(p.hold===16)sfx(240,.08,'triangle',.04);}
-  else{if(p.hold>0){if(p.hold>=16&&!p.air&&!p.crouch)estocada(Math.min(p.hold,50));else p.buf=8;}p.hold=0;}
-  if(p.buf>0){p.buf--;if(p.sl<=0&&!(p.slcd>0)){slash();p.buf=0;}}
+  if(keys.x||keys.j||pad.b)slash(); // apretado = sigue pegando: tajo, reves, remate, pausa
   if(keys.c||keys.k||pad.c)shoot();
   if(p.sl>0){p.sl--;var hitAt=Math.round(p.slMax*.55);if(p.sl<=hitAt&&!p.slHit){p.slHit=true;doSlash();}p.x+=p.face*(p.sl>hitAt?GOLPE[p.kind].lunge:0);}
   if(p.slcd>0)p.slcd--;if(p.cmbT>0)p.cmbT--;if(p.rl>0){p.rl--;if(p.rl===0)sfx(880,.12,'triangle',.05);}
@@ -278,7 +269,7 @@ function drawPlayer(){
     var t=1-p.sl/p.slMax,al=Math.sin(Math.min(1,t)*Math.PI),k=p.kind,Rr=GOLPE[k].reach*AR.r;
     cx.save();cx.translate(sx+p.face*30,p.y-(k===3?55:105));if(p.face<0)cx.scale(-1,1);
     cx.strokeStyle='rgba(235,240,250,'+(.15+.8*al)+')';cx.lineWidth=k===2?9:7;cx.lineCap='round';
-    if(k===2||k===3||k===5){ // estocada: linea de acero que se alarga
+    if(k===2||k===3){ // estocada: linea de acero que se alarga
       var L1=Rr*(.35+.65*Math.min(1,t*1.6));
       cx.beginPath();cx.moveTo(20,0);cx.lineTo(20+L1,0);cx.stroke();
       cx.strokeStyle='rgba(255,255,255,'+al+')';cx.lineWidth=2;cx.beginPath();cx.moveTo(30,0);cx.lineTo(30+L1,0);cx.stroke();
@@ -292,10 +283,6 @@ function drawPlayer(){
     }
     cx.restore();
   }
-  if((p.hold||0)>=16&&p.sl<=0){var cr=Math.min(1,(p.hold-16)/34);
-    cx.fillStyle='rgba(0,0,0,.45)';cx.fillRect(sx-24,p.y-232,48,7);
-    cx.fillStyle=cr>=1?'#f1c40f':'#fff';cx.fillRect(sx-23,p.y-231,46*cr,5);
-    cx.strokeStyle='rgba(255,255,255,'+(.3+.5*cr)+')';cx.lineWidth=2;cx.beginPath();cx.moveTo(sx+p.face*30,p.y-105);cx.lineTo(sx+p.face*(30+20+60*cr),p.y-105);cx.stroke();}
   // indicador de recarga del mosquete
   var ax=sx,ay=p.y-205;
   if(p.rl>0){cx.strokeStyle='rgba(255,255,255,.85)';cx.lineWidth=4;cx.beginPath();cx.arc(ax,ay,11,-1.57,-1.57+6.283*(1-p.rl/170));cx.stroke();cx.strokeStyle='rgba(0,0,0,.35)';cx.lineWidth=1;cx.beginPath();cx.arc(ax,ay,13.5,0,7);cx.stroke();}
