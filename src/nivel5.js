@@ -42,5 +42,8 @@ window.NIVEL5 = {
     { q: '¿Qué proclamó Castelli en Tiahuanaco el 25 de mayo de 1811?', o: ['La igualdad de derechos de los pueblos indígenas', 'La independencia del Alto Perú', 'El fin de la Junta de Buenos Aires'], c: 0, e: 'En Tiahuanaco, Castelli proclamó la igualdad de derechos de los indígenas y el fin de los tributos.' },
     { q: '¿Cómo terminó la batalla de Huaqui, en junio de 1811?', o: ['Con una derrota patriota', 'Con una victoria patriota', 'Con un empate'], c: 0, e: 'En Huaqui las fuerzas realistas de Goyeneche derrotaron al ejército patriota, que se retiró hacia el sur.' }
   ],
+  epc: { modo:'caballo', fondo:'EP_Suipacha', heroBase:true, enem:'lvl', need:6, nombre:'Güemes', cuenta:'Realistas vencidos', meta:'¡Adelante! Galopá hacia el pueblo', hit:[9,99], reach:260, hint:'X: sablazo · Z/Espacio: saltar · ◀ ▶: galopar' },
+  episodio: { tag: 'Episodio · 7 de noviembre de 1810', t: 'Suipacha', b: 'En la puna de Suipacha el ejército de la Revolución se enfrenta a los realistas de Córdova. Cargá a caballo como Güemes y abrite paso hacia el pueblo.', fuente: '' },
+  epfin: { tag: 'Primera victoria en el Alto Perú', t: '¡Suipacha es patriota!', b: 'La victoria de Suipacha fue el primer triunfo de la Revolución en el Alto Perú y abrió el camino hacia el altiplano.', fuente: '' },
   final: { tag: 'Junio de 1811', t: 'Se pierde el Alto Perú, no la idea', b: 'La derrota de Huaqui cierra la primera expedición. Pero lo que pasó en Tiahuanaco, la igualdad de derechos para las comunidades indígenas, quedó como una idea que iba a volver. El norte va a seguir siendo el frente más duro de la guerra.', fuente: '' }
 };

@@ -41,5 +41,8 @@ window.NIVEL2 = {
     { q: '¿Quién organizó la defensa urbana junto con el Cabildo?', o: ['Martín de Álzaga', 'Sobremonte', 'Beresford'], c: 0, e: 'Martín de Álzaga, alcalde del Cabildo, fue una pieza clave de la defensa.' },
     { q: '¿Qué se acordó tras la derrota inglesa del 5 de julio?', o: ['Los ingleses se quedaban en Montevideo', 'Evacuar Buenos Aires y también Montevideo', 'Pagar un tributo al virrey'], c: 1, e: 'El jefe inglés firmó la evacuación de Buenos Aires y de Montevideo y el canje de prisioneros.' }
   ],
+  epc: { modo:'azotea', fondo:'EP_Azotea', enem:'lvl', need:10, nombre:'La vecina', cuenta:'Soldados detenidos', meta:'¡La calle es nuestra!', alto:190, hint:'X o Espacio: tirar la olla · ◀ ▶: moverte por la azotea' },
+  episodio: { tag: 'Episodio · 5 de julio de 1807', t: 'La azotea', b: 'Los ingleses avanzan por las calles angostas de Buenos Aires. Desde las azoteas, el pueblo los recibe con agua hirviendo, grasa, cebo y ladrillos. Defendé tu casa: la olla va sola hacia el soldado más cercano.', fuente: '' },
+  epfin: { tag: 'Buenos Aires resiste', t: 'Una columna atrapada en las calles', b: 'Las columnas inglesas quedaron encerradas entre barricadas, balas y ollas. Defendían la ciudad vecinos, mujeres, esclavos y libertos: el pueblo. Dos días después, Whitelocke firmó la capitulación.', fuente: '' },
   final: { tag: '5 de julio de 1807', t: '¡Buenos Aires resiste!', b: 'Las columnas inglesas quedaron atrapadas en las calles. Una de ellas se rindió en el convento de Santo Domingo y las banderas capturadas quedaron en la iglesia. Los invasores aceptaron irse del Río de la Plata. Un pueblo que se defendió solo empezó a saber de lo que era capaz.', fuente: '' }
 };

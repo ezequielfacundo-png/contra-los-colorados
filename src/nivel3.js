@@ -41,5 +41,8 @@ window.NIVEL3 = {
     { q: '¿Qué símbolo repartían, según la tradición, French y Beruti en la plaza?', o: ['Escarapelas rojas', 'Cintas celestes y blancas', 'Banderas azules'], c: 1, e: 'La tradición recuerda la entrega de cintas celestes y blancas.' },
     { q: '¿Dónde fue fusilado Liniers en agosto de 1810?', o: ['En Cabeza de Tigre, Córdoba', 'En el Fuerte de Buenos Aires', 'En Montevideo'], c: 0, e: 'Liniers fue ejecutado en Cabeza de Tigre, provincia de Córdoba, por orden de la Junta.' }
   ],
+  epc: { modo:'pie', fondo:'EP_Plaza', hero:'french', enem:'guardia', need:6, nombre:'Domingo French', cuenta:'Guardias vencidos', meta:'¡Al Cabildo! Cruzá la plaza', alto:330, ealto:215, vx:3.6, reach:230, hit:[1,8], hint:'X: bastonazo · Z/Espacio: saltar · ◀ ▶: caminar' },
+  episodio: { tag: 'Episodio · 21 y 22 de mayo de 1810', t: 'Las cintas de la plaza', b: 'Llueve sobre la Plaza de la Victoria y los criollos se reconocen por unas cintas celestes y blancas. Domingo French las reparte entre la gente mientras los guardias del virrey intentan frenarlo. Abrite paso hasta el Cabildo.', fuente: '' },
+  epfin: { tag: '25 de mayo de 1810', t: 'La Primera Junta', b: 'Después de dos días de Cabildo abierto, el pueblo reunido en la plaza consiguió que el virrey Cisneros dejara el mando y se formó la Primera Junta.', fuente: '' },
   final: { tag: '26 de agosto de 1810', t: 'La revolución no vuelve atrás', b: 'La Junta quería cortar de raíz la contrarrevolución, y en Cabeza de Tigre fueron fusilados Liniers y otros jefes. Una revolución que empezó con paraguas y cintas se dio cuenta de que iba en serio. Desde ahí, el camino no tuvo vuelta.', fuente: '' }
 };

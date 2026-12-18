@@ -41,5 +41,8 @@ window.NIVEL4 = {
     { q: '¿Cómo terminó el combate de Paraguarí en enero de 1811?', o: ['Con una derrota patriota', 'Con una victoria patriota', 'Con la rendición de Asunción'], c: 0, e: 'En Paraguarí las fuerzas paraguayas, más numerosas, derrotaron a la columna de Belgrano.' },
     { q: '¿Dónde se libró el combate de marzo de 1811 que terminó con un acuerdo entre Belgrano y los jefes paraguayos?', o: ['En el arroyo Tacuarí', 'En la Quebrada de Humahuaca', 'En Las Piedras'], c: 0, e: 'Después del combate de Tacuarí, Belgrano negoció con los jefes paraguayos.' }
   ],
+  epc: { modo:'caballo', fondo:'EP_Tacuari', hero:'belgrano_caballo', enem:'miliciano', need:6, nombre:'Belgrano', cuenta:'Realistas vencidos', meta:'¡Al vado! Galopá hacia el arroyo', alto:310, ealto:205, hit:[9,99], reach:260, hint:'X: sablazo · Z/Espacio: saltar · ◀ ▶: galopar' },
+  episodio: { tag: 'Episodio · 9 de marzo de 1811', t: 'Tacuarí', b: 'Belgrano enfrenta a las fuerzas paraguayas en la orilla del Tacuarí. Cargá a caballo contra los realistas y abrite paso hasta el vado.', fuente: '' },
+  epfin: { tag: 'Después del Tacuarí', t: 'Un armisticio en el monte', b: 'Belgrano combatió hasta el final y después negoció con Cabañas, el jefe paraguayo. Ese año el Paraguay tomó su propio camino.', fuente: '' },
   final: { tag: 'Marzo de 1811', t: 'Una derrota con ideas', b: 'La expedición no logró tomar Asunción. Pero el contacto con los jefes paraguayos y el Reglamento de Misiones dejaron una huella. Pocos meses después, en mayo de 1811, el Paraguay hizo su propia revolución.', fuente: '' }
 };

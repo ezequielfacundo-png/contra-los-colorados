@@ -42,5 +42,8 @@ window.NIVEL6 = {
     { q: '¿Qué batalla del 18 de mayo de 1811 fue la primera gran victoria patriota en la Banda Oriental?', o: ['Las Piedras', 'Tacuarí', 'Suipacha'], c: 0, e: 'En Las Piedras, Artigas derrotó a una columna española que salió de Montevideo.' },
     { q: '¿Qué ciudad sitiaron los patriotas después de Las Piedras?', o: ['Montevideo', 'Asunción', 'Potosí'], c: 0, e: 'Después de Las Piedras las fuerzas patriotas comenzaron el sitio de Montevideo.' }
   ],
+  epc: { modo:'caballo', fondo:'EP_Las_Piedras', hero:'artigas_caballo', enem:'lvl', need:6, nombre:'Artigas', cuenta:'Españoles vencidos', meta:'¡Adelante! Galopá hacia las cuchillas', alto:310, hit:[9,99], reach:260, hint:'X: sablazo · Z/Espacio: saltar · ◀ ▶: galopar' },
+  episodio: { tag: 'Episodio · 18 de mayo de 1811', t: 'La carga de Las Piedras', b: 'Artigas, con blandengues y paisanos orientales, sale al encuentro de las tropas españolas en las cuchillas de Las Piedras. Cargá a caballo y abrite paso.', fuente: '' },
+  epfin: { tag: 'Primera victoria oriental', t: '¡Las Piedras!', b: 'La victoria de Las Piedras fue el primer gran triunfo de las armas revolucionarias en la Banda Oriental y dejó a los españoles encerrados en Montevideo.', fuente: '' },
   final: { tag: '18 de mayo de 1811', t: 'El campo contra la ciudad', b: 'Las Piedras mostró que paisanos, blandengues y milicianos podían vencer a tropas regulares. Con esa victoria creció el liderazgo de Artigas y empezó el sitio de Montevideo.', fuente: '' }
 };
