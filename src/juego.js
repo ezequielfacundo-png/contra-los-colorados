@@ -379,10 +379,11 @@ function render(){
 var LEG={modo:'caballo',legacy:true,need:6,nombre:'Güemes',cuenta:'Marineros vencidos',meta:'¡Al barco! Galopá hacia la nave',vx:4,reach:260,hit:[9,99],hint:'X: sablazo · Z/Espacio: saltar · ◀ ▶: galopar'};
 function EC(){return N.epc||LEG;}
 function sc(a,alto){return a.k?alto*a.k/a.ch:alto/a.ch;}
+function mkCarts(){return [{x:-150,hp:5,o:0},{x:-540,hp:5,o:2},{x:-930,hp:5,o:4}];}
 function startEp(ok,n){
   S.okQ=ok;S.nQ=n;var C=EC();
   var go=function(){
-    S.ep={kills:0,need:C.need,spawned:0,t:0,en:[],px:C.modo==='azotea'?200:110,vy:0,y:C.modo==='azotea'?245:GY,air:false,face:1,atk:0,cd:0,hp:C.modo==='azotea'?6:5,inv:0,w:0,boarding:false,th:0,pots:[],fx:[]};
+    S.ep={kills:0,need:C.need,spawned:0,t:0,en:[],px:C.modo==='azotea'?200:110,vy:0,y:C.modo==='azotea'?245:GY,air:false,face:1,atk:0,cd:0,hp:C.modo==='azotea'?6:5,inv:0,w:0,boarding:false,th:0,pots:[],fx:[],carts:C.modo==='carretas'?mkCarts():null};
     S.cam=0;paused=false;
   };
   if(CORRIDO)go();else card(N.episodio,go);
@@ -403,18 +404,24 @@ function updateEp(){
   if((keys.x||keys.j||keys.k||pad.b)&&E.cd<=0){E.atk=16;E.cd=24;sfx(500,.1,'sawtooth',.04);}
   if(E.cd>0)E.cd--;if(E.atk>0)E.atk--;if(E.inv>0)E.inv--;
   if(E.spawned<E.need+2&&E.t>60&&E.t%110===0){E.en.push({x:W+30,hp:1,dead:0,hurt:0,w:0,atk:0,cd:0});E.spawned++;}
+  if(E.carts)E.carts.forEach(function(c){c.x+=(C.cvx||1);c.fl=Math.max(0,(c.fl||0)-1);});
   E.en.forEach(function(e){
     if(e.dead){e.dead++;return;}
-    var dx=E.px-e.x,d=Math.abs(dx);
+    var tgx=E.px,ct=null;
+    if(E.carts){E.carts.forEach(function(c){if(c.hp>0&&c.x>-40&&c.x<e.x&&(!ct||e.x-c.x<e.x-ct.x))ct=c;});if(ct&&Math.abs(ct.x-e.x)<Math.abs(E.px-e.x))tgx=ct.x;else ct=null;}
+    e.tg=tgx;var dx=tgx-e.x,d=Math.abs(dx);
     if(E.atk>=C.hit[0]&&E.atk<=C.hit[1]){var rel0=(e.x-E.px)*E.face;if(rel0>0&&rel0<C.reach){e.dead=1;E.kills++;S.score+=150;sfx(130,.1,'square',.05);return;}}
     if(e.hurt>0){e.hurt--;return;}
-    if(e.atk>0){e.atk--;if(e.atk===12&&d<150&&E.y>GY-70&&E.inv<=0){E.hp--;E.inv=90;sfx(90,.2,'sawtooth',.07);
-      if(E.hp<=0){E.hp=5;E.en=[];E.spawned=Math.max(0,E.kills);E.px=110;}}return;}
+    if(e.atk>0){e.atk--;if(e.atk===12&&ct&&d<150){ct.hp--;ct.fl=18;sfx(90,.2,'sawtooth',.07);
+      if(ct.hp<=0){E.carts=mkCarts();E.en=[];E.spawned=Math.max(0,E.kills);E.px=110;}}
+    else if(e.atk===12&&!ct&&d<150&&E.y>GY-70&&E.inv<=0){E.hp--;E.inv=90;sfx(90,.2,'sawtooth',.07);
+      if(E.hp<=0){E.hp=5;E.en=[];E.spawned=Math.max(0,E.kills);E.px=110;if(E.carts)E.carts=mkCarts();}}return;}
     if(d>130){e.x+=(dx>0?1:-1)*1.4;e.w+=.14;}else if(e.cd<=0){e.atk=26;e.cd=70;}
     if(e.cd>0)e.cd--;
     if(E.atk>=C.hit[0]&&E.atk<=C.hit[1]&&!e.dead){var rel=(e.x-E.px)*E.face;if(rel>0&&rel<C.reach){e.dead=1;E.kills++;S.score+=150;sfx(130,.1,'square',.05);}}
   });
   E.en=E.en.filter(function(e){return e.dead<60;});
+  if(E.carts){if(E.kills>=E.need&&E.carts.every(function(c){return c.x>W+120;})&&!E.boarding)epFinish();return;}
   if(E.kills>=E.need&&E.px>560+Math.round((W-960)/2)&&!E.boarding)epFinish();
 }
 // azotea: la vecina tira ollas con agua hirviendo, grasa y cebo sobre la columna enemiga
@@ -445,7 +452,7 @@ function updateAz(E,C){
   if(E.kills>=E.need&&!E.boarding&&!E.en.some(function(e){return !e.dead;}))epFinish();
 }
 function epEnemy(e,E,C){
-  var f,a,img,s,flip=E.px<e.x;
+  var f,a,img,s,flip=(e.tg!==undefined?e.tg:E.px)<e.x;
   if(C.enem==='lvl'){a=AT.enemigos;img=IM.enemigos;f=e.dead?5:e.hurt>0?4:Math.floor(e.w)%4;s=.66;}
   else{a=C.legacy?AT.marinero:AT.epE;img=C.legacy?IM.marinero:IM.epE;f=e.dead?7:e.hurt>0?6:e.atk>0?(e.atk>14?4:5):Math.floor(e.w)%4;s=C.legacy?.66:sc(a,C.ealto||210);}
   if(e.dead)cx.globalAlpha=Math.max(0,1-e.dead/60);
@@ -457,6 +464,9 @@ function renderEp(){
   if(F11C){cx.drawImage(F11C,OFF,0);
     if(OFF>0){cx.save();cx.translate(OFF,0);cx.scale(-1,1);cx.drawImage(F11C,0,0,Math.min(OFF,960),540,0,0,Math.min(OFF,960),H);cx.restore();
       cx.save();cx.translate(OFF+960,0);cx.scale(-1,1);cx.drawImage(F11C,960-Math.min(OFF,960),0,Math.min(OFF,960),540,-Math.min(OFF,960),0,Math.min(OFF,960),H);cx.restore();}}
+  if(E.carts)E.carts.forEach(function(c){var a=AT.carreta;if(!a||c.x<-260||c.x>W+260)return;var f=Math.floor((frame+c.o*9)/9)%6;
+    shadow(c.x+40,GY,120);frameDraw(IM.carreta,a,f,c.x,GY+4,sc(a,C.calto||200),false);
+    for(var i=0;i<5;i++){cx.fillStyle=i<c.hp?(c.fl>0?'#fff':'#e74c3c'):'#444';cx.fillRect(c.x-32+i*14,GY-(C.calto||200)-8,11,8);}});
   E.en.forEach(function(e){epEnemy(e,E,C);});
   var hint=C.hint;
   if(C.modo==='azotea'){
@@ -594,10 +604,11 @@ var jefeF=N.jefeAtlas||'jefe',npcsF=N.npcsAtlas||'npcs';
 Promise.all([].concat(
   N.fondos.map(function(f,i){return load(lb+'fondos/'+f+'.jpg').then(function(im){BG[i]=im;});}),
   fetch(base+'atlas/atlas.json').then(function(r){return r.json()}).then(function(m){['guemes','caballo'].forEach(function(k){if(m[k])AT[k]=m[k];});['liniers_ataque','guemes_ataque','guemes_combo','guemes_estocada','guemes_aire','guemes_gaucho_combo','guemes_gaucho_estocada','guemes_gaucho_aire'].forEach(function(k){if(m[k]){AT[k]=m[k];load(base+'atlas/'+k+'.webp').then(function(im){IM[k]=im;}).catch(function(){});}});}).catch(function(){}),
-  fetch(lb+'atlas/atlas.json').then(function(r){return r.json()}).then(function(m){if(m[jefeF])AT.jefe=m[jefeF];if(m[npcsF])AT.npcs=m[npcsF];if(m[eF])AT.enemigos=m[eF];if(N.epc){AT.epH=m[N.epc.hero];AT.epE=m[N.epc.enem];AT.vecina=m.vecina;AT.olla=m.olla;}if(N.extraPlayer)return Promise.all([N.extraPlayer===true?'belgrano':N.extraPlayer,(N.extraPlayer===true?'belgrano':N.extraPlayer)+'_ataque'].map(function(k){AT[k]=m[k];return load(lb+'atlas/'+k+'.webp').then(function(im){IM[k]=im;});}));}).catch(function(){}),
+  fetch(lb+'atlas/atlas.json').then(function(r){return r.json()}).then(function(m){if(m[jefeF])AT.jefe=m[jefeF];if(m[npcsF])AT.npcs=m[npcsF];if(m[eF])AT.enemigos=m[eF];if(N.epc){AT.epH=m[N.epc.hero];AT.epE=m[N.epc.enem];AT.vecina=m.vecina;AT.olla=m.olla;AT.carreta=m.carreta;}if(N.extraPlayer)return Promise.all([N.extraPlayer===true?'belgrano':N.extraPlayer,(N.extraPlayer===true?'belgrano':N.extraPlayer)+'_ataque'].map(function(k){AT[k]=m[k];return load(lb+'atlas/'+k+'.webp').then(function(im){IM[k]=im;});}));}).catch(function(){}),
   N.episodio?[load(N.epc?lb+'fondos/'+N.epc.fondo+'.jpg':base+'fondos/F11_Barco_ingles_varado.jpg').then(function(im){IM.f11=im;})]:[],
   (N.epc&&N.epc.hero?[load(lb+'atlas/'+N.epc.hero+'.webp').then(function(im){IM.epH=im;})]:[]),
   (N.epc&&N.epc.enem&&N.epc.enem!=='lvl'?[load(lb+'atlas/'+N.epc.enem+'.webp').then(function(im){IM.epE=im;})]:[]),
+  (N.epc&&N.epc.modo==='carretas'?[load(lb+'atlas/carreta.webp').then(function(im){IM.carreta=im;})]:[]),
   (N.epc&&N.epc.modo==='azotea'?[load(lb+'atlas/vecina.webp').then(function(im){IM.vecina=im;}),load(lb+'atlas/olla.webp').then(function(im){IM.olla=im;})]:[]),
   ['liniers','guemes','caballo','marinero'].map(function(n){return load(base+'atlas/'+n+'.webp').then(function(im){IM[n]=im;});}),
   [load(eD+'atlas/'+eF+'.webp').then(function(im){IM.enemigos=im;})],
