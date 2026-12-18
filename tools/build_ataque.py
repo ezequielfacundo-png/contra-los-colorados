@@ -64,7 +64,7 @@ def main(name, path, outdir, ref_h=315.0):
     rgba = atlas[:, :, [2, 1, 0, 3]]
     # altura de referencia: figura mediana (alto de sombrero a botas) -> k relativo al atlas de caminata
     hs = [ground - np.where(m.any(1))[0].min() for m in figs]
-    body_h = float(np.median(hs))
+    body_h = float(hs[int(os.environ['STAND'])]) if os.environ.get('STAND') else float(np.median(hs))
     k = ref_h / body_h * 0.5 / 0.5  # escala de dibujo relativa
     out = os.path.join(outdir, name + '.webp')
     Image.fromarray(rgba).save(out, quality=90, method=6)

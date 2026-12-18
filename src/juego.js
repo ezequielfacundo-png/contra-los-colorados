@@ -77,12 +77,11 @@ var ARMA={liniers:{r:1.18,v:1.12},guemes:{r:1,v:.88},belgrano:{r:1.06,v:1},artig
 var AR=ARMA.guemes;
 // Tipos de golpe: 0 tajo, 1 reves, 2 remate (estocada larga), 3 estocada baja (agachado), 4 tajo desde el aire
 var GOLPE=[
-  {n:'tajo',  dmg:1, reach:140,sl:8, ch:1,  kb:9,  lunge:2.2,sk:'s1',vy:90},
-  {n:'reves', dmg:1, reach:152,sl:8, ch:1,  kb:12, lunge:2.2,sk:'s2',vy:90},
-  {n:'remate',dmg:3, reach:215,sl:15,ch:0,  kb:34, lunge:4.2,sk:'s2',vy:90},
-  {n:'baja',  dmg:2, reach:195,sl:12,ch:0,  kb:18, lunge:2.8,sk:'s1',vy:70},
-  {n:'aire',  dmg:2, reach:125,sl:11,ch:0,  kb:14, lunge:0,  sk:'s2',vy:190},
-  {n:'carga', dmg:3, reach:230,sl:14,ch:0,  kb:50, lunge:6,  sk:'s1',vy:90}
+  {n:'tajo',  dmg:1, reach:140,sl:12,hit:.42,kb:9,  lunge:2.0,sk:'s1',vy:90},
+  {n:'reves', dmg:1, reach:152,sl:12,hit:.42,kb:12, lunge:2.0,sk:'s2',vy:90},
+  {n:'remate',dmg:3, reach:215,sl:20,hit:.36,kb:34, lunge:3.4,sk:'s2',vy:90},
+  {n:'baja',  dmg:2, reach:195,sl:16,hit:.45,kb:18, lunge:2.2,sk:'s1',vy:70},
+  {n:'aire',  dmg:2, reach:125,sl:14,hit:.38,kb:14, lunge:0,  sk:'s2',vy:190}
 ];
 function slash(){
   var p=S.p;if(p.sl>0||p.slcd>0)return;
@@ -106,7 +105,7 @@ function doSlash(){
   var B=S.boss;if(B&&!B.dead){var r=(B.x-p.x)*f;if(r>-25&&r<R+60){B.hp-=dmg;B.hurt=5+(dmg>2?4:0);sfx(110,.05,'square',.05);if(B.hp<=0){B.dead=1;S.bossDead=true;S.score+=2000;endLevel();}}}
 }
 function hurt(){
-  var p=S.p;if(p.inv>0)return;S.hp--;p.inv=100;sfx(90,.25,'sawtooth',.07);
+  var p=S.p;if(p.inv>0)return;S.hp--;p.inv=100;p.ht=p.htM=S.hp<=0?48:18;p.fall=S.hp<=0?1:0;p.sl=0;p.rl=0;sfx(90,.25,'sawtooth',.07);
   if(S.hp<=0&&INF){S.hp=5;p.inv=160;}
   else if(S.hp<=0){S.lives--;if(S.lives<=0){S.gameOver=true;paused=true;card({tag:'Fin de la partida',t:'Te quedaste sin vidas',b:'Puntaje: '+S.score+'. Probá de nuevo: la Reconquista no se hace sola.'},function(){reset();});}else{S.hp=5;p.inv=160;}}
 }
@@ -115,16 +114,18 @@ function update(){
   if(S.ep){updateEp();return;}
   frame++;var p=S.p;
   var L=keys.ArrowLeft||keys.a||pad.l,R=keys.ArrowRight||keys.d||pad.r;
+  var stun=p.ht>0;if(stun){p.ht--;L=R=false;}
   p.aimUp=!!(keys.ArrowUp||keys.w||pad.ay<-.55);p.crouch=!!(keys.ArrowDown||keys.s||pad.ay>.55)&&!p.air;
   var sp=p.crouch?0:3.1;p.vx=0;
   if(L){p.vx=-sp;p.face=-1;}else if(R){p.vx=sp;p.face=1;}
-  else if(Math.abs(pad.ax)>.18&&!p.crouch){p.vx=sp*Math.max(-1,Math.min(1,pad.ax*1.15));p.face=pad.ax>0?1:-1;}
+  else if(Math.abs(pad.ax)>.18&&!p.crouch&&!stun){p.vx=sp*Math.max(-1,Math.min(1,pad.ax*1.15));p.face=pad.ax>0?1:-1;}
   p.x+=p.vx;if(p.vx)p.walk+=.22;
-  if((keys[' ']||keys.z||pad.a)&&!p.air&&!p.crouch){p.vy=-12.5;p.air=true;sfx(420,.1,'triangle',.04);}
+  if((keys[' ']||keys.z||pad.a)&&!p.air&&!p.crouch&&!stun){p.vy=-12.5;p.air=true;sfx(420,.1,'triangle',.04);}
   if(p.air){p.vy+=.62;p.y+=p.vy;if(p.y>=GY){p.y=GY;p.vy=0;p.air=false;}}
-  if(keys.x||keys.j||pad.b)slash(); // apretado = sigue pegando: tajo, reves, remate, pausa
-  if(keys.c||keys.k||pad.c)shoot();
-  if(p.sl>0){p.sl--;var hitAt=Math.round(p.slMax*.55);if(p.sl<=hitAt&&!p.slHit){p.slHit=true;doSlash();}p.x+=p.face*(p.sl>hitAt?GOLPE[p.kind].lunge:0);}
+  if(!stun&&(keys.x||keys.j||pad.b))slash(); // apretado = sigue pegando: tajo, reves, remate, pausa
+  if(!stun&&(keys.c||keys.k||pad.c))shoot();
+  if(stun&&!p.fall&&p.ht>8)p.x-=p.face*1.2;
+  if(p.sl>0){p.sl--;var hitAt=Math.round(p.slMax*GOLPE[p.kind].hit);if(p.sl<=hitAt&&!p.slHit){p.slHit=true;doSlash();}p.x+=p.face*(p.sl>hitAt?GOLPE[p.kind].lunge:0);}
   if(p.slcd>0)p.slcd--;if(p.cmbT>0)p.cmbT--;if(p.rl>0){p.rl--;if(p.rl===0)sfx(880,.12,'triangle',.05);}
   if(p.cd>0)p.cd--;if(p.flash>0)p.flash--;if(p.inv>0)p.inv--;
   // cámara
@@ -261,11 +262,19 @@ function drawPlayer(){
     if(p.sl>0&&!p.air){f=10;}
     else if(p.rl>110&&!mv&&!p.air&&!p.crouch&&!p.aimUp){f=12;}
   }
+  var NK=null,nfr=0;
+  if(IM[who+'_combo']&&IM[who+'_estocada']&&IM[who+'_aire']){
+    var pr;
+    if(p.ht>0){pr=1-p.ht/p.htM;NK=who+'_aire';nfr=p.fall?[5,6,8,9,10,11,11,11][Math.min(7,Math.floor(pr*8))]:[5,6,6,7][Math.min(3,Math.floor(pr*4))];}
+    else if(p.sl>0){pr=1-p.sl/p.slMax;var kk=p.kind,tb=[[0,0,6,'_combo'],[6,6,6,'_combo'],[0,0,8,'_estocada'],[8,8,5,'_estocada'],[0,0,5,'_aire'],[0,0,8,'_estocada']][kk];
+      NK=who+tb[3];nfr=tb[0]+Math.min(tb[2]-1,Math.floor(pr*tb[2]));}
+  }
   shadow(p.x-S.cam,p.y,32);
-  if(usaAA)frameDraw(IM[AK],AA,f,p.x-S.cam,p.y,.66,p.face<0);
+  if(NK){usaAA=true;frameDraw(IM[NK],AT[NK],nfr,p.x-S.cam,p.y,.66,p.face<0);}
+  else if(usaAA)frameDraw(IM[AK],AA,f,p.x-S.cam,p.y,.66,p.face<0);
   else frameDraw(img,a,f,p.x-S.cam+(p.sl>0?p.face*8:0),p.y,.66,p.face<0);
   var sx=p.x-S.cam;
-  if(p.sl>0&&(!usaAA||p.kind>=2)){ // estela del sable, segun el tipo de golpe
+  if(p.sl>0&&!NK&&(!usaAA||p.kind>=2)){ // estela del sable, segun el tipo de golpe
     var t=1-p.sl/p.slMax,al=Math.sin(Math.min(1,t)*Math.PI),k=p.kind,Rr=GOLPE[k].reach*AR.r;
     cx.save();cx.translate(sx+p.face*30,p.y-(k===3?55:105));if(p.face<0)cx.scale(-1,1);
     cx.strokeStyle='rgba(235,240,250,'+(.15+.8*al)+')';cx.lineWidth=k===2?9:7;cx.lineCap='round';
@@ -471,7 +480,7 @@ var base='assets/nivel1/',lb='assets/nivel'+N.n+'/',eF=N.enemigosAtlas||'enemigo
 var jefeF=N.jefeAtlas||'jefe',npcsF=N.npcsAtlas||'npcs';
 Promise.all([].concat(
   N.fondos.map(function(f,i){return load(lb+'fondos/'+f+'.jpg').then(function(im){BG[i]=im;});}),
-  fetch(base+'atlas/atlas.json').then(function(r){return r.json()}).then(function(m){['guemes','caballo'].forEach(function(k){if(m[k])AT[k]=m[k];});['liniers_ataque','guemes_ataque'].forEach(function(k){if(m[k]){AT[k]=m[k];load(base+'atlas/'+k+'.webp').then(function(im){IM[k]=im;}).catch(function(){});}});}).catch(function(){}),
+  fetch(base+'atlas/atlas.json').then(function(r){return r.json()}).then(function(m){['guemes','caballo'].forEach(function(k){if(m[k])AT[k]=m[k];});['liniers_ataque','guemes_ataque','guemes_combo','guemes_estocada','guemes_aire'].forEach(function(k){if(m[k]){AT[k]=m[k];load(base+'atlas/'+k+'.webp').then(function(im){IM[k]=im;}).catch(function(){});}});}).catch(function(){}),
   fetch(lb+'atlas/atlas.json').then(function(r){return r.json()}).then(function(m){if(m[jefeF])AT.jefe=m[jefeF];if(m[npcsF])AT.npcs=m[npcsF];if(m[eF])AT.enemigos=m[eF];if(N.extraPlayer)return Promise.all([N.extraPlayer===true?'belgrano':N.extraPlayer,(N.extraPlayer===true?'belgrano':N.extraPlayer)+'_ataque'].map(function(k){AT[k]=m[k];return load(lb+'atlas/'+k+'.webp').then(function(im){IM[k]=im;});}));}).catch(function(){}),
   N.episodio?[load(base+'fondos/F11_Barco_ingles_varado.jpg').then(function(im){IM.f11=im;})]:[],
   ['liniers','guemes','caballo','marinero'].map(function(n){return load(base+'atlas/'+n+'.webp').then(function(im){IM[n]=im;});}),
