@@ -2,7 +2,7 @@
 // Hechos documentados de la historiografía clásica. Las tesis de González y Gullo se agregan con libro y capítulo cuando se carguen.
 window.NIVEL3 = {
   n: 3, anio: 1810, nombre: 'Mayo y Cabeza de Tigre',
-  srcX: 120, srcW: 1682, forceWho: 'guemes',
+  srcX: 120, srcW: 1682, forceWho: 'guemes', musica: 'himno_nacional.mp3',
   jefeAtlas: 'jefe3', npcsAtlas: 'npcs3', enemigosAtlas: 'enemigos3',
   et: [{n:'soldado',f:0,hp:2,v:1.1,sh:1},{n:'letrado',f:6,hp:3,v:1.2,sh:0},{n:'dragon',f:12,hp:3,v:1.9,sh:0}],
   fondos: ['F01_Plaza_22_de_Mayo','F02_Calle_de_Buenos_Aires','F03_Jaboneria','F04_Cuartel_de_milicias','F05_Plaza_25_de_Mayo','F06_Sala_Capitular','F07_Camino_real_a_Cordoba','F08_Cabeza_de_Tigre'],
