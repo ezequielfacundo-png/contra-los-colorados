@@ -2,7 +2,7 @@
 // Hechos documentados de la historiografía clásica. Las tesis de González y Gullo se agregan con libro y capítulo cuando se carguen.
 window.NIVEL5 = {
   n: 5, anio: 1810, nombre: 'Suipacha y Huaqui',
-  srcX: 120, srcW: 1682, forceWho: 'guemes',
+  srcX: 120, srcW: 1682, musica: 'carnavalito.mp3', forceWho: 'guemes',
   jefeAtlas: 'jefe5', npcsAtlas: 'npcs5', enemigosAtlas: 'enemigos5',
   et: [{n:'fusilero',f:0,hp:2,v:1.1,sh:1},{n:'dragon',f:6,hp:3,v:1.7,sh:0},{n:'canonero',f:12,hp:3,v:.9,sh:2}],
   fondos: ['F01_Quebrada_Humahuaca','F02_Pueblo_Tupiza','F03_Quebrada_Suipacha','F04_Plaza_Potosi','F05_Tiahuanaco_25_Mayo','F06_Lago_Titicaca','F07_Campamento_Huaqui','F08_Retirada_Altiplano'],

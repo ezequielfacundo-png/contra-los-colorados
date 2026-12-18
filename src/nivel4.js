@@ -2,7 +2,7 @@
 // Hechos documentados de la historiografía clásica. Las tesis de González y Gullo se agregan con libro y capítulo cuando se carguen.
 window.NIVEL4 = {
   n: 4, anio: 1810, nombre: 'Belgrano en el Paraguay',
-  srcX: 120, srcW: 1682, forceWho: 'belgrano', extraPlayer: 'belgrano',
+  srcX: 120, srcW: 1682, musica: 'pajaro_campana.mp3', forceWho: 'belgrano', extraPlayer: 'belgrano',
   jefeAtlas: 'jefe4', npcsAtlas: 'npcs4', enemigosAtlas: 'enemigos4',
   et: [{n:'soldado',f:0,hp:2,v:1.1,sh:1},{n:'lancero',f:6,hp:3,v:1.8,sh:0},{n:'artillero',f:12,hp:3,v:.9,sh:2}],
   fondos: ['F01_Costa_Parana_Candelaria','F02_Pueblo_Guarani_Misiones','F03_Camino_Monte_Estero','F04_Campamento_Patriota','F05_Lomada_Paraguari','F06_Arroyo_Tacuari','F07_Campamento_Paraguayo','F08_Despedida_Costa_Parana'],
