@@ -274,11 +274,11 @@ function drawPlayer(){
     else if(p.rl>110&&!mv&&!p.air&&!p.crouch&&!p.aimUp){f=12;}
   }
   var NK=null,nfr=0;
-  if(IM[who+'_combo']&&IM[who+'_estocada']&&IM[who+'_aire']){
-    var pr;
-    if(p.ht>0){pr=1-p.ht/p.htM;NK=who+'_aire';nfr=p.fall?[5,6,8,9,10,11,11,11][Math.min(7,Math.floor(pr*8))]:[5,6,6,7][Math.min(3,Math.floor(pr*4))];}
-    else if(p.sl>0){pr=1-p.sl/p.slMax;var kk=p.kind,tb=[[0,0,6,'_combo'],[6,6,6,'_combo'],[0,0,8,'_estocada'],[8,8,5,'_estocada'],[0,0,5,'_aire'],[0,0,8,'_estocada']][kk];
-      NK=who+tb[3];nfr=tb[0]+Math.min(tb[2]-1,Math.floor(pr*tb[2]));}
+  var pr;
+  if(p.ht>0&&IM[who+'_aire']){pr=1-p.ht/p.htM;NK=who+'_aire';nfr=p.fall?[5,6,8,9,10,11,11,11][Math.min(7,Math.floor(pr*8))]:[5,6,6,7][Math.min(3,Math.floor(pr*4))];}
+  else if(p.sl>0){ // cada golpe usa su hoja nueva si existe; si no, la animacion vieja
+    pr=1-p.sl/p.slMax;var kk=p.kind,tb=[[0,6,'_combo'],[6,6,'_combo'],[0,8,'_estocada'],[8,5,'_estocada'],[0,5,'_aire']][kk];
+    if(tb&&IM[who+tb[2]]){NK=who+tb[2];nfr=tb[0]+Math.min(tb[1]-1,Math.floor(pr*tb[1]));}
   }
   shadow(p.x-S.cam,p.y,32);
   if(NK){usaAA=true;frameDraw(IM[NK],AT[NK],nfr,p.x-S.cam,p.y,.66,p.face<0);}
@@ -566,7 +566,7 @@ var base='assets/nivel1/',lb='assets/nivel'+N.n+'/',eF=N.enemigosAtlas||'enemigo
 var jefeF=N.jefeAtlas||'jefe',npcsF=N.npcsAtlas||'npcs';
 Promise.all([].concat(
   N.fondos.map(function(f,i){return load(lb+'fondos/'+f+'.jpg').then(function(im){BG[i]=im;});}),
-  fetch(base+'atlas/atlas.json').then(function(r){return r.json()}).then(function(m){['guemes','caballo'].forEach(function(k){if(m[k])AT[k]=m[k];});['liniers_ataque','guemes_ataque','guemes_gaucho_combo','guemes_gaucho_estocada','guemes_gaucho_aire'].forEach(function(k){if(m[k]){AT[k]=m[k];load(base+'atlas/'+k+'.webp').then(function(im){IM[k]=im;}).catch(function(){});}});}).catch(function(){}),
+  fetch(base+'atlas/atlas.json').then(function(r){return r.json()}).then(function(m){['guemes','caballo'].forEach(function(k){if(m[k])AT[k]=m[k];});['liniers_ataque','guemes_ataque','guemes_combo','guemes_estocada','guemes_aire','guemes_gaucho_combo','guemes_gaucho_estocada','guemes_gaucho_aire'].forEach(function(k){if(m[k]){AT[k]=m[k];load(base+'atlas/'+k+'.webp').then(function(im){IM[k]=im;}).catch(function(){});}});}).catch(function(){}),
   fetch(lb+'atlas/atlas.json').then(function(r){return r.json()}).then(function(m){if(m[jefeF])AT.jefe=m[jefeF];if(m[npcsF])AT.npcs=m[npcsF];if(m[eF])AT.enemigos=m[eF];if(N.extraPlayer)return Promise.all([N.extraPlayer===true?'belgrano':N.extraPlayer,(N.extraPlayer===true?'belgrano':N.extraPlayer)+'_ataque'].map(function(k){AT[k]=m[k];return load(lb+'atlas/'+k+'.webp').then(function(im){IM[k]=im;});}));}).catch(function(){}),
   N.episodio?[load(base+'fondos/F11_Barco_ingles_varado.jpg').then(function(im){IM.f11=im;})]:[],
   ['liniers','guemes','caballo','marinero'].map(function(n){return load(base+'atlas/'+n+'.webp').then(function(im){IM[n]=im;});}),
