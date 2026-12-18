@@ -23,8 +23,8 @@ window.NIVEL1 = {
       'Hijo, el obispo Lué salió a recibir con elogios al invasor. No todos en la Iglesia pensamos igual.',
       'La muerte del obispo Lué fue, muy probablemente, un envenenamiento.' ], fuente: 'J. C. González, cap. VII (cita a Carbia).' },
     { x: 4300, k: 1, nombre: 'La vecina', d: [
-      '¡Vecino! Mirá cómo desfilan por la calle como si fueran los dueños. Ojo: no todas las casas pensaban igual.',
-      'Las señoras de las familias acomodadas saludaban desde los balcones. En los barrios de afuera, en cambio, la gente se armaba.' ], fuente: 'J. C. González, cap. VII.' },
+      '¡Vecino! Mirá cómo desfilan por la calle como si fueran los dueños. La gente bien los recibe con los brazos abiertos.',
+      'La clase alta apoyó con fervor a los invasores: los agasajaba desde los balcones y esperaba hacer buenos negocios con ellos. El pueblo de los barrios, en cambio, se armaba.' ], fuente: 'J. C. González, cap. VII.' },
     { x: 6000, k: 2, nombre: 'El miliciano', d: [
       'Liniers cruza el río con lo que tiene. ¡No somos soldados de oficio, pero esta es nuestra tierra!',
       'Hay que llegar al Fuerte antes de que Beresford se atrinchere. ¡Con vos, paisano!' ], fuente: '' }
