@@ -2,7 +2,7 @@
 // Hechos documentados de la historiografía clásica. Las tesis de González y Gullo se agregan con libro y capítulo cuando se carguen.
 window.NIVEL6 = {
   n: 6, anio: 1811, nombre: 'Las Piedras',
-  srcX: 120, srcW: 1682, forceWho: 'artigas', extraPlayer: 'artigas',
+  srcX: 120, srcW: 1682, musica: 'cielitos_1811_16.mp3', forceWho: 'artigas', extraPlayer: 'artigas',
   jefeAtlas: 'jefe6', npcsAtlas: 'npcs6', enemigosAtlas: 'enemigos6',
   et: [{n:'fusilero',f:0,hp:2,v:1.1,sh:1},{n:'catalan',f:6,hp:3,v:1.7,sh:0},{n:'artillero',f:12,hp:3,v:.9,sh:2}],
   fondos: ['F01_Grito_Asencio','F02_Mercedes_Rio_Negro','F03_Puerto_Colonia','F04_Campamento_Oriental','F05_Camino_Las_Piedras','F06_Arroyo_Las_Piedras','F07_Batalla_Las_Piedras','F08_Rendicion_Realistas'],
