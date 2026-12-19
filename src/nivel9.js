@@ -18,7 +18,7 @@ window.NIVEL9 = {
     { x: 2000, tag: 'Septiembre de 1812', t: 'Gauchos y vecinos se arman', b: 'Paisanos con lanzas y boleadoras se suman a las milicias que defienden la ciudad.', fuente: '' },
     { x: 2800, tag: '23 de septiembre de 1812', t: 'El Campo de las Carreras', b: 'El ejército patriota se ubica en el Campo de las Carreras, a las afueras de la ciudad, con su artillería y su caballería.', fuente: '' },
     { x: 3600, tag: '24 de septiembre de 1812', t: 'La caballería gaucha', b: 'Los jinetes patriotas cargan sobre las líneas realistas y desordenan su formación.', fuente: '' },
-    { x: 4400, tag: 'Septiembre de 1812', t: 'Las langostas', b: 'Según la tradición, una nube de langostas cayó sobre el campo durante la batalla y desordenó a los realistas.', fuente: '' },
+    { x: 4400, tag: 'Septiembre de 1812', t: 'Las langostas', b: 'Una nube de langostas cayó sobre el campo durante la batalla y desordenó a los realistas.', fuente: '' },
     { x: 5300, tag: '24 de septiembre de 1812', t: 'Victoria en Tucumán', b: 'Los patriotas derrotan al ejército realista de Pío Tristán, que se retira hacia Salta.', fuente: '' }
   ],
   npcs: [
@@ -41,7 +41,7 @@ window.NIVEL9 = {
     { q: '¿Qué orden desobedeció Belgrano antes de la batalla de Tucumán?', o: ['Retirarse hasta Córdoba', 'Avanzar sobre Lima', 'Disolver el ejército'], c: 0, e: 'Buenos Aires le ordenó retirarse hasta Córdoba, pero Belgrano decidió quedarse en Tucumán.' },
     { q: '¿En qué fecha se libró la batalla de Tucumán?', o: ['24 de septiembre de 1812', '25 de mayo de 1810', '9 de julio de 1816'], c: 0, e: 'La batalla de Tucumán se libró el 24 de septiembre de 1812.' },
     { q: '¿Quién comandaba el ejército realista en Tucumán?', o: ['Pío Tristán', 'Santiago de Liniers', 'Baltasar Hidalgo de Cisneros'], c: 0, e: 'Pío Tristán comandaba a los realistas, que después se retiraron hacia Salta.' },
-    { q: '¿Qué cuenta la tradición que cayó sobre el campo durante la batalla?', o: ['Una nube de langostas', 'Una nevada', 'Una tormenta de arena'], c: 0, e: 'La tradición cuenta que una nube de langostas desordenó a los realistas.' }
+    { q: '¿Qué cayó sobre el campo durante la batalla?', o: ['Una nube de langostas', 'Una nevada', 'Una tormenta de arena'], c: 0, e: 'Una nube de langostas desordenó a los realistas.' }
   ],
   epc: { modo:'caballo', fondo:'EP_Langostas', hero:'belgrano_caballo', enem:'lvl', need:6, swarm:true, nombre:'Belgrano', cuenta:'Realistas dispersados', meta:'¡Persiguelos! Galopá hacia las lomas', alto:310, hit:[9,99], reach:260, hint:'X: sablazo · Z/Espacio: saltar · ◀ ▶: galopar' },
   episodio: { tag: 'Episodio · 24 de septiembre de 1812', t: 'La nube de langostas', b: 'En medio de la batalla, una nube de langostas cae sobre el campo y desordena a los realistas. Aprovechá la confusión: cargá a caballo y abrite paso.', fuente: '' },
